@@ -38,7 +38,7 @@ export default {
 <div class="box tip"><b>Eslab qoling.</b> 1 — har qanday natural sonning bo'luvchisi. Har bir son o'zining ham bo'luvchisi, ham karralisi. 0 esa har qanday natural sonning karralisi ($0 = 5 \cdot 0$), lekin 0 ga bo'lish mumkin emas.</div>
 
 <h3>Bo'linish belgilari — bo'lmasdan turib bo'linishni bilish</h3>
-<p>Katta sonni har safar bo'lib ko'rish ko'p vaqt oladi. Lekin ko'p hollarda faqat sonning raqamlariga qarab javob berish mumkin. Bular <b>bo'linish belgilari</b> deyiladi. Ularni 6-sinfda o'rgangansiz; bu yerda hammasini bir jadvalga yig'amiz.</p>
+<p>Katta sonni har safar bo'lib ko'rish ko'p vaqt oladi. Lekin ko'p hollarda faqat sonning raqamlariga qarab javob berish mumkin. Bular <b>bo'linish belgilari</b> deyiladi. Ularning ko'pini oldin ham uchratgansiz; bu yerda hammasini bir jadvalga yig'amiz.</p>
 <table class="tbl">
 <tr><th>Bo'luvchi</th><th>Belgi (qoida)</th><th>Misol</th></tr>
 <tr><td>2</td><td>Oxirgi raqami juft: 0, 2, 4, 6, 8</td><td>3 578 — ha; 4 091 — yo'q</td></tr>

@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, BOOKS, TOTAL, READY, PASS } from "./data.js?v=4";
+import { STAGES, TOTAL, READY, PASS } from "./data.js?v=5";
 
-const VER = "4";
+const VER = "5";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -111,7 +111,7 @@ function planHTML(ctx) {
   let html = "";
   for (const s of STAGES) {
     const ls = s.ls.filter(l =>
-      (ctx.cls === "all" || l.cls.includes(ctx.cls)) &&
+      (ctx.cls === "all" || l.lvl === ctx.cls) &&
       (!ctx.q || norm(l.t).includes(ctx.q) || norm(s.name).includes(ctx.q)) &&
       (!ctx.onlyLeft || !U.done.has(l.n)));
     if (!ls.length) continue;
@@ -124,7 +124,7 @@ function planHTML(ctx) {
     };
     const rows = ls.map(l => {
       const d = U.done.has(l.n), at = U.at[l.n], t = U.tests[l.n], h = U.hw[l.n];
-      const info = `${esc(l.src)}<span class="tag">${l.cls}-sinf</span>${t ? `<span class="tag sc">Test: ${t.best}%</span>` : ""}${h && ctx.mode === "check" ? `<span class="tag">Uy: ${h.score}/${h.total}</span>` : ""}${d && at ? `<span class="when" title="${fmt(at)}">✓ ${fmtD(at)}</span>` : ""}`;
+      const info = `${ctx.mode === "check" ? esc(l.src) : ""}<span class="tag">${l.lvl}</span>${t ? `<span class="tag sc">Test: ${t.best}%</span>` : ""}${h && ctx.mode === "check" ? `<span class="tag">Uy: ${h.score}/${h.total}</span>` : ""}${d && at ? `<span class="when" title="${fmt(at)}">✓ ${fmtD(at)}</span>` : ""}`;
       const body = `<span class="n">${l.n}</span><div><span class="t">${hi(l.t)}</span><span class="s">${info}</span></div>`;
       if (ctx.mode === "check") {
         return `<li class="${d ? "done" : ""}"><div class="lrow">${body}<label title="O'tildi"><input type="checkbox" data-n="${l.n}" ${d ? "checked" : ""} aria-label="${l.n}-dars o'tildi"></label></div></li>`;
@@ -167,7 +167,6 @@ const toggleData = (n, on, withSeen) => {
 };
 
 // ---------- Ishga tushirish ----------
-$("books").innerHTML = BOOKS.map(b => `<div class="book"><div class="cover">${b[0]}</div><div><b>${b[1]}</b><span>${b[2]}</span></div></div>`).join("");
 
 if (!FIREBASE_CONFIG.apiKey) {
   show("login");
@@ -257,7 +256,7 @@ function start() {
   const navObs = new IntersectionObserver(es => {
     for (const en of es) if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
   }, { rootMargin: "-40% 0px -55% 0px" });
-  ["bosh", "dars-rejasi", "manbalar"].forEach(id => navObs.observe($(id)));
+  ["bosh", "dars-rejasi"].forEach(id => navObs.observe($(id)));
 
   // ----- Marshrut (#dars-3, #bosqich-1-test, #dars-rejasi) -----
   const setHash = h => { if (location.hash === "#" + h) route(); else location.hash = h; };
@@ -296,7 +295,7 @@ function start() {
     if (!READY.has(n)) { toast("Bu dars tez orada qo'shiladi."); return setHash("dars-rejasi"); }
     if (!acc().lessonOpen(n)) { toast("Bu dars hali yopiq. Avval oldingi darsning testidan 90% oling."); return setHash("dars-rejasi"); }
     showSub("lesson");
-    $("lmeta").textContent = `${l.s + 1}-bosqich · ${n}-dars · ${l.src}`;
+    $("lmeta").textContent = `${l.s + 1}-bosqich · ${n}-dars · ${l.lvl} daraja`;
     $("ltitle").textContent = l.t; $("lgoals").innerHTML = ""; $("ltabs").hidden = false;
     lbody.innerHTML = `<div class="tintro"><div class="spin"></div>Dars yuklanmoqda…</div>`;
     $("lnav").innerHTML = "";
@@ -329,7 +328,6 @@ function start() {
     $("ltabs").querySelectorAll("button").forEach(b => { const on = b.dataset.t === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     if (tab === "nazariya") {
       lbody.innerHTML = `<article class="theory">${L.theory}</article>
-${L.sources?.length ? `<div class="srcs"><h4>Manbalar</h4><ul>${L.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
 ${nextBtn("sinf", "Sinf ishiga o'tish →")}`;
     } else if (tab === "sinf") {
       lbody.innerHTML = `<div class="sec-h"><div><h2>Sinf ishi</h2><p>Avval o'zingiz yeching, keyin "Yechimni ko'rish" bilan solishtiring.</p></div></div>
@@ -537,7 +535,50 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
   // =========================================================
   //  ADMIN PANEL
   // =========================================================
-  const AD = { list: [], sel: null, open: new Set([0]) };
+  const AD = { list: [], sel: null, open: new Set([0]), codes: {} };
+  const SITE = location.origin + location.pathname.replace(/index\.html$/, "");
+  const inviteText = (name, code) => `Assalomu alaykum, ${name}!
+Matematika kursiga xush kelibsiz.
+
+🔗 Sayt: ${SITE}
+👤 Ism: ${name}
+🔑 Kod: ${code || "(kodni alohida beraman)"}
+
+Qanday kirish kerak:
+1. Saytni telefon yoki kompyuterda oching.
+2. "Ism" qatoriga ismingizni xuddi yuqoridagidek yozing.
+3. "Kod" qatoriga kodni yozing va "Kirish" tugmasini bosing.
+
+Har bir dars tartibi:
+• Nazariya — diqqat bilan o'qing;
+• Sinf ishi — o'zingiz yeching, keyin yechim bilan solishtiring;
+• Uyga vazifa — javoblarni yozib "Tekshirish"ni bosing;
+• Test — 10 ta savol. 90% va undan ko'p olsangiz, keyingi dars ochiladi.
+Bosqich oxirida shu bosqichdagi barcha testlar qaytadan topshiriladi.
+
+Natijalaringiz saqlanadi — istalgan qurilmadan davom ettirasiz.
+Kodni hech kimga bermang.`;
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch {
+      const ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      ta.remove(); return ok;
+    }
+  }
+  function inviteHTML(u) {
+    const code = AD.codes[u.id]?.code || "";
+    const txt = inviteText(u.name, code);
+    const tg = "https://t.me/share/url?url=" + encodeURIComponent(SITE) + "&text=" + encodeURIComponent(txt.replace(`🔗 Sayt: ${SITE}\n`, ""));
+    return `<div class="invite${AD.fresh === u.id ? " fresh" : ""}">
+<div class="ihead"><b>O'quvchiga yuborish uchun xabar</b><span>Link, ism, kod va yo'riqnoma — nusxa olib Telegram yoki SMS orqali yuboring.</span></div>
+${code ? "" : `<form class="icode" id="icode"><label class="fld">Bu o'quvchining kodi saqlanmagan. Kodni kiriting — xabarga qo'shiladi:<input id="icodeIn" autocomplete="off" placeholder="masalan: 482915"></label><button class="btn ghost" type="submit">Saqlash</button></form>`}
+<pre class="itext" id="itext">${esc(txt)}</pre>
+<div class="ibtns"><button class="btn" type="button" id="icopy">📋 Nusxa olish</button><a class="btn ghost" id="itg" href="${tg}" target="_blank" rel="noopener">Telegram orqali yuborish</a><span class="istat" id="istat" role="status"></span></div>
+</div>`;
+  }
   const creator = initializeApp(FIREBASE_CONFIG, "creator");
   const creatorAuth = initializeAuth(creator, { persistence: inMemoryPersistence });
 
@@ -559,6 +600,7 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
     const tv = Object.values(u.tests).map(t => t.best);
     const avg = tv.length ? Math.round(tv.reduce((a, b) => a + b, 0) / tv.length) : null;
     el.innerHTML = `<div class="dhead"><h3>${esc(u.name)}</h3><button class="btn ghost" id="del">O'chirish</button></div>
+${inviteHTML(u)}
 <div class="kpi">
 <div><b class="r">${p}%</b><span>${u.done.size} / ${TOTAL} dars o'tildi</span></div>
 <div><b>${curStage(u.done) + 1}</b><span>joriy bosqich</span></div>
@@ -570,6 +612,17 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
 <p class="hint" style="margin-bottom:10px">Har bir darsda test (eng yaxshi natija) va uyga vazifa natijasi ko'rsatilgan. Belgilasangiz, dars o'quvchi uchun "o'tilgan" bo'ladi va keyingisi ochiladi.</p>
 <div id="aplan">${planHTML({ U: u, admin: true, q: "", cls: "all", onlyLeft: false, open: AD.open, pfx: "as", mode: "check" })}</div>
 <p class="hint">Hisob ${fmt(u.createdAt)} da yaratilgan.</p>`;
+    $("icopy").addEventListener("click", async () => {
+      const ok = await copyText(inviteText(u.name, AD.codes[u.id]?.code || ""));
+      $("istat").textContent = ok ? "✓ Nusxa olindi — endi o'quvchiga yuboring" : "Nusxa olinmadi — matnni belgilab, qo'lda nusxa oling";
+      if (!ok) getSelection().selectAllChildren($("itext"));
+    });
+    $("icode")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const c = $("icodeIn").value.trim();
+      if (!c) return;
+      setDoc(doc(db, "codes", u.id), { code: c, name: u.name }).catch(err => alertBox(authMsg(err)));
+    });
     const del = $("del");
     del.addEventListener("click", () => {
       if (!del.dataset.sure) {
@@ -577,7 +630,7 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
         setTimeout(() => { if ($("del") === del) { delete del.dataset.sure; del.textContent = "O'chirish"; del.classList.remove("red"); del.style.color = ""; } }, 4000);
         return;
       }
-      deleteDoc(doc(db, "users", u.id)).then(() => { AD.sel = null; }).catch(err => alertBox(authMsg(err)));
+      deleteDoc(doc(db, "users", u.id)).then(() => { AD.sel = null; deleteDoc(doc(db, "codes", u.id)).catch(() => {}); }).catch(err => alertBox(authMsg(err)));
     });
   }
   const alertBox = t => { $("detail").insertAdjacentHTML("afterbegin", `<p class="err">${esc(t)}</p>`); };
@@ -596,6 +649,10 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
     d.open ? AD.open.add(+d.dataset.s) : AD.open.delete(+d.dataset.s);
   }, true);
 
+  $("agen").addEventListener("click", () => {
+    const r = new Uint32Array(1); crypto.getRandomValues(r);
+    $("acode").value = String(100000 + r[0] % 900000);
+  });
   $("af").addEventListener("submit", async e => {
     e.preventDefault();
     const name = $("aname").value.trim(), code = $("acode").value.trim();
@@ -608,9 +665,13 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
       const cred = await createUserWithEmailAndPassword(creatorAuth, toEmail(name), code);
       await setDoc(doc(db, "users", cred.user.uid), { name, done: [], doneAt: {}, tests: {}, stage: {}, hw: {}, createdAt: serverTimestamp(), lastSeen: null });
       await signOut(creatorAuth);
-      AD.sel = cred.user.uid;
+      AD.codes[cred.user.uid] = { code, name };
+      await setDoc(doc(db, "codes", cred.user.uid), { code, name }).catch(() => {});
+      AD.sel = cred.user.uid; AD.fresh = cred.user.uid;
       $("aname").value = ""; $("acode").value = "";
-      er.className = "ok"; er.textContent = `${name} qo'shildi. Kirish: ism "${name}", kod "${code}".`;
+      er.className = "ok"; er.textContent = `${name} qo'shildi. Yuborish uchun xabar o'quvchi kartasida tayyor — "Nusxa olish"ni bosing.`;
+      renderList(); renderDetail();
+      document.querySelector(".invite")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
     } catch (err) { er.textContent = authMsg(err); }
     finally { $("abtn").disabled = false; $("abtn").textContent = "Qo'shish"; }
   });
@@ -632,5 +693,9 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
       if (!AD.sel && AD.list.length === 1) AD.sel = AD.list[0].id;
       renderList(); renderDetail();
     }, err => { $("slist").innerHTML = `<p class="err">${esc(authMsg(err))}</p>`; }));
+    unsubs.push(onSnapshot(collection(db, "codes"), qs => {
+      AD.codes = Object.fromEntries(qs.docs.map(d => [d.id, d.data()]));
+      renderDetail();
+    }, () => {}));
   }
 }

@@ -73,7 +73,7 @@ for (const n of todo) {
 <ol class="hw">${items}</ol>
 <section class="key"><div class="head"><div><div class="k">${n}-dars · Faqat o'qituvchi uchun</div><h2>Javoblar kaliti</h2></div><div class="logo">∑</div></div>
 <table><tr><th>№</th><th>Javob</th></tr>${key}</table>
-<p class="foot">Matematika 6–7-sinf kursi · ${esc(meta.src)}</p></section>
+<p class="foot">Matematika kursi</p></section>
 <script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});document.querySelectorAll('details').forEach(d=>d.open=true);</script>
 </body></html>`;
   const src = join(tmp, `uy-${pad(n)}.html`);

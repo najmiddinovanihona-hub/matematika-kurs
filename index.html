@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matematika 6–7-sinf</title>
-<meta name="description" content="6 va 7-sinf matematika kursi: 84 dars, 14 bosqich, osondan qiyinga.">
+<title>Matematika kursi</title>
+<meta name="description" content="Matematika kursi: 84 dars, 14 bosqich, osondan qiyinga.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3fbf'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 </head>
@@ -21,12 +21,12 @@
 <!-- ============ KIRISH ============ -->
 <div id="login" hidden>
   <div class="lside">
-    <div class="logo"><i>∑</i>Matematika 6–7</div>
+    <div class="logo"><i>∑</i>Matematika kursi</div>
     <div>
       <h1>Darsga xush kelibsiz</h1>
       <p>Ismingiz va kodingiz bilan kiring. O'tgan darslaringiz saqlanib boradi — istalgan qurilmadan davom ettirasiz.</p>
     </div>
-    <div class="nums"><div><b>84</b><span>dars</span></div><div><b>14</b><span>bosqich</span></div><div><b>5</b><span>darslik</span></div></div>
+    <div class="nums"><div><b>84</b><span>dars</span></div><div><b>14</b><span>bosqich</span></div><div><b>3</b><span>daraja</span></div></div>
   </div>
   <div class="lform paper">
     <form class="card" id="lf" novalidate>
@@ -43,11 +43,10 @@
 <!-- ============ O'QUVCHI ============ -->
 <div id="student" hidden>
   <header><div class="wrap">
-    <a class="logo" href="#bosh"><i>∑</i><span>Matematika 6–7</span></a>
+    <a class="logo" href="#bosh"><i>∑</i><span>Matematika kursi</span></a>
     <nav>
       <a href="#bosh">Bosh sahifa</a>
       <a href="#dars-rejasi">Dars rejasi</a>
-      <a href="#manbalar">Manbalar</a>
     </nav>
     <div class="who"><span id="sname"></span><button class="out" id="toAdmin" hidden>← Admin panel</button><button class="out" data-out>Chiqish</button></div>
   </div></header>
@@ -89,8 +88,8 @@
     <div class="tools">
       <input class="q" id="q" type="search" placeholder="Mavzuni qidiring: masalan, foiz, EKUB, uchburchak" aria-label="Mavzu qidirish">
       <div class="row">
-        <div class="seg" id="cls" role="group" aria-label="Sinf">
-          <button data-c="all" class="on">Hammasi</button><button data-c="6">6-sinf</button><button data-c="7">7-sinf</button>
+        <div class="seg" id="cls" role="group" aria-label="Daraja">
+          <button data-c="all" class="on">Hammasi</button><button data-c="Boshlang'ich">Boshlang'ich</button><button data-c="O'rta">O'rta</button><button data-c="Yuqori">Yuqori</button>
         </div>
         <label class="chk"><input type="checkbox" id="left"> O'tilmaganlar</label>
       </div>
@@ -99,14 +98,8 @@
     <div id="plan"></div>
   </div></section>
 
-  <section id="manbalar"><div class="wrap">
-    <h2>Manbalar</h2>
-    <p class="lead">Rejadagi qisqartmalar shu kitoblarga ishora qiladi. Qavs ichidagi raqam — darslik beti.</p>
-    <div class="books" id="books"></div>
-    <div class="note">7-sinf matematikaning 2-qismi hozircha yo'q, shuning uchun 7-sinf algebrasi asosan "Algebra 7" darsligidan olingan. Mashq va testlar uchun 6-sinf (1–2 qism) va 7-sinf (1-qism) mashq daftarlaridan foydalaniladi.</div>
-  </div></section>
   </div>
-  <footer><div class="wrap">Matematika 6–7-sinf kursi</div></footer>
+  <footer><div class="wrap">Matematika kursi</div></footer>
 </div>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -130,10 +123,10 @@
         <form class="panel" id="af" style="margin-top:16px" novalidate>
           <h3>Yangi o'quvchi</h3>
           <label class="fld">Ism<input id="aname" autocomplete="off" required></label>
-          <label class="fld">Kod (kamida 6 belgi)<input id="acode" autocomplete="new-password" required></label>
+          <label class="fld">Kod (kamida 6 belgi)<span class="crow"><input id="acode" autocomplete="new-password" required><button class="btn ghost" type="button" id="agen" title="Tasodifiy 6 xonali kod">Kod yaratish</button></span></label>
           <button class="btn w" id="abtn" type="submit">Qo'shish</button>
           <p class="err" id="aerr" role="alert"></p>
-          <p class="hint">Ism va kodni o'quvchiga bering — u shu bilan kiradi.</p>
+          <p class="hint">Qo'shgandan keyin o'quvchi kartasida unga yuborish uchun tayyor xabar chiqadi: link, ism, kod va yo'riqnoma.</p>
         </form>
       </div>
       <div id="detail" class="panel"><p class="hint">Chapdan o'quvchini tanlang yoki yangisini qo'shing.</p></div>
@@ -147,6 +140,6 @@
   </div></section>
 </div>
 
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

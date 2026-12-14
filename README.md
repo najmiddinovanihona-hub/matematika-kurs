@@ -1,6 +1,6 @@
-# Matematika 6–7-sinf kursi
+# Matematika kursi
 
-6 va 7-sinf matematika darsliklari asosida tuzilgan kurs sayti: 84 dars, 14 bosqich, osondan qiyinga.
+Matematika kursi sayti: 84 dars, 14 bosqich, 3 daraja (boshlang'ich, o'rta, yuqori), osondan qiyinga.
 
 - **O'quvchi** ism va kod bilan kiradi, o'tgan darslarini belgilaydi — hammasi Firebase'da doimiy saqlanadi va istalgan qurilmadan ko'rinadi.
 - **Admin** o'quvchi qo'shadi, har birining progressini, oxirgi kirishini va qaysi darsni qachon o'tganini ko'radi.

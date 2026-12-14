@@ -306,3 +306,18 @@ fieldset.tq legend{display:contents}
 .mbtns .btn{flex:1;min-width:150px;text-align:center;justify-content:center}
 .mat.off{opacity:.55}
 .mat.off .n{background:var(--soft);color:var(--mut)}
+
+/* ===== Admin: o'quvchiga yuboriladigan xabar ===== */
+.crow{display:flex;gap:8px}
+.crow input{flex:1;min-width:0}
+.crow .btn{flex:none;padding-inline:12px}
+.invite{border:1px solid var(--line);border-left:6px solid var(--blue2);background:var(--soft);border-radius:16px;padding:14px 16px;margin:12px 0 16px}
+.invite.fresh{animation:inviteIn 1.4s ease}
+@keyframes inviteIn{0%{box-shadow:0 0 0 0 rgba(47,85,224,.6)}100%{box-shadow:0 0 0 14px rgba(47,85,224,0)}}
+.ihead b{display:block;font-size:17px}
+.ihead span{font-size:14px;color:var(--mut)}
+.itext{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;max-height:260px;overflow:auto}
+.ibtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.istat{font-weight:700;color:var(--blue2);font-size:14px}
+.icode{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}
+.icode .fld{flex:1;min-width:220px;margin:0}

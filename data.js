@@ -38,13 +38,14 @@ const RAW = [
     ["Kombinatorikaning asosiy qoidalari", "A7, 146"], ["Kombinatorik masalalar turlari va yechish usullari", "A7, 150–156"]]],
 ];
 
+// Daraja bosqichga qarab: 1–5 boshlang'ich, 6–10 o'rta, 11–14 yuqori
+export const LEVELS = ["Boshlang'ich", "O'rta", "Yuqori"];
 let n = 0;
 export const STAGES = RAW.map(([name, ls], i) => ({
   i, name,
   ls: ls.map(([t, src]) => {
     n++;
-    const c6 = /M6/.test(src), c7 = /M7|A7|G7/.test(src);
-    return { n, t, src, cls: c6 && c7 ? "6–7" : c6 ? "6" : "7" };
+    return { n, t, src, lvl: LEVELS[i < 5 ? 0 : i < 10 ? 1 : 2] };
   }),
 }));
 export const TOTAL = n;
