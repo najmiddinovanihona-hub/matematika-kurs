@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika 6–7-sinf</title>
+<meta name="description" content="6 va 7-sinf matematika kursi: 84 dars, 14 bosqich, osondan qiyinga.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3fbf'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='900'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="boot"><div><div class="spin"></div>Yuklanmoqda…</div></div>
+
+<!-- ============ KIRISH ============ -->
+<div id="login" hidden>
+  <div class="lside">
+    <div class="logo"><i>∑</i>Matematika 6–7</div>
+    <div>
+      <h1>Darsga xush kelibsiz</h1>
+      <p>Ismingiz va kodingiz bilan kiring. O'tgan darslaringiz saqlanib boradi — istalgan qurilmadan davom ettirasiz.</p>
+    </div>
+    <div class="nums"><div><b>84</b><span>dars</span></div><div><b>14</b><span>bosqich</span></div><div><b>5</b><span>darslik</span></div></div>
+  </div>
+  <div class="lform paper">
+    <form class="card" id="lf" novalidate>
+      <h2>Kirish</h2>
+      <label class="fld">Ism<input id="lname" autocomplete="username" required></label>
+      <label class="fld">Kod<input id="lcode" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+      <button class="btn w" id="lbtn" type="submit">Kirish</button>
+      <p class="err" id="lerr" role="alert"></p>
+      <div class="setup" id="nocfg" hidden>Sayt hali Firebase'ga ulanmagan. <b>config.js</b> fayliga Firebase sozlamalarini qo'shing (README'da yozilgan).</div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ O'QUVCHI ============ -->
+<div id="student" hidden>
+  <header><div class="wrap">
+    <a class="logo" href="#bosh"><i>∑</i><span>Matematika 6–7</span></a>
+    <nav>
+      <a href="#bosh">Bosh sahifa</a>
+      <a href="#dars-rejasi">Dars rejasi</a>
+      <a href="#manbalar">Manbalar</a>
+    </nav>
+    <div class="who"><span id="sname"></span><button class="out" data-out>Chiqish</button></div>
+  </div></header>
+
+  <div class="hero" id="bosh"><div class="wrap">
+    <div style="padding-bottom:clamp(28px,5vw,64px)">
+      <h1 id="hello">Salom!</h1>
+      <p id="hsub">Mavzular osondan qiyinga, har biri oldingisiga tayanib boradi.</p>
+      <div class="nums"><div><b id="hdone">0</b><span>dars o'tildi</span></div><div><b id="hpct">0%</b><span>kurs</span></div><div><b id="hstage">1</b><span>joriy bosqich</span></div></div>
+      <a class="btn white" href="#dars-rejasi" id="hgo">Davom ettirish</a>
+    </div>
+    <div class="stairs" id="stairs" aria-label="14 bosqich, osondan qiyinga">
+      <span class="lab l1">Oson</span><span class="lab l2">Qiyin</span>
+    </div>
+  </div></div>
+
+  <section class="paper" id="dars-rejasi"><div class="wrap">
+    <h2>Dars rejasi</h2>
+    <p class="lead">Har bir dars yonida darslik va bet ko'rsatilgan. O'tilgan darsni belgilang — u darhol saqlanadi.</p>
+    <div class="tools">
+      <input class="q" id="q" type="search" placeholder="Mavzuni qidiring: masalan, foiz, EKUB, uchburchak" aria-label="Mavzu qidirish">
+      <div class="row">
+        <div class="seg" id="cls" role="group" aria-label="Sinf">
+          <button data-c="all" class="on">Hammasi</button><button data-c="6">6-sinf</button><button data-c="7">7-sinf</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="left"> O'tilmaganlar</label>
+      </div>
+      <div class="prog"><span><b id="dn">0</b> / 84 o'tildi</span><div class="bar"><i id="bi"></i></div><span class="sync" id="sync">Saqlangan</span></div>
+    </div>
+    <div id="plan"></div>
+  </div></section>
+
+  <section id="manbalar"><div class="wrap">
+    <h2>Manbalar</h2>
+    <p class="lead">Rejadagi qisqartmalar shu kitoblarga ishora qiladi. Qavs ichidagi raqam — darslik beti.</p>
+    <div class="books" id="books"></div>
+    <div class="note">7-sinf matematikaning 2-qismi hozircha yo'q, shuning uchun 7-sinf algebrasi asosan "Algebra 7" darsligidan olingan. Mashq va testlar uchun 6-sinf (1–2 qism) va 7-sinf (1-qism) mashq daftarlaridan foydalaniladi.</div>
+  </div></section>
+  <footer><div class="wrap">Matematika 6–7-sinf kursi · Darslar tez orada qo'shiladi</div></footer>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div id="admin" hidden>
+  <header><div class="wrap">
+    <a class="logo" href="#"><i>∑</i><span>Admin panel</span></a>
+    <div class="who"><span>Admin</span><button class="out" data-out>Chiqish</button></div>
+  </div></header>
+  <section class="paper"><div class="wrap">
+    <h2>O'quvchilar</h2>
+    <p class="lead">O'quvchini tanlang — uning progressi, qachon kirgani va qaysi darslarni qachon o'tgani ko'rinadi. Darslarni o'zingiz ham belgilashingiz mumkin.</p>
+    <div class="adm">
+      <div>
+        <div class="panel">
+          <h3>Ro'yxat</h3>
+          <div class="stu" id="slist"><p class="hint">Yuklanmoqda…</p></div>
+        </div>
+        <form class="panel" id="af" style="margin-top:16px" novalidate>
+          <h3>Yangi o'quvchi</h3>
+          <label class="fld">Ism<input id="aname" autocomplete="off" required></label>
+          <label class="fld">Kod (kamida 6 belgi)<input id="acode" autocomplete="new-password" required></label>
+          <button class="btn w" id="abtn" type="submit">Qo'shish</button>
+          <p class="err" id="aerr" role="alert"></p>
+          <p class="hint">Ism va kodni o'quvchiga bering — u shu bilan kiradi.</p>
+        </form>
+      </div>
+      <div id="detail" class="panel"><p class="hint">Chapdan o'quvchini tanlang yoki yangisini qo'shing.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
