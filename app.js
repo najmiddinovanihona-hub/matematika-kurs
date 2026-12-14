@@ -6,12 +6,12 @@ import {
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
   doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot,
-  arrayUnion, arrayRemove, serverTimestamp, deleteField,
+  arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
 import { STAGES, TOTAL, READY, PASS } from "./data.js?v=5";
 
-const VER = "5";
+const VER = "6";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -29,6 +29,21 @@ const ago = d => {
   if (h < 24) return `${h} soat oldin`;
   return `${Math.round(h / 24)} kun oldin`;
 };
+const WD = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
+const dur = ms => {
+  const m = Math.round(ms / 60000);
+  if (m < 1) return "1 daqiqadan kam";
+  if (m < 60) return `${m} daqiqa`;
+  return `${Math.floor(m / 60)} soat${m % 60 ? " " + (m % 60) + " daqiqa" : ""}`;
+};
+const ONLINE_MS = 5 * 60000;
+function devName() {
+  const ua = navigator.userAgent;
+  const type = /iPad|Tablet/i.test(ua) ? "Planshet" : /Mobi|Android|iPhone/i.test(ua) ? "Telefon" : "Kompyuter";
+  const os = /Android/i.test(ua) ? "Android" : /iPhone|iPad|iOS/i.test(ua) ? "iOS" : /Windows/i.test(ua) ? "Windows" : /Mac OS/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "";
+  const br = /YaBrowser/i.test(ua) ? "Yandex" : /Edg\//i.test(ua) ? "Edge" : /OPR\//i.test(ua) ? "Opera" : /Firefox/i.test(ua) ? "Firefox" : /Chrome/i.test(ua) ? "Chrome" : /Safari/i.test(ua) ? "Safari" : "";
+  return [type, os, br].filter(Boolean).join(" · ");
+}
 const toDate = t => (t && t.toDate ? t.toDate() : t instanceof Date ? t : null);
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -509,6 +524,31 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
   });
   $("toAdmin").addEventListener("click", () => { show("admin"); history.replaceState(null, "", location.pathname); scrollTo(0, 0); });
 
+  // ----- Kirishlarni yozib borish (har bir kirish: vaqt, davomiylik, qurilma) -----
+  const V = { ref: null, hb: null, hiddenAt: 0 };
+  function startVisit() {
+    if (V.ref || S.admin || !S.uid) return;
+    V.ref = doc(collection(db, "users", S.uid, "visits"));
+    setDoc(V.ref, { at: serverTimestamp(), last: serverTimestamp(), dev: devName() }).catch(() => { V.ref = null; });
+    clearInterval(V.hb);
+    V.hb = setInterval(beat, 2 * 60000);
+  }
+  function beat() {
+    if (!V.ref) return;
+    updateDoc(V.ref, { last: serverTimestamp() }).catch(() => {});
+    updateDoc(userRef(), { lastSeen: serverTimestamp() }).catch(() => {});
+    unsubs.push(stopVisit);
+  }
+  function stopVisit() { clearInterval(V.hb); V.ref = null; }
+  document.addEventListener("visibilitychange", () => {
+    if (!V.ref && !V.hiddenAt) return;
+    if (document.hidden) { beat(); clearInterval(V.hb); V.hiddenAt = Date.now(); return; }
+    // 30 daqiqadan ko'p yopiq turgan bo'lsa — yangi kirish deb hisoblanadi
+    if (V.hiddenAt && Date.now() - V.hiddenAt > 30 * 60000) { V.ref = null; V.hiddenAt = 0; startVisit(); }
+    else if (V.ref) { V.hiddenAt = 0; beat(); clearInterval(V.hb); V.hb = setInterval(beat, 2 * 60000); }
+  });
+  addEventListener("pagehide", beat);
+
   function startStudent(user) {
     S.uid = user.uid; S.first = true; S.admin = false; S.U = emptyU();
     $("hsub").textContent = "Har bir dars: nazariya, sinf ishi, uyga vazifa va test. Testdan o'tsangiz keyingi dars ochiladi.";
@@ -525,7 +565,7 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
       $("hello").textContent = `Salom, ${u.name.split(" ")[0]}!`;
       if (S.first) {
         S.first = false; S.open = new Set([curStage(u.done)]);
-        show("student"); route();
+        show("student"); route(); startVisit();
       } else if (!$("home").hidden) renderS();
       else if (CUR?.kind === "l") lessonNav();
     }, err => { show("login"); $("lerr").textContent = authMsg(err); }));
@@ -582,12 +622,13 @@ ${code ? "" : `<form class="icode" id="icode"><label class="fld">Bu o'quvchining
   const creator = initializeApp(FIREBASE_CONFIG, "creator");
   const creatorAuth = initializeAuth(creator, { persistence: inMemoryPersistence });
 
+  const isOnline = u => u.lastSeen && Date.now() - u.lastSeen.getTime() < ONLINE_MS;
   function renderList() {
     const el = $("slist");
     if (!AD.list.length) { el.innerHTML = `<p class="hint">Hali o'quvchi yo'q. Pastdan qo'shing.</p>`; return; }
     el.innerHTML = AD.list.map(u => {
       const p = Math.round(u.done.size / TOTAL * 100);
-      return `<button data-id="${esc(u.id)}" class="${u.id === AD.sel ? "on" : ""}"><b>${esc(u.name)}</b><span class="pc">${p}%</span><div class="bar"><i style="width:${p}%"></i></div><small>${u.done.size}/${TOTAL} dars · ${ago(u.lastSeen)}</small></button>`;
+      return `<button data-id="${esc(u.id)}" class="${u.id === AD.sel ? "on" : ""}"><b>${esc(u.name)}</b><span class="pc">${p}%</span><div class="bar"><i style="width:${p}%"></i></div><small>${u.done.size}/${TOTAL} dars · ${isOnline(u) ? `<span class="online">● hozir saytda</span>` : ago(u.lastSeen)}</small></button>`;
     }).join("");
   }
   function renderDetail() {
@@ -605,13 +646,15 @@ ${inviteHTML(u)}
 <div><b class="r">${p}%</b><span>${u.done.size} / ${TOTAL} dars o'tildi</span></div>
 <div><b>${curStage(u.done) + 1}</b><span>joriy bosqich</span></div>
 <div><b>${avg == null ? "—" : avg + "%"}</b><span>testlar o'rtachasi (eng yaxshi natijalar)</span></div>
-<div><b style="font-size:20px">${ago(u.lastSeen)}</b><span>oxirgi kirish · ${fmt(u.lastSeen)}</span></div>
+<div><b style="font-size:20px">${isOnline(u) ? `<span class="online">● Hozir saytda</span>` : ago(u.lastSeen)}</b><span>oxirgi faollik · ${fmt(u.lastSeen)}</span></div>
 <div><b style="font-size:18px">${lastL ? esc(lastL.n + ". " + lastL.t) : "—"}</b><span>oxirgi o'tilgan dars${lastN ? " · " + fmt(lastN[1]) : ""}</span></div>
 </div>
+<div class="visits" id="visits"><p class="hint">Kirishlar yuklanmoqda…</p></div>
 <div class="sbars">${STAGES.map(s => { const dc = stageDone(u.done, s), f = dc / s.ls.length * 100, r = u.stage[s.i]; return `<div class="sbar"><span>${s.i + 1}. ${esc(s.name)}${r ? ` · test ${r.best}%` : ""}</span><div class="bar"><i style="width:${f}%"></i></div><em>${dc}/${s.ls.length}</em></div>`; }).join("")}</div>
 <p class="hint" style="margin-bottom:10px">Har bir darsda test (eng yaxshi natija) va uyga vazifa natijasi ko'rsatilgan. Belgilasangiz, dars o'quvchi uchun "o'tilgan" bo'ladi va keyingisi ochiladi.</p>
 <div id="aplan">${planHTML({ U: u, admin: true, q: "", cls: "all", onlyLeft: false, open: AD.open, pfx: "as", mode: "check" })}</div>
 <p class="hint">Hisob ${fmt(u.createdAt)} da yaratilgan.</p>`;
+    watchVisits();
     $("icopy").addEventListener("click", async () => {
       const ok = await copyText(inviteText(u.name, AD.codes[u.id]?.code || ""));
       $("istat").textContent = ok ? "✓ Nusxa olindi — endi o'quvchiga yuboring" : "Nusxa olinmadi — matnni belgilab, qo'lda nusxa oling";
@@ -632,6 +675,33 @@ ${inviteHTML(u)}
       }
       deleteDoc(doc(db, "users", u.id)).then(() => { AD.sel = null; deleteDoc(doc(db, "codes", u.id)).catch(() => {}); }).catch(err => alertBox(authMsg(err)));
     });
+  }
+  function watchVisits() {
+    if (AD.vFor === AD.sel) return renderVisits();
+    AD.vUnsub?.(); AD.vUnsub = null; AD.vFor = AD.sel; AD.visits = null;
+    if (!AD.sel) return;
+    AD.vUnsub = onSnapshot(query(collection(db, "users", AD.sel, "visits"), orderBy("at", "desc"), limit(100)), qs => {
+      AD.visits = qs.docs.map(d => { const v = d.data({ serverTimestamps: "estimate" }); return { at: toDate(v.at), last: toDate(v.last), dev: v.dev || "" }; }).filter(v => v.at);
+      renderVisits();
+    }, err => { const el = $("visits"); if (el) el.innerHTML = `<p class="err">${esc(authMsg(err))}</p>`; });
+  }
+  function renderVisits() {
+    const el = $("visits"); if (!el || !AD.visits) return;
+    const vs = AD.visits;
+    if (!vs.length) { el.innerHTML = `<h4>Kirishlar tarixi</h4><p class="hint">Hali kirmagan (yoki bu funksiya qo'shilgandan beri kirmagan).</p>`; return; }
+    const now = Date.now(), day = new Date(); day.setHours(0, 0, 0, 0);
+    const len = v => Math.max(0, (v.last || v.at) - v.at);
+    const today = vs.filter(v => v.at >= day), week = vs.filter(v => now - v.at < 7 * 864e5);
+    const days7 = new Set(week.map(v => v.at.toDateString())).size;
+    const row = (v, i) => {
+      const on = i === 0 && v.last && now - v.last < ONLINE_MS;
+      return `<tr><td><b>${fmtD(v.at)}.${v.at.getFullYear()}</b><br><small>${WD[v.at.getDay()]}</small></td><td>${pad(v.at.getHours())}:${pad(v.at.getMinutes())}</td><td>${on ? `<span class="online">● hozir saytda</span>` : v.last ? `${pad(v.last.getHours())}:${pad(v.last.getMinutes())}` : "—"}</td><td>${dur(len(v))}</td><td><small>${esc(v.dev)}</small></td></tr>`;
+    };
+    el.innerHTML = `<h4>Kirishlar tarixi</h4>
+<div class="vsum"><div><b>${today.length}</b><span>bugun kirdi</span></div><div><b>${week.length}</b><span>so'nggi 7 kunda</span></div><div><b>${days7}/7</b><span>kun faol bo'ldi</span></div><div><b>${dur(week.reduce((a, v) => a + len(v), 0))}</b><span>7 kunda saytda</span></div></div>
+<div class="vtbl"><table><thead><tr><th>Sana</th><th>Kirdi</th><th>Chiqdi</th><th>Davomiyligi</th><th>Qurilma</th></tr></thead><tbody>${vs.slice(0, 10).map(row).join("")}</tbody></table>
+${vs.length > 10 ? `<details><summary>Yana ${vs.length - 10} ta kirishni ko'rsatish</summary><table><tbody>${vs.slice(10).map((v, i) => row(v, i + 10)).join("")}</tbody></table></details>` : ""}</div>
+<p class="hint">"Chiqdi" — o'quvchi saytda oxirgi marta faol bo'lgan vaqt (har 2 daqiqada yangilanadi). Sayt 30 daqiqadan ko'p yopiq tursa, keyingisi yangi kirish hisoblanadi.</p>`;
   }
   const alertBox = t => { $("detail").insertAdjacentHTML("afterbegin", `<p class="err">${esc(t)}</p>`); };
 
@@ -693,6 +763,8 @@ ${inviteHTML(u)}
       if (!AD.sel && AD.list.length === 1) AD.sel = AD.list[0].id;
       renderList(); renderDetail();
     }, err => { $("slist").innerHTML = `<p class="err">${esc(authMsg(err))}</p>`; }));
+    const tick = setInterval(() => { renderList(); }, 60000);
+    unsubs.push(() => { clearInterval(tick); AD.vUnsub?.(); AD.vUnsub = null; AD.vFor = undefined; });
     unsubs.push(onSnapshot(collection(db, "codes"), qs => {
       AD.codes = Object.fromEntries(qs.docs.map(d => [d.id, d.data()]));
       renderDetail();

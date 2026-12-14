@@ -321,3 +321,17 @@ fieldset.tq legend{display:contents}
 .istat{font-weight:700;color:var(--blue2);font-size:14px}
 .icode{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}
 .icode .fld{flex:1;min-width:220px;margin:0}
+
+/* ===== Admin: kirishlar tarixi ===== */
+.online{color:light-dark(#0f8a5f,#3ddc97);font-weight:800}
+.visits{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px;background:var(--card)}
+.visits h4{margin:0 0 10px;font-size:17px}
+.vsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.vsum div{background:var(--soft);border-radius:12px;padding:8px 10px}
+.vsum b{display:block;font-size:20px;line-height:1.2}
+.vsum span{font-size:13px;color:var(--mut)}
+.vtbl{overflow-x:auto}
+.vtbl table{border-collapse:collapse;width:100%;font-size:14px}
+.vtbl th,.vtbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;white-space:nowrap}
+.vtbl th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.vtbl details summary{cursor:pointer;font-weight:800;color:var(--blue2);min-height:40px;display:flex;align-items:center}

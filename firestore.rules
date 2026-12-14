@@ -21,6 +21,16 @@ service cloud.firestore {
       );
     }
 
+    // Kirishlar tarixi: o'quvchi o'zinikini yozadi, admin ko'radi
+    match /users/{uid}/visits/{vid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null && request.auth.uid == uid &&
+        request.resource.data.keys().hasOnly(['at', 'last', 'dev']);
+      allow update: if request.auth != null && request.auth.uid == uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['last']);
+      allow delete: if isAdmin();
+    }
+
     // O'quvchilarga berilgan kodlar — faqat admin ko'radi
     match /codes/{uid} {
       allow read, write: if isAdmin();
