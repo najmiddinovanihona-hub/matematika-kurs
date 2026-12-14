@@ -74,7 +74,7 @@ function planHTML(ctx) {
 <summary><div class="num">${s.i + 1}</div><div><h3>${hi(s.name)}</h3><div class="meta">${a === b ? a : a + "–" + b}-darslar · ${s.ls.length} ta dars</div></div><div class="cnt${dc === s.ls.length ? " full" : ""}"><span class="cv">${dc}/${s.ls.length}</span><span class="arr">▾</span></div></summary>
 <ol>${ls.map(l => {
       const d = ctx.done.has(l.n), at = ctx.at[l.n];
-      return `<li class="${d ? "done" : ""}"><span class="n">${l.n}</span><div><span class="t">${hi(l.t)}</span><span class="s">${esc(l.src)}<span class="tag">${l.cls}-sinf</span>${d && at ? `<span class="when" title="${fmt(at)}">✓ ${fmtD(at)}</span>` : ""}</span></div><label title="O'tildi"><input type="checkbox" data-n="${l.n}" ${d ? "checked" : ""} aria-label="${l.n}-dars o'tildi"></label></li>`;
+      return `<li class="${d ? "done" : ""}"><span class="n">${l.n}</span><div><span class="t">${hi(l.t)}</span><span class="s">${esc(l.src)}<span class="tag">${l.cls}-sinf</span>${d && at ? `<span class="when" title="${fmt(at)}">✓ ${fmtD(at)}</span>` : ""}</span></div>${ctx.ro ? "<span></span>" : `<label title="O'tildi"><input type="checkbox" data-n="${l.n}" ${d ? "checked" : ""} aria-label="${l.n}-dars o'tildi"></label>`}</li>`;
     }).join("")}
 <li class="test"><span class="n">✓</span><div><span class="t">Bosqich bo'yicha takrorlash testi</span><span class="s">Kitobdagi "O'ylab ko'ring" va "Bilimingizni sinab ko'ring" bo'limlari asosida</span></div><span></span></li></ol></details>`;
   }
@@ -153,7 +153,10 @@ function start() {
     $("dn").textContent = c; $("bi").style.width = (c / TOTAL * 100) + "%";
     $("hdone").textContent = c; $("hpct").textContent = Math.round(c / TOTAL * 100) + "%";
     const cs = curStage(S.done); $("hstage").textContent = cs + 1;
-    $("hgo").textContent = c ? "Davom ettirish" : "Boshlash";
+    $("hgo").textContent = S.ro ? "Dars rejasini ko'rish" : c ? "Davom ettirish" : "Boshlash";
+    $("hnums").hidden = !!S.ro;
+    $("prog").hidden = !!S.ro;
+    $("toAdmin").hidden = !S.ro;
     stairs.querySelectorAll("button").forEach(b => {
       const s = STAGES[+b.dataset.go], f = stageDone(S.done, s) / s.ls.length;
       b.querySelector("i").style.height = (f * 100) + "%";
@@ -198,8 +201,19 @@ function start() {
   }, { rootMargin: "-40% 0px -55% 0px" });
   ["bosh", "dars-rejasi", "manbalar"].forEach(id => navObs.observe($(id)));
 
+  // Admin: kurs sahifasini ko'rish (faqat o'qish) va qaytish
+  $("toCourse").addEventListener("click", () => {
+    S.ro = true; S.done = new Set(); S.at = {}; S.open = new Set([0]);
+    $("sname").textContent = "";
+    $("hello").textContent = "Kurs sahifasi";
+    $("hsub").textContent = "O'quvchi ko'radigan sahifa. Bu yerda faqat ko'rasiz — progressni admin panelda belgilaysiz.";
+    show("student"); renderS(); scrollTo(0, 0);
+  });
+  $("toAdmin").addEventListener("click", () => { show("admin"); scrollTo(0, 0); });
+
   function startStudent(user) {
-    S.uid = user.uid; S.first = true;
+    S.uid = user.uid; S.first = true; S.ro = false;
+    $("hsub").textContent = "Mavzular osondan qiyinga, har biri oldingisiga tayanib boradi.";
     const ref = doc(db, "users", user.uid);
     unsubs.push(onSnapshot(ref, snap => {
       if (!snap.exists()) {

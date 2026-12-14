@@ -46,14 +46,14 @@
       <a href="#dars-rejasi">Dars rejasi</a>
       <a href="#manbalar">Manbalar</a>
     </nav>
-    <div class="who"><span id="sname"></span><button class="out" data-out>Chiqish</button></div>
+    <div class="who"><span id="sname"></span><button class="out" id="toAdmin" hidden>← Admin panel</button><button class="out" data-out>Chiqish</button></div>
   </div></header>
 
   <div class="hero" id="bosh"><div class="wrap">
     <div style="padding-bottom:clamp(28px,5vw,64px)">
       <h1 id="hello">Salom!</h1>
       <p id="hsub">Mavzular osondan qiyinga, har biri oldingisiga tayanib boradi.</p>
-      <div class="nums"><div><b id="hdone">0</b><span>dars o'tildi</span></div><div><b id="hpct">0%</b><span>kurs</span></div><div><b id="hstage">1</b><span>joriy bosqich</span></div></div>
+      <div class="nums" id="hnums"><div><b id="hdone">0</b><span>dars o'tildi</span></div><div><b id="hpct">0%</b><span>kurs</span></div><div><b id="hstage">1</b><span>joriy bosqich</span></div></div>
       <a class="btn white" href="#dars-rejasi" id="hgo">Davom ettirish</a>
     </div>
     <div class="stairs" id="stairs" aria-label="14 bosqich, osondan qiyinga">
@@ -72,7 +72,7 @@
         </div>
         <label class="chk"><input type="checkbox" id="left"> O'tilmaganlar</label>
       </div>
-      <div class="prog"><span><b id="dn">0</b> / 84 o'tildi</span><div class="bar"><i id="bi"></i></div><span class="sync" id="sync">Saqlangan</span></div>
+      <div class="prog" id="prog"><span><b id="dn">0</b> / 84 o'tildi</span><div class="bar"><i id="bi"></i></div><span class="sync" id="sync">Saqlangan</span></div>
     </div>
     <div id="plan"></div>
   </div></section>
@@ -90,7 +90,7 @@
 <div id="admin" hidden>
   <header><div class="wrap">
     <a class="logo" href="#"><i>∑</i><span>Admin panel</span></a>
-    <div class="who"><span>Admin</span><button class="out" data-out>Chiqish</button></div>
+    <div class="who"><button class="out" id="toCourse">Kurs sahifasi →</button><button class="out" data-out>Chiqish</button></div>
   </div></header>
   <section class="paper"><div class="wrap">
     <h2>O'quvchilar</h2>
@@ -115,6 +115,6 @@
   </div></section>
 </div>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
