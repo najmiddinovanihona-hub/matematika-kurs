@@ -7,7 +7,13 @@
 
 Sayt oddiy HTML/CSS/JavaScript, hech qanday yig'ish (build) kerak emas. GitHub Pages'da ishlaydi.
 
-## Firebase'ni ulash (bir marta, ~5 daqiqa)
+## Firebase
+
+Sayt `matematika-kurs` Firebase loyihasiga ulangan (Authentication: Email/Password, Firestore: eur3, qoidalar joylangan).
+
+**Admin akkaunt:** Firebase Console → Authentication → Users → **Add user** → Email: `admin@example.com`, Password: admin kodingiz. Saytga ism `admin` va shu kod bilan kirasiz.
+
+### Yangi loyihaga ulash kerak bo'lsa
 
 1. [console.firebase.google.com](https://console.firebase.google.com) → **Add project** → nom bering (masalan `matematika-kurs`). Google Analytics shart emas.
 2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save.**
