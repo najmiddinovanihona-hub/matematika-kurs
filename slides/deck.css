@@ -1,0 +1,129 @@
+/* Matematika 6–7 — prezentatsiya dvigateli */
+:root{
+  --bg:#0e1430;--bg2:#141c40;--ink:#eef1fb;--mut:#a7b0cf;--line:#28326a;
+  --blue:#2f55e0;--blue2:#5b7cff;--sky:#8fb0ff;--red:#ff5a66;--yel:#ffd84a;--grn:#3cc7b0;
+  --soft:#1b2550;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#070b1d;color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+.deck{position:fixed;inset:0}
+/* 16:9 sahna, ekranga moslab kattalashtiriladi (deck.js) */
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;font-size:28px;line-height:1.45}
+.slide{position:absolute;inset:0;padding:52px 72px 48px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(1200px 600px at 100% 0%,#1d2a6b 0%,transparent 60%),
+    linear-gradient(var(--bg),var(--bg)) ;
+  background-color:var(--bg);
+  visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s;display:flex;flex-direction:column}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:40px 40px;mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+.slide.on{visibility:visible;opacity:1;transition:opacity .45s ease}
+.slide>*{position:relative}
+
+/* Tipografiya */
+.slide h1{font-size:64px;line-height:1.05;margin:0 0 18px;font-weight:900;letter-spacing:-.5px}
+.slide h2{font-size:44px;line-height:1.1;margin:0 0 22px;font-weight:900}
+.slide h3{font-size:30px;margin:0 0 12px;font-weight:800}
+.slide p,.slide li{font-size:28px;line-height:1.45;margin:0 0 12px}
+.slide ul,.slide ol{margin:0;padding-left:34px}
+.slide small,.mut{color:var(--mut)}
+.kicker{display:inline-block;font-size:18px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
+.big{font-size:96px;font-weight:900;line-height:1}
+.hl{color:var(--yel)}.rd{color:var(--red)}.bl{color:var(--sky)}.gr{color:var(--grn)}
+mark{background:none;color:var(--yel);font-weight:900}
+.katex{font-size:1.05em}
+.katex-display{margin:14px 0}
+
+/* Tartib */
+.row{display:flex;gap:28px;align-items:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;flex:1}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.grow{flex:1}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px 28px}
+.card.def{border-left:8px solid var(--blue2)}
+.card.rule{border-left:8px solid var(--red)}
+.card.tip{border-left:8px solid var(--yel)}
+.card.fact{border-left:8px solid var(--grn)}
+.card>b:first-child{display:block;font-size:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;color:var(--sky)}
+.card.rule>b:first-child{color:var(--red)}.card.tip>b:first-child{color:var(--yel)}.card.fact>b:first-child{color:var(--grn)}
+.pill{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-weight:800;font-size:22px}
+.chip{display:inline-grid;place-items:center;min-width:64px;height:64px;padding:0 14px;border-radius:16px;background:var(--blue);font-size:30px;font-weight:900;color:#fff}
+.chip.r{background:var(--red)}.chip.y{background:var(--yel);color:#1a1600}.chip.g{background:var(--grn);color:#052620}.chip.o{background:transparent;border:2px solid var(--line);color:var(--mut)}
+.slide svg:not(.katex *){display:block;max-width:100%;height:auto;overflow:visible}
+.slide svg text{font-family:Nunito,system-ui,sans-serif}
+table.t{border-collapse:collapse;font-size:26px}
+table.t th,table.t td{border:1px solid var(--line);padding:10px 16px;text-align:center}
+table.t th{background:var(--soft)}
+.q{font-size:30px;font-weight:700}
+.ans{margin-top:14px;font-size:30px;font-weight:900;color:var(--yel)}
+
+/* Sarlavha slaydi */
+.slide.title{justify-content:center;background:radial-gradient(900px 600px at 85% 20%,#3b5cf0 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#7a1f3a 0%,transparent 60%),var(--bg)}
+.slide.title h1{font-size:76px;max-width:16ch}
+.slide.end{justify-content:center;align-items:center;text-align:center}
+
+/* ===== Animatsiyalar =====
+   Slayd ochilganda .on qo'shiladi va animatsiyalar boshlanadi.
+   Kechikish: style="--d:.6s"  */
+.slide .a-up,.slide .a-down,.slide .a-left,.slide .a-right,.slide .a-pop,.slide .a-fade,.slide .a-zoom,.slide .a-spin{opacity:0}
+.slide.on .a-up{animation:aUp .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.slide.on .a-down{animation:aDown .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.slide.on .a-left{animation:aLeft .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.slide.on .a-right{animation:aRight .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.slide.on .a-pop{animation:aPop .6s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
+.slide.on .a-fade{animation:aFade .8s ease var(--d,0s) both}
+.slide.on .a-zoom{animation:aZoom .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.slide.on .a-spin{animation:aSpin .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+/* Doimiy harakat */
+.slide.on .float{animation:float 4s ease-in-out var(--d,0s) infinite}
+.slide.on .pulse{animation:pulse 1.8s ease-in-out var(--d,0s) infinite}
+.slide.on .wiggle{animation:wiggle 2.4s ease-in-out var(--d,0s) infinite}
+.slide.on .orbit{animation:orbit 10s linear infinite;transform-origin:var(--o,center)}
+/* SVG chiziq chizilishi: pathLength="1" qo'ying */
+.slide .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.on .draw{animation:draw 1.2s ease var(--d,0s) forwards}
+/* SVG elementlari uchun */
+.slide svg .a-pop,.slide svg .a-zoom,.slide svg .a-spin{transform-box:fill-box;transform-origin:center}
+
+@keyframes aUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes aDown{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+@keyframes aLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes aRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes aPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes aFade{from{opacity:0}to{opacity:1}}
+@keyframes aZoom{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+@keyframes aSpin{from{opacity:0;transform:rotate(-180deg) scale(.4)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Bosqichma-bosqich ochiladigan qismlar: class="step" (bosish / → bilan) */
+.slide .step{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
+.slide .step.shown{opacity:1;transform:none}
+.slide .step.hl-step.shown{animation:flash 1s ease}
+@keyframes flash{0%{background:rgba(255,216,74,.35)}100%{background:transparent}}
+
+/* Boshqaruv paneli */
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 16px;z-index:5;
+  background:linear-gradient(transparent,rgba(7,11,29,.85));opacity:.25;transition:opacity .3s}
+.hud:hover,.hud:focus-within{opacity:1}
+.hud button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-weight:800;min-width:44px;min-height:44px;border-radius:12px;cursor:pointer;padding:0 14px}
+.hud button:hover{background:var(--blue)}
+.hud .num{font-weight:800;color:var(--mut);min-width:70px;text-align:center}
+.hud .sp{flex:1}
+.bar{position:fixed;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--blue2),var(--red));z-index:6;transition:width .4s ease}
+
+@media (prefers-reduced-motion:reduce){
+  .slide *,.slide{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}
+}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  .hud,.bar{display:none}
+  .deck{position:static;display:block}
+  .stage{transform:none!important;width:auto;height:auto}
+  .slide{position:relative;visibility:visible;opacity:1;page-break-after:always;height:720px;width:1280px}
+  .slide *{opacity:1!important;transform:none!important;animation:none!important;stroke-dashoffset:0!important}
+}

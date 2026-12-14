@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2-dars: EKUB — eng katta umumiy bo'luvchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide title">
+  <span class="kicker a-down">1-bosqich · 2-dars</span>
+  <h1 class="a-up" style="--d:.2s">EKUB — eng katta umumiy bo'luvchi</h1>
+  <p class="mut a-fade" style="--d:.7s">Olmalarni do'stlarga, plitkalarni polga — hech narsa ortib qolmasin!</p>
+  <div class="row a-up" style="--d:1.1s"><span class="chip">18</span><span class="chip y pulse">6</span><span class="chip">24</span></div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Umumiy bo'luvchi va <mark>EKUB</mark> nima?</li>
+    <li class="step">EKUBni 3 usulda topish: ro'yxat, tub ko'paytuvchilar, Evklid algoritmi</li>
+    <li class="step">O'zaro tub sonlar va EKUB xossalari</li>
+    <li class="step">Kasrni bir qadamda qisqartirish</li>
+    <li class="step">Sovg'a to'plamlari, plitka, guruhlar — hayotiy masalalar</li>
+  </ul>
+  <div class="grow"></div>
+  <p class="mut a-fade" style="--d:.4s">Bosing — maqsadlar birma-bir ochiladi.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Boshqotirma</span>
+  <h2 class="a-left" style="--d:.1s">Nechta do'stga bo'la olamiz?</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.3s">18 ta olma va 24 ta nokni do'stlarga <mark>teng</mark> bo'lamiz: har biri bir xil sondagi olma va bir xil sondagi nok olsin.</p>
+      <p class="a-up" style="--d:.6s">Hech narsa ortib qolmasin.</p>
+      <p class="step hl">Do'stlar ko'pi bilan nechta bo'lishi mumkin?</p>
+      <p class="step mut">Javob — bir necha slayddan keyin!</p>
+    </div>
+    <svg viewBox="0 0 580 260" class="a-zoom" style="--d:.3s"><circle cx="40" cy="60" r="13" fill="var(--red)" class="a-pop" style="--d:0.50s"/><circle cx="74" cy="60" r="13" fill="var(--red)" class="a-pop" style="--d:0.54s"/><circle cx="108" cy="60" r="13" fill="var(--red)" class="a-pop" style="--d:0.58s"/><circle cx="142" cy="60" r="13" fill="var(--red)" class="a-pop" style="--d:0.62s"/><circle cx="176" cy="60" r="13" fill="var(--red)" class="a-pop" style="--d:0.66s"/><circle cx="210" cy="60" r="13" fill="var(--red)" class="a-pop" style="--d:0.70s"/><circle cx="40" cy="94" r="13" fill="var(--red)" class="a-pop" style="--d:0.74s"/><circle cx="74" cy="94" r="13" fill="var(--red)" class="a-pop" style="--d:0.78s"/><circle cx="108" cy="94" r="13" fill="var(--red)" class="a-pop" style="--d:0.82s"/><circle cx="142" cy="94" r="13" fill="var(--red)" class="a-pop" style="--d:0.86s"/><circle cx="176" cy="94" r="13" fill="var(--red)" class="a-pop" style="--d:0.90s"/><circle cx="210" cy="94" r="13" fill="var(--red)" class="a-pop" style="--d:0.94s"/><circle cx="40" cy="128" r="13" fill="var(--red)" class="a-pop" style="--d:0.98s"/><circle cx="74" cy="128" r="13" fill="var(--red)" class="a-pop" style="--d:1.02s"/><circle cx="108" cy="128" r="13" fill="var(--red)" class="a-pop" style="--d:1.06s"/><circle cx="142" cy="128" r="13" fill="var(--red)" class="a-pop" style="--d:1.10s"/><circle cx="176" cy="128" r="13" fill="var(--red)" class="a-pop" style="--d:1.14s"/><circle cx="210" cy="128" r="13" fill="var(--red)" class="a-pop" style="--d:1.18s"/><ellipse cx="370" cy="45" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.22s"/><ellipse cx="404" cy="45" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.26s"/><ellipse cx="438" cy="45" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.30s"/><ellipse cx="472" cy="45" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.34s"/><ellipse cx="506" cy="45" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.38s"/><ellipse cx="540" cy="45" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.42s"/><ellipse cx="370" cy="79" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.46s"/><ellipse cx="404" cy="79" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.50s"/><ellipse cx="438" cy="79" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.54s"/><ellipse cx="472" cy="79" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.58s"/><ellipse cx="506" cy="79" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.62s"/><ellipse cx="540" cy="79" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.66s"/><ellipse cx="370" cy="113" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.70s"/><ellipse cx="404" cy="113" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.74s"/><ellipse cx="438" cy="113" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.78s"/><ellipse cx="472" cy="113" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.82s"/><ellipse cx="506" cy="113" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.86s"/><ellipse cx="540" cy="113" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.90s"/><ellipse cx="370" cy="147" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.94s"/><ellipse cx="404" cy="147" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:1.98s"/><ellipse cx="438" cy="147" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:2.02s"/><ellipse cx="472" cy="147" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:2.06s"/><ellipse cx="506" cy="147" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:2.10s"/><ellipse cx="540" cy="147" rx="10" ry="14" fill="var(--grn)" class="a-pop" style="--d:2.14s"/><text x="125" y="200" fill="var(--red)" font-size="28" font-weight="900" text-anchor="middle" class="a-up" style="--d:2.18s">18 ta olma</text><text x="455" y="200" fill="var(--grn)" font-size="28" font-weight="900" text-anchor="middle" class="a-up" style="--d:2.28s">24 ta nok</text><g class="float"><text x="290" y="130" fill="var(--yel)" font-size="90" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.48s">?</text></g><line x1="20" y1="240" x2="560" y2="240" stroke="var(--line)" stroke-width="3" pathLength="1" class="draw" style="--d:2.38s"/></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Eslaylik</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Bo'luvchi</b>$18 : 3 = 6$, qoldiq $0$ — demak $3$ soni $18$ ning bo'luvchisi.</div>
+      <p class="step" style="margin-top:16px"><b class="bl">Tub son</b>: faqat 1 va o'ziga bo'linadi: $2, 3, 5, 7, 11, \ldots$</p>
+      <p class="step"><b class="bl">Murakkab son</b>: $4, 6, 8, 9, \ldots$ ($1$ — na tub, na murakkab)</p>
+    </div>
+    <div>
+      <div class="card fact a-right" style="--d:.5s"><b>Tub ko'paytuvchilar</b>$$360 = 2^3 \cdot 3^2 \cdot 5$$ Bu yoyilma har bir son uchun yagona.</div>
+      <div class="card tip step" style="margin-top:16px"><b>Eslab qoling</b>Bo'luvchi hech qachon sonning o'zidan katta bo'lmaydi.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Umumiy bo'luvchi</h2>
+  <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Berilgan sonlarning <mark>har birini</mark> qoldiqsiz bo'ladigan son — ularning umumiy bo'luvchisi.</div>
+  <div class="center"><svg viewBox="0 0 640 300" class="a-fade" style="--d:.2s;width:560px"><text x="30" y="72" fill="var(--sky)" font-size="30" font-weight="900" class="a-left" style="--d:0.30s">18</text><text x="30" y="202" fill="var(--sky)" font-size="30" font-weight="900" class="a-left" style="--d:0.30s">24</text><g class="a-pop" style="--d:0.50s"><circle cx="100" cy="62" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="100" y="71" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">1</text></g><g class="a-pop" style="--d:0.62s"><circle cx="152" cy="62" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="152" y="71" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">2</text></g><g class="a-pop" style="--d:0.74s"><circle cx="204" cy="62" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="204" y="71" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">3</text></g><g class="a-pop" style="--d:0.86s"><circle cx="308" cy="62" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="308" y="71" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">6</text></g><g class="a-pop" style="--d:0.98s"><circle cx="412" cy="62" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="412" y="71" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">9</text></g><g class="a-pop" style="--d:1.10s"><circle cx="516" cy="62" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="516" y="71" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">18</text></g><g class="a-pop" style="--d:1.22s"><circle cx="100" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="100" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">1</text></g><g class="a-pop" style="--d:1.34s"><circle cx="152" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="152" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">2</text></g><g class="a-pop" style="--d:1.46s"><circle cx="204" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="204" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">3</text></g><g class="a-pop" style="--d:1.58s"><circle cx="256" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="256" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">4</text></g><g class="a-pop" style="--d:1.70s"><circle cx="308" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="308" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">6</text></g><g class="a-pop" style="--d:1.82s"><circle cx="360" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="360" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">8</text></g><g class="a-pop" style="--d:1.94s"><circle cx="464" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="464" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">12</text></g><g class="a-pop" style="--d:2.06s"><circle cx="568" cy="192" r="22" fill="none" stroke="var(--sky)" stroke-width="2.5"/><text x="568" y="201" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle">24</text></g><line x1="100" y1="86" x2="100" y2="168" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:2.38s"/><circle cx="100" cy="62" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:2.68s"/><circle cx="100" cy="192" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:2.68s"/><line x1="152" y1="86" x2="152" y2="168" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:2.73s"/><circle cx="152" cy="62" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:3.03s"/><circle cx="152" cy="192" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:3.03s"/><line x1="204" y1="86" x2="204" y2="168" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:3.08s"/><circle cx="204" cy="62" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:3.38s"/><circle cx="204" cy="192" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:3.38s"/><line x1="308" y1="86" x2="308" y2="168" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:3.43s"/><circle cx="308" cy="62" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:3.73s"/><circle cx="308" cy="192" r="27" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:3.73s"/><text x="320" y="270" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-up" style="--d:4.08s">Umumiy: 1, 2, 3, 6</text><g class="pulse" style="--d:4.78s"><circle cx="308" cy="127" r="16" fill="var(--red)" class="a-pop" style="--d:4.38s"/></g></svg></div>
+  <p class="step">4 bo'lmaydi: $24 : 4 = 6$, lekin $18 : 4$ — qoldiqli.</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">EKUB — eng kattasi!</h2>
+  <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Umumiy bo'luvchilarning eng kattasi — <mark>eng katta umumiy bo'luvchi</mark>: $\text{EKUB}(18;\,24) = 6$.</div>
+  <div class="center"><svg viewBox="0 0 600 260" class="a-fade" style="--d:.2s;width:500px"><g class=""><path d="M32 60 Q54 30 76 60" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:0.70s"/><rect x="12" y="60" width="84" height="130" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:0.40s"/><circle cx="30" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:0.90s"/><circle cx="54" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:0.98s"/><circle cx="78" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.06s"/><ellipse cx="27" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.20s"/><ellipse cx="45" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.28s"/><ellipse cx="63" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.36s"/><ellipse cx="81" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.44s"/><text x="54" y="220" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:1.40s">1</text></g><g class=""><path d="M130 60 Q152 30 174 60" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:0.95s"/><rect x="110" y="60" width="84" height="130" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:0.65s"/><circle cx="128" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.15s"/><circle cx="152" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.23s"/><circle cx="176" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.31s"/><ellipse cx="125" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.45s"/><ellipse cx="143" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.53s"/><ellipse cx="161" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.61s"/><ellipse cx="179" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.69s"/><text x="152" y="220" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:1.65s">2</text></g><g class=""><path d="M228 60 Q250 30 272 60" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.20s"/><rect x="208" y="60" width="84" height="130" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:0.90s"/><circle cx="226" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.40s"/><circle cx="250" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.48s"/><circle cx="274" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.56s"/><ellipse cx="223" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.70s"/><ellipse cx="241" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.78s"/><ellipse cx="259" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.86s"/><ellipse cx="277" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.94s"/><text x="250" y="220" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:1.90s">3</text></g><g class=""><path d="M326 60 Q348 30 370 60" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.45s"/><rect x="306" y="60" width="84" height="130" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:1.15s"/><circle cx="324" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.65s"/><circle cx="348" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.73s"/><circle cx="372" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.81s"/><ellipse cx="321" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:1.95s"/><ellipse cx="339" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.03s"/><ellipse cx="357" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.11s"/><ellipse cx="375" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.19s"/><text x="348" y="220" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.15s">4</text></g><g class=""><path d="M424 60 Q446 30 468 60" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.70s"/><rect x="404" y="60" width="84" height="130" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:1.40s"/><circle cx="422" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.90s"/><circle cx="446" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:1.98s"/><circle cx="470" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:2.06s"/><ellipse cx="419" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.20s"/><ellipse cx="437" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.28s"/><ellipse cx="455" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.36s"/><ellipse cx="473" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.44s"/><text x="446" y="220" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.40s">5</text></g><g class="float"><path d="M522 60 Q544 30 566 60" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.95s"/><rect x="502" y="60" width="84" height="130" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:1.65s"/><circle cx="520" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:2.15s"/><circle cx="544" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:2.23s"/><circle cx="568" cy="100" r="10" fill="var(--red)" class="a-pop" style="--d:2.31s"/><ellipse cx="517" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.45s"/><ellipse cx="535" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.53s"/><ellipse cx="553" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.61s"/><ellipse cx="571" cy="150" rx="7" ry="11" fill="var(--grn)" class="a-pop" style="--d:2.69s"/><text x="544" y="220" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.65s">6</text></g></svg></div>
+  <p class="step">Boshqotirma javobi: <mark>6 ta do'st</mark>, har biriga $18:6=3$ ta olma va $24:6=4$ ta nok.</p>
+  <p class="step mut">Xalqaro nomi: GCD, $\gcd(a, b)$.</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">1-usul</span>
+  <h2 class="a-left" style="--d:.1s">Bo'luvchilar ro'yxati</h2>
+  <div class="cols">
+    <div class="card a-up" style="--d:.3s">
+      <p class="q">$\text{EKUB}(36;\,48)$ = ?</p>
+      <p class="step">36: 1, 2, 3, 4, 6, 9, 12, 18, 36</p>
+      <p class="step">48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48</p>
+      <p class="step">Umumiy: 1, 2, 3, 4, 6, <mark>12</mark></p>
+      <div class="ans step">EKUB = 12</div>
+    </div>
+    <div class="card a-up" style="--d:.5s">
+      <p class="q">$\text{EKUB}(15;\,45)$ = ?</p>
+      <p class="step">15: 1, 3, 5, 15</p>
+      <p class="step">45: 1, 3, 5, 9, 15, 45</p>
+      <p class="step">$45 = 15 \cdot 3$ — katta son kichigiga bo'linadi</p>
+      <div class="ans step">EKUB = 15</div>
+    </div>
+  </div>
+  <div class="card tip step" style="margin-top:14px"><b>Maslahat</b>Juft-juft izlang: $36 = 1\cdot36 = 2\cdot18 = 3\cdot12 = 4\cdot9 = 6\cdot6$.</div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">2-usul</span>
+  <h2 class="a-left" style="--d:.1s">Tub ko'paytuvchilar orqali</h2>
+  <div class="cols">
+    <div>
+      <div class="card rule a-up" style="--d:.3s"><b>Qoida</b>Ajratamiz → faqat <mark>umumiy</mark> tub ko'paytuvchilarni <mark>eng kichik</mark> daraja bilan olamiz → ko'paytiramiz.</div>
+      <p class="step" style="margin-top:14px">$252 = 2^2 \cdot 3^2 \cdot 7$, $\;360 = 2^3 \cdot 3^2 \cdot 5$</p>
+      <p class="step">$\text{EKUB} = 2^2 \cdot 3^2 = 4 \cdot 9 = 36$</p>
+    </div>
+    <svg viewBox="0 0 540 330" class="a-fade" style="--d:.2s"><circle cx="195" cy="165" r="130" fill="var(--blue2)" fill-opacity=".15" stroke="var(--sky)" stroke-width="3" class="a-left" style="--d:0.40s"/><circle cx="345" cy="165" r="130" fill="var(--grn)" fill-opacity=".12" stroke="var(--grn)" stroke-width="3" class="a-right" style="--d:0.60s"/><text x="120" y="28" fill="var(--sky)" font-size="30" font-weight="900" text-anchor="middle" class="a-down" style="--d:0.90s">252</text><text x="420" y="28" fill="var(--grn)" font-size="30" font-weight="900" text-anchor="middle" class="a-down" style="--d:0.90s">360</text><text x="125" y="175" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.30s">7</text><text x="420" y="150" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.50s">2</text><text x="420" y="200" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.60s">5</text><text x="245" y="130" fill="var(--yel)" font-size="36" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:1.90s">2</text><text x="295" y="130" fill="var(--yel)" font-size="36" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:2.10s">2</text><text x="245" y="185" fill="var(--yel)" font-size="36" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:2.30s">3</text><text x="295" y="185" fill="var(--yel)" font-size="36" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:2.50s">3</text><g class="pulse" style="--d:3.2s"><text x="270" y="240" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.80s">= 36</text></g><text x="270" y="325" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-up" style="--d:3.00s">kesishma — ikkala sonda ham bor</text></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Qisqa bo'lish (zinapoya) usuli</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.2s">$\text{EKUB}(225;\,750)$ = ?</p>
+      <p class="step">Ikkalasini <b>umumiy</b> tub songa bo'lamiz: 3, 5, 5</p>
+      <p class="step">3 va 10 — umumiy tub bo'luvchi yo'q, to'xtaymiz</p>
+      <p class="step">Tekshiruv: $225 = 3^2 \cdot 5^2$, $750 = 2 \cdot 3 \cdot 5^3$ → $3 \cdot 5^2$</p>
+      <div class="ans step">EKUB(225; 750) = 75</div>
+    </div>
+    <svg viewBox="0 0 420 340" class="a-fade" style="--d:.2s"><line x1="110" y1="20" x2="110" y2="250" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:0.40s"/><text x="70" y="60" fill="var(--red)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.10s">3</text><text x="190" y="60" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.70s">225</text><text x="320" y="60" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.80s">750</text><line x1="120" y1="74" x2="380" y2="74" stroke="var(--line)" stroke-width="2" pathLength="1" class="draw" style="--d:1.00s"/><text x="70" y="120" fill="var(--red)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.80s">5</text><text x="190" y="120" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.40s">75</text><text x="320" y="120" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.50s">250</text><line x1="120" y1="134" x2="380" y2="134" stroke="var(--line)" stroke-width="2" pathLength="1" class="draw" style="--d:1.70s"/><text x="70" y="180" fill="var(--red)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.50s">5</text><text x="190" y="180" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.10s">15</text><text x="320" y="180" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.20s">50</text><line x1="120" y1="194" x2="380" y2="194" stroke="var(--line)" stroke-width="2" pathLength="1" class="draw" style="--d:2.40s"/><text x="190" y="240" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.80s">3</text><text x="320" y="240" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.90s">10</text><path d="M40 270 L100 270" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:3.50s"/><text x="210" y="320" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-up" style="--d:3.80s">3 · 5 · 5 = 75</text><circle cx="390" cy="230" r="10" fill="var(--grn)" class="float"/></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Uch sonning EKUBi</h2>
+  <p class="q a-up" style="--d:.2s">$\text{EKUB}(84;\,126;\,245)$ = ?</p>
+  <p class="step">$84 = 2^2 \cdot 3 \cdot 7$, $\;126 = 2 \cdot 3^2 \cdot 7$, $\;245 = 5 \cdot 7^2$</p>
+  <p class="step">2 va 3 — 245 da yo'q. Uchalasida ham faqat <mark>7</mark> bor.</p>
+  <div class="ans step">EKUB = 7</div>
+  <div class="card rule step" style="margin-top:14px"><b>Qoida</b>$\text{EKUB}(a;\,b;\,c) = \text{EKUB}(\text{EKUB}(a;\,b);\;c)$</div>
+  <p class="step mut">$\text{EKUB}(84;\,126) = 42$, uchinchi son qo'shilgach — 7. EKUB hech qachon oshmaydi.</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">O'zaro tub sonlar</h2>
+  <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>EKUBi <mark>1</mark> ga teng sonlar o'zaro tub deyiladi.</div>
+  <div class="cols" style="margin-top:10px">
+    <div>
+      <p class="step">$15 = 3 \cdot 5$, $\;16 = 2^4$ → $\text{EKUB} = 1$</p>
+      <p class="step mut">15 ham, 16 ham tub emas — bu <b>juftlik</b> xossasi!</p>
+      <p class="step">$8$ va $9$: $\text{EKUB} = 1$ — o'zaro tub</p>
+    </div>
+    <div class="card fact a-right" style="--d:.5s"><b>Har doim o'zaro tub</b>
+      <p class="step">Qo'shni sonlar: $\text{EKUB}(n;\,n+1) = 1$</p>
+      <p class="step">Turli tub sonlar: $\text{EKUB}(7;\,13) = 1$</p>
+      <p class="step">1 va istalgan son</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Diqqat!</span>
+  <h2 class="a-left" style="--d:.1s">Keng tarqalgan xato</h2>
+  <div class="card rule a-up" style="--d:.3s"><b>Xato va to'g'risi</b>
+    <p class="step"><span class="rd">✗</span> $\text{EKUB}(12;\,18) = 36$ <span class="mut">— bu umumiy karrali!</span></p>
+    <p class="step"><span class="gr">✓</span> $\text{EKUB}(12;\,18) = 6$ — u kichik sondan katta bo'lmaydi</p>
+    <p class="step"><span class="rd">✗</span> $252,\ 360$: $2^3 \cdot 3^2 = 72$ <span class="mut">— eng katta daraja olindi</span></p>
+    <p class="step"><span class="gr">✓</span> $2^2 \cdot 3^2 = 36$ — eng kichik daraja, faqat umumiy ko'paytuvchilar</p>
+  </div>
+  <div class="card tip step" style="margin-top:14px"><b>Tekshiring</b>Javobga ikkala son ham qoldiqsiz bo'linishi shart: $252 : 72$ — qoldiqli!</div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">3-usul</span>
+  <h2 class="a-left" style="--d:.1s">Evklid algoritmi</h2>
+  <div class="cols">
+    <div class="card fact a-left" style="--d:.3s"><b>Tarixdan</b>Mil. av. 300-yillar, Evklidning "Negizlar" asari, VII kitob. Eng qadimgi, hozir ham ishlatiladigan algoritmlardan biri.
+      <p class="step" style="margin-top:10px">"Algoritm" so'zi — vatandoshimiz <mark>al-Xorazmiy</mark> nomidan!</p>
+    </div>
+    <div>
+      <p class="a-up" style="--d:.6s">$d$ son $a$ ni ham, $b$ ni ham bo'lsa, $a-b$ ni ham bo'ladi.</p>
+      <div class="card rule step"><b>Qoida</b>$\text{EKUB}(a;\,b) = \text{EKUB}(a-b;\,b)$<br>$\text{EKUB}(a;\,b) = \text{EKUB}(b;\,r)$, $r$ — qoldiq</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Ayirish: kvadratlarni kesamiz</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.2s">$\text{EKUB}(48;\,18)$ = ?</p>
+      <p class="step">$48 - 18 = 30$ → $(30;\,18)$</p>
+      <p class="step">$30 - 18 = 12$ → $(18;\,12)$</p>
+      <p class="step">$18 - 12 = 6$ → $(12;\,6)$</p>
+      <p class="step">$12 - 6 = 6$ → $(6;\,6)$ — tenglashdi</p>
+      <div class="ans step">EKUB(48; 18) = 6</div>
+    </div>
+    <svg viewBox="0 0 480 260" class="a-fade" style="--d:.2s"><rect x="24" y="40" width="432" height="162" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:0.30s"/><text x="240" y="28" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:0.60s">48</text><text x="20" y="129" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="end" class="a-fade" style="--d:0.60s">18</text><rect x="24" y="40" width="162" height="162" fill="var(--blue2)" fill-opacity=".3" stroke="var(--blue2)" stroke-width="3" class="a-pop" style="--d:1.40s"/><text x="105" y="129" fill="var(--ink)" font-size="24" font-weight="900" text-anchor="middle" class="a-fade" style="--d:1.60s">18</text><rect x="186" y="40" width="162" height="162" fill="var(--blue2)" fill-opacity=".3" stroke="var(--blue2)" stroke-width="3" class="a-pop" style="--d:2.00s"/><text x="267" y="129" fill="var(--ink)" font-size="24" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.20s">18</text><rect x="348" y="40" width="108" height="108" fill="var(--grn)" fill-opacity=".3" stroke="var(--grn)" stroke-width="3" class="a-pop" style="--d:2.80s"/><text x="402" y="102" fill="var(--ink)" font-size="24" font-weight="900" text-anchor="middle" class="a-fade" style="--d:3.00s">12</text><rect x="348" y="148" width="54" height="54" fill="var(--red)" fill-opacity=".3" stroke="var(--red)" stroke-width="3" class="a-pop" style="--d:3.60s"/><text x="375" y="183" fill="var(--ink)" font-size="20" font-weight="900" text-anchor="middle" class="a-fade" style="--d:3.80s">6</text><rect x="402" y="148" width="54" height="54" fill="var(--red)" fill-opacity=".3" stroke="var(--red)" stroke-width="3" class="a-pop" style="--d:3.90s"/><text x="429" y="183" fill="var(--ink)" font-size="20" font-weight="900" text-anchor="middle" class="a-fade" style="--d:4.10s">6</text><g class="pulse" style="--d:4.6s"><text x="240" y="250" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-up" style="--d:4.30s">eng kichik kvadrat tomoni: 6</text></g></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Qoldiqli bo'lish — tezroq!</h2>
+  <p class="q a-up" style="--d:.2s">$\text{EKUB}(1071;\,462)$ = ?</p>
+  <p class="step">$1071 = 2 \cdot 462 + \mathbf{147}$ → $(462;\,147)$</p>
+  <p class="step">$462 = 3 \cdot 147 + \mathbf{21}$ → $(147;\,21)$</p>
+  <p class="step">$147 = 7 \cdot 21 + \mathbf{0}$ — qoldiq 0, to'xtaymiz</p>
+  <div class="ans step">EKUB(1071; 462) = 21 — atigi 3 qadam!</div>
+  <div class="card fact step" style="margin-top:14px"><b>Qiziqarli</b>Evklid algoritmi internetdagi shifrlash (RSA) dasturlarida ham ishlaydi.</div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">EKUB xossalari</h2>
+  <table class="t a-up" style="--d:.2s">
+    <tr><th>Xossa</th><th>Misol</th></tr>
+    <tr class="step"><td>$\text{EKUB}(a;\,a) = a$</td><td>$\text{EKUB}(17;\,17) = 17$</td></tr>
+    <tr class="step"><td>$a$ son $b$ ga bo'linsa, EKUB $= b$</td><td>$\text{EKUB}(96;\,24) = 24$</td></tr>
+    <tr class="step"><td>$\text{EKUB}(ka;\,kb) = k \cdot \text{EKUB}(a;\,b)$</td><td>$\text{EKUB}(150;\,250) = 10 \cdot 5 = 50$</td></tr>
+    <tr class="step"><td>Umumiy bo'luvchilar — EKUBning bo'luvchilari</td><td>18, 24: 1, 2, 3, 6</td></tr>
+    <tr class="step"><td>EKUBga bo'linsa — o'zaro tub</td><td>$252:36 = 7$, $360:36 = 10$</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Kasrni bir qadamda qisqartirish</h2>
+  <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>Surat va maxrajni $\text{EKUB}$ ga bo'ling — kasr darhol qisqarmas bo'ladi.</div>
+  <div class="cols">
+    <div>
+      <p class="step">$\text{EKUB}(18;\,24) = 6$</p>
+      <p class="step">$\dfrac{18}{24} = \dfrac{18:6}{24:6} = \dfrac{3}{4}$</p>
+      <p class="step mut">$\dfrac{84}{126} = \dfrac{42}{63}$ — hali qisqaradi! EKUB = 42 → $\dfrac{2}{3}$</p>
+    </div>
+    <svg viewBox="0 0 560 230" class="a-fade" style="--d:.2s"><rect x="20" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.40s"/><rect x="40" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.45s"/><rect x="60" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.50s"/><rect x="80" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.55s"/><rect x="100" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.60s"/><rect x="120" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.65s"/><rect x="152" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.70s"/><rect x="172" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.75s"/><rect x="192" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.80s"/><rect x="212" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.85s"/><rect x="232" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.90s"/><rect x="252" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:0.95s"/><rect x="284" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.00s"/><rect x="304" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.05s"/><rect x="324" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.10s"/><rect x="344" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.15s"/><rect x="364" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.20s"/><rect x="384" y="40" width="18" height="60" rx="3" fill="var(--blue2)" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.25s"/><rect x="416" y="40" width="18" height="60" rx="3" fill="none" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.30s"/><rect x="436" y="40" width="18" height="60" rx="3" fill="none" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.35s"/><rect x="456" y="40" width="18" height="60" rx="3" fill="none" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.40s"/><rect x="476" y="40" width="18" height="60" rx="3" fill="none" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.45s"/><rect x="496" y="40" width="18" height="60" rx="3" fill="none" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.50s"/><rect x="516" y="40" width="18" height="60" rx="3" fill="none" stroke="var(--sky)" stroke-width="2" class="a-pop" style="--d:1.55s"/><text x="270" y="28" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:0.30s">24 ta bo'lakdan 18 tasi bo'yalgan</text><path d="M20 112 Q20 126 30 126 L71 126 L79 138 L87 126 L128 126 Q138 126 138 112" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.80s"/><text x="79" y="166" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.10s">6</text><path d="M152 112 Q152 126 162 126 L203 126 L211 138 L219 126 L260 126 Q270 126 270 112" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.10s"/><text x="211" y="166" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.40s">6</text><path d="M284 112 Q284 126 294 126 L335 126 L343 138 L351 126 L392 126 Q402 126 402 112" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.40s"/><text x="343" y="166" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.70s">6</text><path d="M416 112 Q416 126 426 126 L467 126 L475 138 L483 126 L524 126 Q534 126 534 112" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.70s"/><text x="475" y="166" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.00s">6</text><text x="270" y="215" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle" class="a-up" style="--d:3.40s">6 talik guruhlar: 4 tadan 3 tasi → 3/4</text></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Hayotda: eng katta kvadrat</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.2s">$20 \text{ m} \times 15 \text{ m}$ maydon bir xil eng katta kvadratlarga bo'linadi.</p>
+      <p class="step">Tomon 20 ni ham, 15 ni ham bo'lishi kerak</p>
+      <p class="step">$\text{EKUB}(20;\,15) = 5$ m</p>
+      <p class="step">$20:5 = 4$, $\;15:5 = 3$ → $4 \cdot 3 = 12$</p>
+      <div class="ans step">5 m; 12 ta kvadrat</div>
+      <div class="card tip step" style="margin-top:12px"><b>Kalit so'zlar</b>"eng ko'p", "eng katta", "ortib qolmasin", "teng"</div>
+    </div>
+    <svg viewBox="0 0 420 330" class="a-fade" style="--d:.2s"><rect x="50" y="40" width="320" height="240" fill="var(--grn)" fill-opacity=".12" stroke="var(--grn)" stroke-width="3" pathLength="1" class="draw" style="--d:0.30s"/><text x="210" y="28" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:0.50s">20 m</text><text x="40" y="168" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="end" class="a-fade" style="--d:0.50s">15 m</text><line x1="130" y1="40" x2="130" y2="280" stroke="var(--sky)" stroke-width="2" pathLength="1" class="draw" style="--d:1.20s"/><line x1="210" y1="40" x2="210" y2="280" stroke="var(--sky)" stroke-width="2" pathLength="1" class="draw" style="--d:1.40s"/><line x1="290" y1="40" x2="290" y2="280" stroke="var(--sky)" stroke-width="2" pathLength="1" class="draw" style="--d:1.60s"/><line x1="50" y1="120" x2="370" y2="120" stroke="var(--sky)" stroke-width="2" pathLength="1" class="draw" style="--d:1.80s"/><line x1="50" y1="200" x2="370" y2="200" stroke="var(--sky)" stroke-width="2" pathLength="1" class="draw" style="--d:2.00s"/><text x="90" y="90" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.60s">1</text><text x="170" y="90" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.72s">2</text><text x="250" y="90" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.84s">3</text><text x="330" y="90" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.96s">4</text><text x="90" y="170" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.08s">5</text><text x="170" y="170" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.20s">6</text><text x="250" y="170" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.32s">7</text><text x="330" y="170" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.44s">8</text><text x="90" y="250" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.56s">9</text><text x="170" y="250" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.68s">10</text><text x="250" y="250" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.80s">11</text><g class="pulse" style="--d:4.52s"><text x="330" y="250" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.92s">12</text></g><text x="210" y="315" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-up" style="--d:4.24s">4 ustun × 3 qator = 12 ta kvadrat</text></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <h2 class="a-left" style="--d:.1s">Tub ko'paytuvchilar bilan</h2>
+  <p class="q a-up" style="--d:.3s">$\text{EKUB}(45;\,72)$ ni toping.</p>
+  <p class="step">$45 = 3^2 \cdot 5$</p>
+  <p class="step">$72 = 2^3 \cdot 3^2$</p>
+  <p class="step">Umumiy tub ko'paytuvchi faqat 3, eng kichik darajasi $3^2$</p>
+  <div class="ans step">EKUB(45; 72) = 9</div>
+  <div class="row step" style="margin-top:14px"><span class="chip">45 : 9 = 5</span><span class="chip g">72 : 9 = 8</span><span class="pill">5 va 8 — o'zaro tub ✓</span></div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <h2 class="a-left" style="--d:.1s">Zinapoya usuli</h2>
+  <p class="q a-up" style="--d:.3s">$\text{EKUB}(120;\,225)$ ni qisqa bo'lish usuli bilan toping.</p>
+  <p class="step">Ikkalasi 3 ga bo'linadi: $120:3 = 40$, $\;225:3 = 75$</p>
+  <p class="step">Ikkalasi 5 ga bo'linadi: $40:5 = 8$, $\;75:5 = 15$</p>
+  <p class="step">8 va 15 — umumiy tub bo'luvchi yo'q, to'xtaymiz</p>
+  <div class="ans step">EKUB = 3 · 5 = 15</div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <h2 class="a-left" style="--d:.1s">Simlarni kesamiz</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.3s">72 cm va 96 cm simlar bir xil eng uzun bo'laklarga kesildi. Bo'lak uzunligi? Nechta bo'lak?</p>
+      <p class="step">$72 = 2^3 \cdot 3^2$, $\;96 = 2^5 \cdot 3$</p>
+      <p class="step">$\text{EKUB} = 2^3 \cdot 3 = 24$ cm</p>
+      <p class="step">$72:24 = 3$, $\;96:24 = 4$</p>
+      <div class="ans step">24 cm; 7 ta bo'lak</div>
+    </div>
+    <svg viewBox="0 0 600 230" class="a-fade" style="--d:.2s"><line x1="30" y1="60" x2="390" y2="60" stroke="var(--red)" stroke-width="10" stroke-linecap="round" pathLength="1" class="draw" style="--d:0.30s"/><text x="404" y="68" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:1.00s">72 cm</text><text x="90" y="40" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.60s">24</text><line x1="150" y1="38" x2="150" y2="82" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:2.00s"/><text x="210" y="40" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.75s">24</text><line x1="270" y1="38" x2="270" y2="82" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:2.20s"/><text x="330" y="40" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.90s">24</text><line x1="30" y1="150" x2="510" y2="150" stroke="var(--sky)" stroke-width="10" stroke-linecap="round" pathLength="1" class="draw" style="--d:0.70s"/><text x="524" y="158" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:1.40s">96 cm</text><text x="90" y="130" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:3.20s">24</text><line x1="150" y1="128" x2="150" y2="172" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:2.60s"/><text x="210" y="130" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:3.35s">24</text><line x1="270" y1="128" x2="270" y2="172" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:2.80s"/><text x="330" y="130" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:3.50s">24</text><line x1="390" y1="128" x2="390" y2="172" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:3.00s"/><text x="450" y="130" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-up" style="--d:3.65s">24</text><text x="300" y="215" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-up" style="--d:3.80s">3 + 4 = 7 ta bo'lak</text></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 4</span>
+  <h2 class="a-left" style="--d:.1s">Tunukani kvadratlarga bo'lamiz</h2>
+  <p class="q a-up" style="--d:.3s">$360 \text{ cm} \times 280 \text{ cm}$ tunuka bir xil eng katta kvadratlarga bo'lindi. Kvadrat tomoni va soni?</p>
+  <p class="step">$360 = 2^3 \cdot 3^2 \cdot 5$, $\;280 = 2^3 \cdot 5 \cdot 7$</p>
+  <p class="step">$\text{EKUB} = 2^3 \cdot 5 = 40$ cm</p>
+  <p class="step">Bo'yiga $360:40 = 9$, eniga $280:40 = 7$ → $9 \cdot 7 = 63$</p>
+  <div class="ans step">40 cm; 63 ta kvadrat</div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <div class="center">
+    <p class="q a-pop" style="--d:.2s">$\text{EKUB}(16;\,40)$ = ?</p>
+    <p class="step">$16 = 2^4$, $\;40 = 2^3 \cdot 5$</p>
+    <div class="big step hl">8</div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <div class="center">
+    <p class="q a-pop" style="--d:.2s">21 va 22 o'zaro tubmi? 21 va 35 chi?</p>
+    <p class="step"><span class="gr">✓ Ha</span> — qo'shni sonlar, $\text{EKUB}(21;\,22) = 1$</p>
+    <p class="step"><span class="rd">✗ Yo'q</span> — $21 = 3 \cdot 7$, $35 = 5 \cdot 7$, $\text{EKUB} = 7$</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <div class="cols">
+    <div class="card a-left" style="--d:.2s">
+      <p class="q">$\dfrac{30}{45}$ ni qisqartiring.</p>
+      <p class="step">$\text{EKUB}(30;\,45) = 15$</p>
+      <div class="ans step">$\dfrac{2}{3}$</div>
+    </div>
+    <div class="card a-right" style="--d:.4s">
+      <p class="q">Evklid: $\text{EKUB}(91;\,65)$ = ?</p>
+      <p class="step">$91 = 1 \cdot 65 + 26$, $\;65 = 2 \cdot 26 + 13$, $\;26 = 2 \cdot 13$</p>
+      <div class="ans step">13</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step"><b>EKUB</b> — umumiy bo'luvchilarning eng kattasi; kichik sondan katta emas</li>
+    <li class="step">Usullar: ro'yxat · tub ko'paytuvchilar (umumiy, eng kichik daraja) · Evklid</li>
+    <li class="step"><b>O'zaro tub</b>: EKUB = 1 (qo'shni sonlar, turli tub sonlar)</li>
+    <li class="step">Kasr: surat va maxrajni EKUBga bo'lamiz — bir qadamda qisqarmas</li>
+    <li class="step">"Eng ko'p to'plam", "eng katta bo'lak" — EKUB; "har birida nechta" — EKUBga bo'lamiz</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="center">
+    <div class="big a-pop hl" style="--d:.2s">40</div>
+    <p class="a-up" style="--d:.5s">Uyga vazifada <mark>40 ta masala</mark> bor.</p>
+    <p class="a-up" style="--d:.8s">Saytdagi <b>"Uyga vazifa"</b> bo'limida yoki PDF'da toping.</p>
+    <div class="card tip a-up" style="--d:1.1s"><b>Test</b>Testdan 90% dan o'tsangiz — keyingi dars ochiladi!</div>
+  </div>
+</section>
+
+<section class="slide end">
+  <svg viewBox="0 0 300 200" class="a-zoom" style="--d:.1s;width:300px"><circle cx="150" cy="100" r="80" fill="none" stroke="var(--grn)" stroke-width="8" pathLength="1" class="draw" style="--d:0.30s"/><path d="M110 102 L140 132 L195 72" fill="none" stroke="var(--yel)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--d:1.30s"/><circle cx="40" cy="40" r="10" fill="var(--red)" class="float" style="--d:0.00s"/><circle cx="265" cy="50" r="8" fill="var(--sky)" class="float" style="--d:0.80s"/><circle cx="255" cy="165" r="12" fill="var(--yel)" class="float" style="--d:1.50s"/><circle cx="45" cy="160" r="7" fill="var(--grn)" class="float" style="--d:0.40s"/></svg>
+  <h2 class="a-up" style="--d:.6s">Barakalla!</h2>
+  <p class="mut a-fade" style="--d:1s">Keyingi darsda: EKUK — eng kichik umumiy karrali</p>
+</section>
+
+</main>
+</body>
+</html>

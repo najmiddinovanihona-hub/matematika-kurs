@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, BOOKS, TOTAL, READY, PASS } from "./data.js?v=3";
+import { STAGES, BOOKS, TOTAL, READY, PASS } from "./data.js?v=4";
 
-const VER = "3";
+const VER = "4";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -614,6 +614,15 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
     } catch (err) { er.textContent = authMsg(err); }
     finally { $("abtn").disabled = false; $("abtn").textContent = "Qo'shish"; }
   });
+
+  // ----- Dars materiallari (prezentatsiya + uyga vazifa PDF) -----
+  function renderMats() {
+    $("mats").innerHTML = STAGES.filter(s => s.ls.some(l => READY.has(l.n))).map(s => `<div class="mstage"><h3>${s.i + 1}-bosqich: ${esc(s.name)}</h3><div class="mgrid">${s.ls.map(l => READY.has(l.n)
+      ? `<div class="mat"><span class="n">${l.n}</span><div><b>${esc(l.t)}</b><span class="s">${esc(l.src)}</span></div><div class="mbtns"><a class="btn" href="slides/S${pad(l.n)}.html" target="_blank" rel="noopener">▶ Prezentatsiya</a><a class="btn ghost" href="pdf/uy-vazifa-${pad(l.n)}.pdf" target="_blank" rel="noopener">PDF: uyga vazifa</a></div></div>`
+      : `<div class="mat off"><span class="n">${l.n}</span><div><b>${esc(l.t)}</b><span class="s">Tez orada</span></div></div>`).join("")}</div></div>`).join("");
+  }
+
+  renderMats();
 
   function startAdmin() {
     S.admin = true;

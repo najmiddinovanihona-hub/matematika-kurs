@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4-dars — Kvadrat ildiz va kub ildiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide title">
+  <span class="kicker a-down">1-bosqich · 4-dars</span>
+  <h1 class="a-up" style="--d:.2s">Kvadrat ildiz va kub ildiz</h1>
+  <p class="mut a-fade" style="--d:.6s">Yuzi ma'lum — tomoni qancha? Hajmi ma'lum — qirrasi qancha? Bugun "orqaga qaytishni" o'rganamiz!</p>
+  <div class="row a-up" style="--d:1s;margin-top:18px"><span class="chip">$\surd\overline{49}=7$</span><span class="chip r">${}^{3}\!\!\surd\overline{27}=3$</span><span class="chip y pulse">$12^2=144$</span></div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ol>
+    <li class="step">Sonning kvadrati va kubi — kvadrat yuzi va kub hajmi</li>
+    <li class="step">Kvadrat ildiz $\surd\overline{a}$ va kub ildiz ${}^{3}\!\!\surd\overline{a}$; kvadratlar va kublar jadvali</li>
+    <li class="step">Tub ko'paytuvchilar orqali ildiz: ko'rsatkichni 2 ga (3 ga) bo'lamiz</li>
+    <li class="step">$\surd\overline{50}$ kabi ildizni ikki butun son orasida baholash</li>
+    <li class="step">Maydon, idish, kafel masalalarini ildiz bilan yechish</li>
+  </ol>
+  <p class="mut a-fade" style="--d:.4s;margin-top:auto">Bosing — maqsadlar birin-ketin ochiladi.</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Topishmoq: fermerning panjarasi</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.2s">Fermerning <mark>kvadrat</mark> shaklidagi maydoni yuzi $2500\ \text{m}^2$.</p>
+      <p class="q a-up" style="--d:.5s">Uni o'rab chiqish uchun necha metr panjara kerak?</p>
+      <div class="card tip step"><b>O'ylab ko'ring</b>Avval maydonning <b>tomonini</b> bilish kerak. Lekin yuzdan tomonni qanday topamiz?</div>
+      <p class="mut step">Javobni dars davomida topamiz!</p>
+    </div>
+    <svg viewBox="0 0 420 370" style="width:400px">
+<rect x="60" y="40" width="300" height="280" fill="var(--grn)" fill-opacity=".18" class="a-fade" style="--d:.1s"/>
+<circle cx="110" cy="110" r="16" fill="var(--grn)" class="a-pop" style="--d:0.40s"/>
+<circle cx="300" cy="120" r="16" fill="var(--grn)" class="a-pop" style="--d:0.55s"/>
+<circle cx="150" cy="250" r="16" fill="var(--grn)" class="a-pop" style="--d:0.70s"/>
+<circle cx="280" cy="260" r="16" fill="var(--grn)" class="a-pop" style="--d:0.85s"/>
+<text x="210" y="195" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:1s">S = 2500 m²</text>
+<rect x="60" y="40" width="300" height="280" fill="none" stroke="var(--yel)" stroke-width="7" pathLength="1" class="draw" style="--d:1.2s"/>
+<g class="a-pop" style="--d:2s"><text x="210" y="355" fill="var(--yel)" font-size="34" font-weight="900" text-anchor="middle" class="float">? m</text></g>
+<circle cx="380" cy="30" r="13" fill="var(--red)" class="float"/>
+</svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Sonning kvadrati — kvadratning yuzi</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>$a^2 = a \cdot a$ — sonning <b>kvadrati</b>.<br>$a^3 = a \cdot a \cdot a$ — sonning <b>kubi</b>.</div>
+      <p class="a-up" style="--d:.5s;margin-top:16px">4 qator, har birida 4 ta katak: $4 \cdot 4 = 4^2 = 16$.</p>
+      <p class="step">Misol: $12^2 = 12 \cdot 12 = 144$</p>
+      <p class="step">$12^3 = 12^2 \cdot 12 = 144 \cdot 12 = 1728$</p>
+    </div>
+    <svg viewBox="0 0 420 400" style="width:430px">
+<rect x="70" y="30" width="280" height="280" fill="none" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:.2s"/>
+<rect x="73" y="33" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:0.50s"/>
+<rect x="143" y="33" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:0.62s"/>
+<rect x="213" y="33" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:0.74s"/>
+<rect x="283" y="33" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:0.86s"/>
+<rect x="73" y="103" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:0.98s"/>
+<rect x="143" y="103" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:1.10s"/>
+<rect x="213" y="103" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:1.22s"/>
+<rect x="283" y="103" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:1.34s"/>
+<rect x="73" y="173" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:1.46s"/>
+<rect x="143" y="173" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:1.58s"/>
+<rect x="213" y="173" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:1.70s"/>
+<rect x="283" y="173" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:1.82s"/>
+<rect x="73" y="243" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:1.94s"/>
+<rect x="143" y="243" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:2.06s"/>
+<rect x="213" y="243" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.6" class="a-pop" style="--d:2.18s"/>
+<rect x="283" y="243" width="64" height="64" rx="8" fill="var(--blue2)" fill-opacity="0.9" class="a-pop" style="--d:2.30s"/>
+<text x="210" y="345" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">4 cm</text>
+<text x="40" y="180" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.7s">4</text>
+<text x="210" y="392" fill="var(--ink)" font-size="28" font-weight="800" text-anchor="middle" class="a-up" style="--d:3s">S = 4² = 16 cm²</text>
+<circle cx="390" cy="40" r="12" fill="var(--red)" class="float"/>
+</svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Sonning kubi — kubning hajmi</h2>
+  <div class="cols">
+    <svg viewBox="0 0 460 340" class="a-fade" style="width:440px">
+<g class="a-pop" style="--d:0.40s"><polygon points="230.0,123.0 266.4,144.0 230.0,165.0 193.6,144.0" fill="var(--sky)"/><polygon points="266.4,186.0 230.0,207.0 230.0,165.0 266.4,144.0" fill="var(--blue2)"/><polygon points="193.6,186.0 230.0,207.0 230.0,165.0 193.6,144.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,123.0 266.4,144.0 230.0,165.0 193.6,144.0"/><polygon points="266.4,186.0 230.0,207.0 230.0,165.0 266.4,144.0"/><polygon points="193.6,186.0 230.0,207.0 230.0,165.0 193.6,144.0"/></g></g>
+<g class="a-pop" style="--d:0.50s"><polygon points="193.6,144.0 230.0,165.0 193.6,186.0 157.3,165.0" fill="var(--sky)"/><polygon points="230.0,207.0 193.6,228.0 193.6,186.0 230.0,165.0" fill="var(--blue2)"/><polygon points="157.3,207.0 193.6,228.0 193.6,186.0 157.3,165.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="193.6,144.0 230.0,165.0 193.6,186.0 157.3,165.0"/><polygon points="230.0,207.0 193.6,228.0 193.6,186.0 230.0,165.0"/><polygon points="157.3,207.0 193.6,228.0 193.6,186.0 157.3,165.0"/></g></g>
+<g class="a-pop" style="--d:0.60s"><polygon points="266.4,144.0 302.7,165.0 266.4,186.0 230.0,165.0" fill="var(--sky)"/><polygon points="302.7,207.0 266.4,228.0 266.4,186.0 302.7,165.0" fill="var(--blue2)"/><polygon points="230.0,207.0 266.4,228.0 266.4,186.0 230.0,165.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="266.4,144.0 302.7,165.0 266.4,186.0 230.0,165.0"/><polygon points="302.7,207.0 266.4,228.0 266.4,186.0 302.7,165.0"/><polygon points="230.0,207.0 266.4,228.0 266.4,186.0 230.0,165.0"/></g></g>
+<g class="a-pop" style="--d:0.70s"><polygon points="157.3,165.0 193.6,186.0 157.3,207.0 120.9,186.0" fill="var(--sky)"/><polygon points="193.6,228.0 157.3,249.0 157.3,207.0 193.6,186.0" fill="var(--blue2)"/><polygon points="120.9,228.0 157.3,249.0 157.3,207.0 120.9,186.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="157.3,165.0 193.6,186.0 157.3,207.0 120.9,186.0"/><polygon points="193.6,228.0 157.3,249.0 157.3,207.0 193.6,186.0"/><polygon points="120.9,228.0 157.3,249.0 157.3,207.0 120.9,186.0"/></g></g>
+<g class="a-pop" style="--d:0.80s"><polygon points="230.0,165.0 266.4,186.0 230.0,207.0 193.6,186.0" fill="var(--sky)"/><polygon points="266.4,228.0 230.0,249.0 230.0,207.0 266.4,186.0" fill="var(--blue2)"/><polygon points="193.6,228.0 230.0,249.0 230.0,207.0 193.6,186.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,165.0 266.4,186.0 230.0,207.0 193.6,186.0"/><polygon points="266.4,228.0 230.0,249.0 230.0,207.0 266.4,186.0"/><polygon points="193.6,228.0 230.0,249.0 230.0,207.0 193.6,186.0"/></g></g>
+<g class="a-pop" style="--d:0.90s"><polygon points="302.7,165.0 339.1,186.0 302.7,207.0 266.4,186.0" fill="var(--sky)"/><polygon points="339.1,228.0 302.7,249.0 302.7,207.0 339.1,186.0" fill="var(--blue2)"/><polygon points="266.4,228.0 302.7,249.0 302.7,207.0 266.4,186.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="302.7,165.0 339.1,186.0 302.7,207.0 266.4,186.0"/><polygon points="339.1,228.0 302.7,249.0 302.7,207.0 339.1,186.0"/><polygon points="266.4,228.0 302.7,249.0 302.7,207.0 266.4,186.0"/></g></g>
+<g class="a-pop" style="--d:1.00s"><polygon points="193.6,186.0 230.0,207.0 193.6,228.0 157.3,207.0" fill="var(--sky)"/><polygon points="230.0,249.0 193.6,270.0 193.6,228.0 230.0,207.0" fill="var(--blue2)"/><polygon points="157.3,249.0 193.6,270.0 193.6,228.0 157.3,207.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="193.6,186.0 230.0,207.0 193.6,228.0 157.3,207.0"/><polygon points="230.0,249.0 193.6,270.0 193.6,228.0 230.0,207.0"/><polygon points="157.3,249.0 193.6,270.0 193.6,228.0 157.3,207.0"/></g></g>
+<g class="a-pop" style="--d:1.10s"><polygon points="266.4,186.0 302.7,207.0 266.4,228.0 230.0,207.0" fill="var(--sky)"/><polygon points="302.7,249.0 266.4,270.0 266.4,228.0 302.7,207.0" fill="var(--blue2)"/><polygon points="230.0,249.0 266.4,270.0 266.4,228.0 230.0,207.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="266.4,186.0 302.7,207.0 266.4,228.0 230.0,207.0"/><polygon points="302.7,249.0 266.4,270.0 266.4,228.0 302.7,207.0"/><polygon points="230.0,249.0 266.4,270.0 266.4,228.0 230.0,207.0"/></g></g>
+<g class="a-pop" style="--d:1.20s"><polygon points="230.0,207.0 266.4,228.0 230.0,249.0 193.6,228.0" fill="var(--sky)"/><polygon points="266.4,270.0 230.0,291.0 230.0,249.0 266.4,228.0" fill="var(--blue2)"/><polygon points="193.6,270.0 230.0,291.0 230.0,249.0 193.6,228.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,207.0 266.4,228.0 230.0,249.0 193.6,228.0"/><polygon points="266.4,270.0 230.0,291.0 230.0,249.0 266.4,228.0"/><polygon points="193.6,270.0 230.0,291.0 230.0,249.0 193.6,228.0"/></g></g>
+<g class="a-pop" style="--d:1.70s"><polygon points="230.0,81.0 266.4,102.0 230.0,123.0 193.6,102.0" fill="var(--sky)"/><polygon points="266.4,144.0 230.0,165.0 230.0,123.0 266.4,102.0" fill="var(--blue2)"/><polygon points="193.6,144.0 230.0,165.0 230.0,123.0 193.6,102.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,81.0 266.4,102.0 230.0,123.0 193.6,102.0"/><polygon points="266.4,144.0 230.0,165.0 230.0,123.0 266.4,102.0"/><polygon points="193.6,144.0 230.0,165.0 230.0,123.0 193.6,102.0"/></g></g>
+<g class="a-pop" style="--d:1.80s"><polygon points="193.6,102.0 230.0,123.0 193.6,144.0 157.3,123.0" fill="var(--sky)"/><polygon points="230.0,165.0 193.6,186.0 193.6,144.0 230.0,123.0" fill="var(--blue2)"/><polygon points="157.3,165.0 193.6,186.0 193.6,144.0 157.3,123.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="193.6,102.0 230.0,123.0 193.6,144.0 157.3,123.0"/><polygon points="230.0,165.0 193.6,186.0 193.6,144.0 230.0,123.0"/><polygon points="157.3,165.0 193.6,186.0 193.6,144.0 157.3,123.0"/></g></g>
+<g class="a-pop" style="--d:1.90s"><polygon points="266.4,102.0 302.7,123.0 266.4,144.0 230.0,123.0" fill="var(--sky)"/><polygon points="302.7,165.0 266.4,186.0 266.4,144.0 302.7,123.0" fill="var(--blue2)"/><polygon points="230.0,165.0 266.4,186.0 266.4,144.0 230.0,123.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="266.4,102.0 302.7,123.0 266.4,144.0 230.0,123.0"/><polygon points="302.7,165.0 266.4,186.0 266.4,144.0 302.7,123.0"/><polygon points="230.0,165.0 266.4,186.0 266.4,144.0 230.0,123.0"/></g></g>
+<g class="a-pop" style="--d:2.00s"><polygon points="157.3,123.0 193.6,144.0 157.3,165.0 120.9,144.0" fill="var(--sky)"/><polygon points="193.6,186.0 157.3,207.0 157.3,165.0 193.6,144.0" fill="var(--blue2)"/><polygon points="120.9,186.0 157.3,207.0 157.3,165.0 120.9,144.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="157.3,123.0 193.6,144.0 157.3,165.0 120.9,144.0"/><polygon points="193.6,186.0 157.3,207.0 157.3,165.0 193.6,144.0"/><polygon points="120.9,186.0 157.3,207.0 157.3,165.0 120.9,144.0"/></g></g>
+<g class="a-pop" style="--d:2.10s"><polygon points="230.0,123.0 266.4,144.0 230.0,165.0 193.6,144.0" fill="var(--sky)"/><polygon points="266.4,186.0 230.0,207.0 230.0,165.0 266.4,144.0" fill="var(--blue2)"/><polygon points="193.6,186.0 230.0,207.0 230.0,165.0 193.6,144.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,123.0 266.4,144.0 230.0,165.0 193.6,144.0"/><polygon points="266.4,186.0 230.0,207.0 230.0,165.0 266.4,144.0"/><polygon points="193.6,186.0 230.0,207.0 230.0,165.0 193.6,144.0"/></g></g>
+<g class="a-pop" style="--d:2.20s"><polygon points="302.7,123.0 339.1,144.0 302.7,165.0 266.4,144.0" fill="var(--sky)"/><polygon points="339.1,186.0 302.7,207.0 302.7,165.0 339.1,144.0" fill="var(--blue2)"/><polygon points="266.4,186.0 302.7,207.0 302.7,165.0 266.4,144.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="302.7,123.0 339.1,144.0 302.7,165.0 266.4,144.0"/><polygon points="339.1,186.0 302.7,207.0 302.7,165.0 339.1,144.0"/><polygon points="266.4,186.0 302.7,207.0 302.7,165.0 266.4,144.0"/></g></g>
+<g class="a-pop" style="--d:2.30s"><polygon points="193.6,144.0 230.0,165.0 193.6,186.0 157.3,165.0" fill="var(--sky)"/><polygon points="230.0,207.0 193.6,228.0 193.6,186.0 230.0,165.0" fill="var(--blue2)"/><polygon points="157.3,207.0 193.6,228.0 193.6,186.0 157.3,165.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="193.6,144.0 230.0,165.0 193.6,186.0 157.3,165.0"/><polygon points="230.0,207.0 193.6,228.0 193.6,186.0 230.0,165.0"/><polygon points="157.3,207.0 193.6,228.0 193.6,186.0 157.3,165.0"/></g></g>
+<g class="a-pop" style="--d:2.40s"><polygon points="266.4,144.0 302.7,165.0 266.4,186.0 230.0,165.0" fill="var(--sky)"/><polygon points="302.7,207.0 266.4,228.0 266.4,186.0 302.7,165.0" fill="var(--blue2)"/><polygon points="230.0,207.0 266.4,228.0 266.4,186.0 230.0,165.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="266.4,144.0 302.7,165.0 266.4,186.0 230.0,165.0"/><polygon points="302.7,207.0 266.4,228.0 266.4,186.0 302.7,165.0"/><polygon points="230.0,207.0 266.4,228.0 266.4,186.0 230.0,165.0"/></g></g>
+<g class="a-pop" style="--d:2.50s"><polygon points="230.0,165.0 266.4,186.0 230.0,207.0 193.6,186.0" fill="var(--sky)"/><polygon points="266.4,228.0 230.0,249.0 230.0,207.0 266.4,186.0" fill="var(--blue2)"/><polygon points="193.6,228.0 230.0,249.0 230.0,207.0 193.6,186.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,165.0 266.4,186.0 230.0,207.0 193.6,186.0"/><polygon points="266.4,228.0 230.0,249.0 230.0,207.0 266.4,186.0"/><polygon points="193.6,228.0 230.0,249.0 230.0,207.0 193.6,186.0"/></g></g>
+<g class="a-pop" style="--d:3.00s"><polygon points="230.0,39.0 266.4,60.0 230.0,81.0 193.6,60.0" fill="var(--sky)"/><polygon points="266.4,102.0 230.0,123.0 230.0,81.0 266.4,60.0" fill="var(--blue2)"/><polygon points="193.6,102.0 230.0,123.0 230.0,81.0 193.6,60.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,39.0 266.4,60.0 230.0,81.0 193.6,60.0"/><polygon points="266.4,102.0 230.0,123.0 230.0,81.0 266.4,60.0"/><polygon points="193.6,102.0 230.0,123.0 230.0,81.0 193.6,60.0"/></g></g>
+<g class="a-pop" style="--d:3.10s"><polygon points="193.6,60.0 230.0,81.0 193.6,102.0 157.3,81.0" fill="var(--sky)"/><polygon points="230.0,123.0 193.6,144.0 193.6,102.0 230.0,81.0" fill="var(--blue2)"/><polygon points="157.3,123.0 193.6,144.0 193.6,102.0 157.3,81.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="193.6,60.0 230.0,81.0 193.6,102.0 157.3,81.0"/><polygon points="230.0,123.0 193.6,144.0 193.6,102.0 230.0,81.0"/><polygon points="157.3,123.0 193.6,144.0 193.6,102.0 157.3,81.0"/></g></g>
+<g class="a-pop" style="--d:3.20s"><polygon points="266.4,60.0 302.7,81.0 266.4,102.0 230.0,81.0" fill="var(--sky)"/><polygon points="302.7,123.0 266.4,144.0 266.4,102.0 302.7,81.0" fill="var(--blue2)"/><polygon points="230.0,123.0 266.4,144.0 266.4,102.0 230.0,81.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="266.4,60.0 302.7,81.0 266.4,102.0 230.0,81.0"/><polygon points="302.7,123.0 266.4,144.0 266.4,102.0 302.7,81.0"/><polygon points="230.0,123.0 266.4,144.0 266.4,102.0 230.0,81.0"/></g></g>
+<g class="a-pop" style="--d:3.30s"><polygon points="157.3,81.0 193.6,102.0 157.3,123.0 120.9,102.0" fill="var(--sky)"/><polygon points="193.6,144.0 157.3,165.0 157.3,123.0 193.6,102.0" fill="var(--blue2)"/><polygon points="120.9,144.0 157.3,165.0 157.3,123.0 120.9,102.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="157.3,81.0 193.6,102.0 157.3,123.0 120.9,102.0"/><polygon points="193.6,144.0 157.3,165.0 157.3,123.0 193.6,102.0"/><polygon points="120.9,144.0 157.3,165.0 157.3,123.0 120.9,102.0"/></g></g>
+<g class="a-pop" style="--d:3.40s"><polygon points="230.0,81.0 266.4,102.0 230.0,123.0 193.6,102.0" fill="var(--sky)"/><polygon points="266.4,144.0 230.0,165.0 230.0,123.0 266.4,102.0" fill="var(--blue2)"/><polygon points="193.6,144.0 230.0,165.0 230.0,123.0 193.6,102.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,81.0 266.4,102.0 230.0,123.0 193.6,102.0"/><polygon points="266.4,144.0 230.0,165.0 230.0,123.0 266.4,102.0"/><polygon points="193.6,144.0 230.0,165.0 230.0,123.0 193.6,102.0"/></g></g>
+<g class="a-pop" style="--d:3.50s"><polygon points="302.7,81.0 339.1,102.0 302.7,123.0 266.4,102.0" fill="var(--sky)"/><polygon points="339.1,144.0 302.7,165.0 302.7,123.0 339.1,102.0" fill="var(--blue2)"/><polygon points="266.4,144.0 302.7,165.0 302.7,123.0 266.4,102.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="302.7,81.0 339.1,102.0 302.7,123.0 266.4,102.0"/><polygon points="339.1,144.0 302.7,165.0 302.7,123.0 339.1,102.0"/><polygon points="266.4,144.0 302.7,165.0 302.7,123.0 266.4,102.0"/></g></g>
+<g class="a-pop" style="--d:3.60s"><polygon points="193.6,102.0 230.0,123.0 193.6,144.0 157.3,123.0" fill="var(--sky)"/><polygon points="230.0,165.0 193.6,186.0 193.6,144.0 230.0,123.0" fill="var(--blue2)"/><polygon points="157.3,165.0 193.6,186.0 193.6,144.0 157.3,123.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="193.6,102.0 230.0,123.0 193.6,144.0 157.3,123.0"/><polygon points="230.0,165.0 193.6,186.0 193.6,144.0 230.0,123.0"/><polygon points="157.3,165.0 193.6,186.0 193.6,144.0 157.3,123.0"/></g></g>
+<g class="a-pop" style="--d:3.70s"><polygon points="266.4,102.0 302.7,123.0 266.4,144.0 230.0,123.0" fill="var(--sky)"/><polygon points="302.7,165.0 266.4,186.0 266.4,144.0 302.7,123.0" fill="var(--blue2)"/><polygon points="230.0,165.0 266.4,186.0 266.4,144.0 230.0,123.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="266.4,102.0 302.7,123.0 266.4,144.0 230.0,123.0"/><polygon points="302.7,165.0 266.4,186.0 266.4,144.0 302.7,123.0"/><polygon points="230.0,165.0 266.4,186.0 266.4,144.0 230.0,123.0"/></g></g>
+<g class="a-pop" style="--d:3.80s"><polygon points="230.0,123.0 266.4,144.0 230.0,165.0 193.6,144.0" fill="var(--sky)"/><polygon points="266.4,186.0 230.0,207.0 230.0,165.0 266.4,144.0" fill="var(--blue2)"/><polygon points="193.6,186.0 230.0,207.0 230.0,165.0 193.6,144.0" fill="var(--line)"/><g fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2"><polygon points="230.0,123.0 266.4,144.0 230.0,165.0 193.6,144.0"/><polygon points="266.4,186.0 230.0,207.0 230.0,165.0 266.4,144.0"/><polygon points="193.6,186.0 230.0,207.0 230.0,165.0 193.6,144.0"/></g></g>
+<text x="262.55" y="285.5" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:4.6s">3</text><text x="197.45" y="285.5" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:4.8s">3</text><text x="142.9" y="173" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:5s">3</text><circle cx="410" cy="40" r="12" fill="var(--yel)" class="float"/>
+</svg>
+    <div>
+      <p class="a-right" style="--d:.3s">Har bir qavatda $3 \cdot 3 = 9$ ta kubcha.</p>
+      <p class="a-right" style="--d:2s">Qavatlar soni — 3 ta.</p>
+      <p class="a-right" style="--d:4.2s">Jami: $3 \cdot 3 \cdot 3 = 3^3 = \mathbf{27}$ ta kubcha.</p>
+      <p class="step">Qirrasi 6 dm idish: $6^3 = 216\ \text{dm}^3$</p>
+      <p class="ans step">Bu 216 litr suv! ($1\ \text{dm}^3 = 1$ l)</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">To'liq kvadratlar va to'liq kublar</h2>
+  <table class="t a-up" style="--d:.2s;font-size:22px">
+    <tr><th>$n$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+    <tr><th class="hl">$n^2$</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td></tr>
+    <tr><th>$n$</th><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+    <tr><th class="hl">$n^2$</th><td>121</td><td>144</td><td>169</td><td>196</td><td>225</td><td>256</td><td>289</td><td>324</td><td>361</td><td>400</td></tr>
+  </table>
+  <table class="t a-up" style="--d:.6s;font-size:22px;margin-top:10px">
+    <tr><th>$n$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+    <tr><th class="rd">$n^3$</th><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td><td>1000</td></tr>
+  </table>
+  <div class="card tip step" style="margin-top:10px"><b>Qonuniyat</b>To'liq kvadrat faqat 0, 1, 4, 5, 6, 9 bilan tugaydi. 2, 3, 7, 8 bilan tugasa — to'liq kvadrat <b>emas</b>!</div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Kvadrat ildiz — teskari amal</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>$\surd\overline{a} = b$, agar $b \ge 0$ va $b^2 = a$ bo'lsa. Bu <b>arifmetik kvadrat ildiz</b>.</div>
+      <p class="a-up" style="--d:.6s;margin-top:14px">$\surd\overline{9} = 3,\ \surd\overline{100} = 10,\ \surd\overline{1} = 1,\ \surd\overline{0} = 0$</p>
+      <p class="step">$(-3)\cdot(-3) = 9$ ham bo'ladi, lekin kelishuv bo'yicha $\surd\overline{9} = 3$ — <b>faqat manfiy bo'lmagani</b>.</p>
+      <p class="step hl">$\surd\overline{n^2} = n,\quad (\surd\overline{a})^2 = a$</p>
+    </div>
+    <svg viewBox="0 0 480 330" style="width:480px">
+<circle cx="90" cy="165" r="58" fill="var(--blue2)" class="a-pop" style="--d:.3s"/>
+<text x="90" y="182" fill="var(--ink)" font-size="48" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.4s">7</text>
+<circle cx="390" cy="165" r="58" fill="var(--red)" class="a-pop" style="--d:.6s"/>
+<text x="390" y="182" fill="var(--ink)" font-size="48" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.7s">49</text>
+<path d="M120 110 Q240 10 360 110" fill="none" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:1s"/>
+<polygon points="360,110 340,104 352,90" fill="var(--yel)" class="a-pop" style="--d:2.1s"/>
+<text x="240" y="45" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-down" style="--d:1.6s">kvadratga oshirish: 7²</text>
+<path d="M360 220 Q240 320 120 220" fill="none" stroke="var(--grn)" stroke-width="5" pathLength="1" class="draw" style="--d:2.4s"/>
+<polygon points="120,220 140,226 128,240" fill="var(--grn)" class="a-pop" style="--d:3.5s"/>
+<text x="240" y="312" fill="var(--grn)" font-size="26" font-weight="900" text-anchor="middle" class="a-up" style="--d:3s">ildiz chiqarish: √49</text>
+</svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Kvadrat ildizni topamiz</h2>
+  <div class="cols" style="align-items:start">
+    <div class="card a-left" style="--d:.2s">
+      <p class="q">$\surd\overline{64},\ \surd\overline{225},\ \surd\overline{3600}$</p>
+      <p class="step">$8^2 = 64 \Rightarrow \surd\overline{64} = 8$</p>
+      <p class="step">$15^2 = 225 \Rightarrow \surd\overline{225} = 15$</p>
+      <p class="step">$3600 = 6^2 \cdot 10^2 = 60^2$</p>
+      <p class="ans step">$\surd\overline{3600} = 60$</p>
+    </div>
+    <div class="card a-right" style="--d:.4s">
+      <p class="q">Kvadrat gilam yuzi $16\ \text{m}^2$. Tomoni?</p>
+      <p class="step">$a^2 = 16$, tomon manfiy emas</p>
+      <p class="step">$a = \surd\overline{16} = 4$</p>
+      <p class="ans step">Javob: 4 m</p>
+      <p class="mut step">Yodda tuting: $a = \surd\overline{S}$</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Kub ildiz</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>${}^{3}\!\!\surd\overline{a} = b$, agar $b^3 = a$ bo'lsa. Kichik "3" — <b>ildiz ko'rsatkichi</b>.</div>
+      <p class="a-up" style="--d:.6s;margin-top:14px">${}^{3}\!\!\surd\overline{8} = 2,\ {}^{3}\!\!\surd\overline{27} = 3,\ {}^{3}\!\!\surd\overline{1000} = 10$</p>
+      <p class="step">Kub akvarium: $V = 343\ \text{dm}^3$. Qirrasi?</p>
+      <p class="step">$a^3 = 343$, jadvaldan $7^3 = 343$</p>
+      <p class="ans step">$a = {}^{3}\!\!\surd\overline{343} = 7$ dm</p>
+    </div>
+    <svg viewBox="0 0 440 420" style="width:400px">
+<polygon points="220.0,95.0 349.9,170.0 220.0,245.0 90.1,170.0" fill="var(--sky)" fill-opacity=".35" class="a-fade" style="--d:.3s"/>
+<polygon points="349.9,320.0 220.0,395.0 220.0,245.0 349.9,170.0" fill="var(--blue2)" fill-opacity=".55" class="a-fade" style="--d:.5s"/>
+<polygon points="90.1,320.0 220.0,395.0 220.0,245.0 90.1,170.0" fill="var(--blue2)" fill-opacity=".3" class="a-fade" style="--d:.7s"/>
+<polygon points="220.0,95.0 349.9,170.0 220.0,245.0 90.1,170.0" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:.3s"/>
+<polygon points="349.9,320.0 220.0,395.0 220.0,245.0 349.9,170.0" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:.6s"/>
+<polygon points="90.1,320.0 220.0,395.0 220.0,245.0 90.1,170.0" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:.9s"/>
+<text x="155" y="300" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.8s">V = 343</text>
+<g class="a-pop" style="--d:2.2s"><text x="305" y="410" fill="var(--yel)" font-size="32" font-weight="900" text-anchor="middle" class="float">a = ?</text></g>
+<circle cx="150" cy="150" r="8" fill="var(--sky)" class="float" style="--d:.5s"/>
+<circle cx="250" cy="120" r="6" fill="var(--sky)" class="float" style="--d:1.2s"/>
+</svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Katta son? Tub ko'paytuvchilarga ajratamiz!</h2>
+  <div class="cols">
+    <svg viewBox="0 0 580 340">
+<g class="a-pop" style="--d:0.30s"><circle cx="130" cy="60" r="24" fill="var(--blue2)"/><text x="130" y="69" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-pop" style="--d:0.45s"><circle cx="190" cy="60" r="24" fill="var(--blue2)"/><text x="190" y="69" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-pop" style="--d:0.60s"><circle cx="250" cy="60" r="24" fill="var(--blue2)"/><text x="250" y="69" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-pop" style="--d:0.75s"><circle cx="310" cy="60" r="24" fill="var(--blue2)"/><text x="310" y="69" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-pop" style="--d:0.90s"><circle cx="370" cy="60" r="24" fill="var(--red)"/><text x="370" y="69" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">3</text></g>
+<g class="a-pop" style="--d:1.05s"><circle cx="430" cy="60" r="24" fill="var(--red)"/><text x="430" y="69" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">3</text></g>
+<rect x="40" y="130" width="230" height="90" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:1.4s"/>
+<rect x="310" y="130" width="230" height="90" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:1.6s"/>
+<g class="a-left" style="--d:2.20s"><circle cx="95" cy="175" r="24" fill="var(--blue2)"/><text x="95" y="184" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-left" style="--d:2.40s"><circle cx="155" cy="175" r="24" fill="var(--blue2)"/><text x="155" y="184" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-left" style="--d:2.60s"><circle cx="215" cy="175" r="24" fill="var(--red)"/><text x="215" y="184" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">3</text></g>
+<g class="a-right" style="--d:2.20s"><circle cx="365" cy="175" r="24" fill="var(--blue2)"/><text x="365" y="184" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-right" style="--d:2.40s"><circle cx="425" cy="175" r="24" fill="var(--blue2)"/><text x="425" y="184" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-right" style="--d:2.60s"><circle cx="485" cy="175" r="24" fill="var(--red)"/><text x="485" y="184" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">3</text></g>
+<text x="155" y="265" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.2s">2·2·3 = 12</text>
+<text x="425" y="265" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.4s">2·2·3 = 12</text>
+<text x="290" y="320" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-up" style="--d:3.8s">144 = 12 · 12  ⇒  √144 = 12</text>
+</svg>
+    <div>
+      <p class="a-right" style="--d:.3s">To'liq kvadratning ko'paytuvchilari <b>ikkita teng guruhga</b> bo'linadi.</p>
+      <p class="step">Daraja ko'rinishida: $144 = 2^4 \cdot 3^2$</p>
+      <p class="step">Ko'rsatkichlarni <mark>2 ga bo'lamiz</mark>:</p>
+      <p class="ans step">$\surd\overline{2^4 \cdot 3^2} = 2^2 \cdot 3 = 12$</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Qoida va misol: $\surd\overline{1764}$</h2>
+  <div class="row" style="align-items:start;gap:36px">
+    <svg viewBox="0 0 320 380" style="width:300px">
+<line x1="110" y1="20" x2="110" y2="360" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:.2s"/>
+<g class="a-left" style="--d:0.50s"><text x="200" y="55" fill="var(--ink)" font-size="30" font-weight="800" text-anchor="middle">1764</text><text x="80" y="55" fill="var(--sky)" font-size="30" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-left" style="--d:0.85s"><text x="200" y="105" fill="var(--ink)" font-size="30" font-weight="800" text-anchor="middle">882</text><text x="80" y="105" fill="var(--sky)" font-size="30" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-left" style="--d:1.20s"><text x="200" y="155" fill="var(--ink)" font-size="30" font-weight="800" text-anchor="middle">441</text><text x="80" y="155" fill="var(--red)" font-size="30" font-weight="900" text-anchor="middle">3</text></g>
+<g class="a-left" style="--d:1.55s"><text x="200" y="205" fill="var(--ink)" font-size="30" font-weight="800" text-anchor="middle">147</text><text x="80" y="205" fill="var(--red)" font-size="30" font-weight="900" text-anchor="middle">3</text></g>
+<g class="a-left" style="--d:1.90s"><text x="200" y="255" fill="var(--ink)" font-size="30" font-weight="800" text-anchor="middle">49</text><text x="80" y="255" fill="var(--grn)" font-size="30" font-weight="900" text-anchor="middle">7</text></g>
+<g class="a-left" style="--d:2.25s"><text x="200" y="305" fill="var(--ink)" font-size="30" font-weight="800" text-anchor="middle">7</text><text x="80" y="305" fill="var(--grn)" font-size="30" font-weight="900" text-anchor="middle">7</text></g>
+<g class="a-left" style="--d:2.60s"><text x="200" y="355" fill="var(--ink)" font-size="30" font-weight="800" text-anchor="middle">1</text></g>
+<circle cx="290" cy="40" r="11" fill="var(--yel)" class="float"/>
+</svg>
+    <div class="grow">
+      <div class="card rule a-up" style="--d:.3s"><b>Qoida</b>1) Tub ko'paytuvchilarga ajrating. 2) Ko'rsatkichlarni $\surd\overline{\ }$ da <b>2 ga</b>, ${}^{3}\!\!\surd\overline{\ }$ da <b>3 ga</b> bo'ling. 3) Ko'paytiring.</div>
+      <p class="step" style="margin-top:16px">$1764 = 2^2 \cdot 3^2 \cdot 7^2$ — hammasi juft</p>
+      <p class="step">$\surd\overline{1764} = 2 \cdot 3 \cdot 7 = 42$</p>
+      <p class="ans step">Tekshiruv: $42^2 = 1764$ ✓</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Kub ildiz: uchta teng guruh</h2>
+  <div class="cols">
+    <svg viewBox="0 0 600 325">
+<g class="a-pop" style="--d:0.30s"><circle cx="140" cy="50" r="24" fill="var(--blue2)"/><text x="140" y="59" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-pop" style="--d:0.45s"><circle cx="200" cy="50" r="24" fill="var(--blue2)"/><text x="200" y="59" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-pop" style="--d:0.60s"><circle cx="260" cy="50" r="24" fill="var(--blue2)"/><text x="260" y="59" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g>
+<g class="a-pop" style="--d:0.75s"><circle cx="320" cy="50" r="24" fill="var(--grn)"/><text x="320" y="59" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">7</text></g>
+<g class="a-pop" style="--d:0.90s"><circle cx="380" cy="50" r="24" fill="var(--grn)"/><text x="380" y="59" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">7</text></g>
+<g class="a-pop" style="--d:1.05s"><circle cx="440" cy="50" r="24" fill="var(--grn)"/><text x="440" y="59" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">7</text></g>
+<rect x="20" y="115" width="170" height="86" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:1.4s"/>
+<g class="a-zoom" style="--d:2.2s"><circle cx="70" cy="158" r="24" fill="var(--blue2)"/><text x="70" y="167" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g><g class="a-zoom" style="--d:2.3s"><circle cx="140" cy="158" r="24" fill="var(--grn)"/><text x="140" y="167" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">7</text></g>
+<text x="105" y="245" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.3s">14</text>
+<rect x="210" y="115" width="170" height="86" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:1.6s"/>
+<g class="a-zoom" style="--d:2.5s"><circle cx="260" cy="158" r="24" fill="var(--blue2)"/><text x="260" y="167" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g><g class="a-zoom" style="--d:2.6s"><circle cx="330" cy="158" r="24" fill="var(--grn)"/><text x="330" y="167" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">7</text></g>
+<text x="295" y="245" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.5s">14</text>
+<rect x="400" y="115" width="170" height="86" rx="16" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:1.8s"/>
+<g class="a-zoom" style="--d:2.8s"><circle cx="450" cy="158" r="24" fill="var(--blue2)"/><text x="450" y="167" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">2</text></g><g class="a-zoom" style="--d:2.9s"><circle cx="520" cy="158" r="24" fill="var(--grn)"/><text x="520" y="167" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">7</text></g>
+<text x="485" y="245" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.7s">14</text>
+<text x="300" y="305" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-up" style="--d:4.2s">2744 = 14 · 14 · 14  ⇒  ∛2744 = 14</text>
+</svg>
+    <div>
+      <p class="a-right" style="--d:.3s">$2744 = 2 \cdot 2 \cdot 2 \cdot 7 \cdot 7 \cdot 7$</p>
+      <p class="step">$2744 = 2^3 \cdot 7^3$</p>
+      <p class="step">Ko'rsatkichlarni <mark>3 ga bo'lamiz</mark>:</p>
+      <p class="ans step">${}^{3}\!\!\surd\overline{2744} = 2 \cdot 7 = 14$</p>
+      <p class="mut step">Darajada ham: ${}^{3}\!\!\surd\overline{3^{12} \cdot 5^{9}} = 3^4 \cdot 5^3$</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">To'liq kvadratmi? Ko'rsatkichlar aytib beradi</h2>
+  <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>Barcha ko'rsatkichlar <b>juft</b> ⇔ to'liq kvadrat. <b>3 ga bo'linsa</b> ⇔ to'liq kub. <b>6 ga bo'linsa</b> ⇔ ikkalasi ham.</div>
+  <div class="cols" style="align-items:start;margin-top:18px">
+    <div class="a-left" style="--d:.5s">
+      <p class="q">$540 = 2^2 \cdot 3^3 \cdot 5$</p>
+      <p class="step">3 va 1 — toq ⇒ to'liq kvadrat <b class="rd">emas</b></p>
+      <p class="step">2 va 1 — 3 ga bo'linmaydi ⇒ kub ham <b class="rd">emas</b></p>
+    </div>
+    <div class="a-right" style="--d:.7s">
+      <p class="q">$40 \cdot n$ — to'liq kvadrat. Eng kichik $n$?</p>
+      <p class="step">$40 = 2^3 \cdot 5^1$ — bitta 2 va bitta 5 yetmaydi</p>
+      <p class="ans step">$n = 10$: $400 = 20^2$</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">$\surd\overline{50}$ — ikki butun son orasida</h2>
+  <svg viewBox="0 0 1000 215">
+<line x1="60" y1="120" x2="950" y2="120" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.1s"/>
+<polygon points="960,120 944,112 944,128" fill="var(--ink)" class="a-pop" style="--d:1.1s"/>
+<line x1="350" y1="120" x2="600" y2="120" stroke="var(--yel)" stroke-width="10" pathLength="1" class="draw" style="--d:1.6s"/>
+<g class="a-up" style="--d:0.5s"><line x1="100" y1="106" x2="100" y2="134" stroke="var(--ink)" stroke-width="3"/><text x="100" y="168" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">6</text><text x="100" y="204" fill="var(--mut)" font-size="24" font-weight="700" text-anchor="middle">6² = 36</text></g>
+<g class="a-up" style="--d:0.7s"><line x1="350" y1="106" x2="350" y2="134" stroke="var(--ink)" stroke-width="3"/><text x="350" y="168" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">7</text><text x="350" y="204" fill="var(--mut)" font-size="24" font-weight="700" text-anchor="middle">7² = 49</text></g>
+<g class="a-up" style="--d:0.9s"><line x1="600" y1="106" x2="600" y2="134" stroke="var(--ink)" stroke-width="3"/><text x="600" y="168" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">8</text><text x="600" y="204" fill="var(--mut)" font-size="24" font-weight="700" text-anchor="middle">8² = 64</text></g>
+<g class="a-up" style="--d:1.1s"><line x1="850" y1="106" x2="850" y2="134" stroke="var(--ink)" stroke-width="3"/><text x="850" y="168" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">9</text><text x="850" y="204" fill="var(--mut)" font-size="24" font-weight="700" text-anchor="middle">9² = 81</text></g>
+<g class="a-pop" style="--d:2.6s"><g class="float"><circle cx="367.8" cy="120" r="12" fill="var(--red)"/></g></g>
+<line x1="367.8" y1="58" x2="367.8" y2="104" stroke="var(--red)" stroke-width="3" pathLength="1" class="draw" style="--d:3s"/>
+<text x="367.8" y="44" fill="var(--red)" font-size="30" font-weight="900" text-anchor="middle" class="a-down" style="--d:3.2s">√50 ≈ 7,07</text>
+<path d="M100 100 Q225 30 350 100" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:2s"/>
+<path d="M600 100 Q600 30 850 100" fill="none" stroke="var(--mut)" stroke-width="3" stroke-opacity=".5" pathLength="1" class="draw" style="--d:2.3s"/>
+</svg>
+  <div class="cols" style="align-items:start;margin-top:10px">
+    <p class="step">$49 &lt; 50 &lt; 64 \Rightarrow \mathbf{7 &lt; \surd\overline{50} &lt; 8}$</p>
+    <div class="card rule step"><b>Qoida</b>$n^2 &lt; a &lt; (n+1)^2 \Rightarrow n &lt; \surd\overline{a} &lt; n+1$. Kubda ham xuddi shunday.</div>
+  </div>
+  <p class="step">${}^{3}\!\!\surd\overline{100}$: $\ 4^3 = 64 &lt; 100 &lt; 125 = 5^3 \Rightarrow 4 &lt; {}^{3}\!\!\surd\overline{100} &lt; 5$</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Kalkulyatorsiz taxminiy qiymat</h2>
+  <div class="cols" style="align-items:start">
+    <div>
+      <p class="a-up" style="--d:.2s">50 soni 49 ga juda yaqin ⇒ $\surd\overline{50}$ 7 ga yaqin.</p>
+      <table class="t a-up" style="--d:.5s">
+        <tr><th>$x$</th><th>$x^2$</th></tr>
+        <tr class="step"><td>$7{,}0$</td><td>$49$ — kichik</td></tr>
+        <tr class="step"><td>$7{,}1$</td><td>$50{,}41$ — biroz katta</td></tr>
+      </table>
+      <p class="ans step">$\surd\overline{50} \approx 7{,}1$ (aniqrog'i $7{,}07\ldots$)</p>
+    </div>
+    <div class="card fact a-right" style="--d:.7s"><b>Bobil usuli</b>
+      <p>Taxmin: 7. Hisob: $50 : 7 \approx 7{,}14$.</p>
+      <p class="step">Ildiz 7 va 7,14 orasida — o'rtasini olamiz:</p>
+      <p class="step hl">$(7 + 7{,}14) : 2 = 7{,}07$</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Ko'paytma va bo'linmaning ildizi</h2>
+  <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>$\surd\overline{a \cdot b} = \surd\overline{a} \cdot \surd\overline{b},\quad \surd\overline{a : b} = \surd\overline{a} : \surd\overline{b}\ (b \ne 0),\quad {}^{3}\!\!\surd\overline{a \cdot b} = {}^{3}\!\!\surd\overline{a} \cdot {}^{3}\!\!\surd\overline{b}$</div>
+  <div class="cols3" style="margin-top:20px">
+    <div class="card a-up" style="--d:.5s"><p>$\surd\overline{36 \cdot 49}$</p><p class="step">$= 6 \cdot 7$</p><p class="ans step">$= 42$</p></div>
+    <div class="card a-up" style="--d:.7s"><p>${}^{3}\!\!\surd\overline{8 \cdot 125}$</p><p class="step">$= 2 \cdot 5$</p><p class="ans step">$= 10$</p></div>
+    <div class="card a-up" style="--d:.9s"><p>$\surd\overline{900 : 25}$</p><p class="step">$= 30 : 5$</p><p class="ans step">$= 6$</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xato</h2>
+  <div class="card rule a-up" style="--d:.2s"><b>Diqqat!</b>
+    <div class="row step"><span class="rd" style="width:330px">✗ $\surd\overline{16} = 8$</span><span class="gr" style="width:270px">✓ $\surd\overline{16} = 4$</span><span class="mut">ildiz — yarmi emas</span></div>
+    <div class="row step"><span class="rd" style="width:330px">✗ ${}^{3}\!\!\surd\overline{27} = 9$</span><span class="gr" style="width:270px">✓ ${}^{3}\!\!\surd\overline{27} = 3$</span><span class="mut">uchdan biri emas</span></div>
+    <div class="row step"><span class="rd" style="width:330px">✗ $\surd\overline{9} = -3$</span><span class="gr" style="width:270px">✓ $\surd\overline{9} = 3$</span><span class="mut">ildiz manfiy emas</span></div>
+    <div class="row step"><span class="rd" style="width:330px">✗ $\surd\overline{2^6} = 2^4$</span><span class="gr" style="width:270px">✓ $\surd\overline{2^6} = 2^3$</span><span class="mut">2 ga bo'linadi</span></div>
+    <div class="row step"><span class="rd" style="width:330px">✗ $\surd\overline{9+16} = 3+4$</span><span class="gr" style="width:270px">✓ $\surd\overline{25} = 5$</span><span class="mut">avval qo'shing</span></div>
+  </div>
+  <p class="mut a-fade" style="--d:.6s;margin-top:12px">Har doim tekshiring: javobni kvadratga (kubga) oshiring!</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Tarixdan: loy taxtachadan $\surd\overline{\ }$ belgisigacha</h2>
+  <svg viewBox="0 0 1140 245">
+<line x1="30" y1="150" x2="1110" y2="150" stroke="var(--line)" stroke-width="6" pathLength="1" class="draw" style="--d:.1s"/>
+<circle cx="120" cy="150" r="14" fill="var(--grn)" class="a-pop" style="--d:0.60s"/>
+<text x="120" y="120" fill="var(--grn)" font-size="24" font-weight="900" text-anchor="middle" class="a-down" style="--d:0.70s">mil. avv. ~1800</text>
+<text x="120" y="195" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle" class="a-up" style="--d:0.80s">Bobil, YBC 7289</text>
+<text x="120" y="228" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-up" style="--d:0.90s">√2 ≈ 1;24,51,10</text>
+<circle cx="345" cy="150" r="14" fill="var(--sky)" class="a-pop" style="--d:1.05s"/>
+<text x="345" y="120" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle" class="a-down" style="--d:1.15s">IX asr</text>
+<text x="345" y="195" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle" class="a-up" style="--d:1.25s">al-Xorazmiy</text>
+<text x="345" y="228" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-up" style="--d:1.35s">«jizr» — ildiz</text>
+<circle cx="570" cy="150" r="14" fill="var(--sky)" class="a-pop" style="--d:1.50s"/>
+<text x="570" y="120" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle" class="a-down" style="--d:1.60s">1427</text>
+<text x="570" y="195" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle" class="a-up" style="--d:1.70s">al-Koshiy</text>
+<text x="570" y="228" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-up" style="--d:1.80s">«Hisob kaliti»</text>
+<circle cx="795" cy="150" r="14" fill="var(--yel)" class="a-pop" style="--d:1.95s"/>
+<text x="795" y="120" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-down" style="--d:2.05s">1525</text>
+<text x="795" y="195" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.15s">K. Rudolf</text>
+<text x="795" y="228" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-up" style="--d:2.25s">√ belgisi</text>
+<circle cx="1020" cy="150" r="14" fill="var(--red)" class="a-pop" style="--d:2.40s"/>
+<text x="1020" y="120" fill="var(--red)" font-size="24" font-weight="900" text-anchor="middle" class="a-down" style="--d:2.50s">1637</text>
+<text x="1020" y="195" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle" class="a-up" style="--d:2.60s">R. Dekart</text>
+<text x="1020" y="228" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-up" style="--d:2.70s">ustki chiziq</text>
+<text x="300" y="62" fill="var(--mut)" font-size="44" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:2.8s">R</text>
+<text x="380" y="62" fill="var(--mut)" font-size="36" text-anchor="middle" class="a-fade" style="--d:3s">→</text>
+<text x="460" y="62" fill="var(--sky)" font-size="44" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.2s">r</text>
+<text x="540" y="62" fill="var(--mut)" font-size="36" text-anchor="middle" class="a-fade" style="--d:3.4s">→</text>
+<text x="620" y="62" fill="var(--yel)" font-size="48" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.6s">√</text>
+<text x="700" y="62" fill="var(--mut)" font-size="36" text-anchor="middle" class="a-fade" style="--d:3.8s">→</text>
+<g class="a-zoom" style="--d:4s"><text x="770" y="62" fill="var(--red)" font-size="48" font-weight="900" text-anchor="middle">√</text><line x1="784" y1="22" x2="850" y2="22" stroke="var(--red)" stroke-width="4"/><text x="818" y="62" fill="var(--red)" font-size="34" font-weight="900" text-anchor="middle">a</text></g>
+</svg>
+  <div class="cols" style="align-items:start;margin-top:6px">
+    <div class="card fact step"><b>3700 yil oldin</b>Bobilliklar $\surd\overline{2} \approx 1{,}414213$ ni hisoblagan — haqiqiysi $1{,}414214\ldots$</div>
+    <div class="card fact step"><b>"Ildiz" so'zi</b>al-Xorazmiyning "jizr" (tomir) so'zi lotinchada <i>radix</i> bo'ldi — "radikal" shundan.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Topishmoq javobi va hayotda ildiz</h2>
+  <div class="cols">
+    <svg viewBox="0 0 420 370" style="width:400px">
+<rect x="60" y="40" width="300" height="280" fill="var(--grn)" fill-opacity=".18" class="a-fade" style="--d:.1s"/>
+<circle cx="110" cy="110" r="16" fill="var(--grn)" class="a-pop" style="--d:0.40s"/>
+<circle cx="300" cy="120" r="16" fill="var(--grn)" class="a-pop" style="--d:0.55s"/>
+<circle cx="150" cy="250" r="16" fill="var(--grn)" class="a-pop" style="--d:0.70s"/>
+<circle cx="280" cy="260" r="16" fill="var(--grn)" class="a-pop" style="--d:0.85s"/>
+<text x="210" y="195" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:1s">S = 2500 m²</text>
+<rect x="60" y="40" width="300" height="280" fill="none" stroke="var(--yel)" stroke-width="7" pathLength="1" class="draw" style="--d:1.2s"/>
+<text x="210" y="355" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2s">50 m</text>
+<g transform="rotate(-90 25 195)"><text x="25" y="195" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">50 m</text></g>
+<circle cx="380" cy="30" r="13" fill="var(--red)" class="float"/>
+</svg>
+    <div>
+      <p class="a-right" style="--d:.3s">Tomon: $\surd\overline{2500} = 50$ m</p>
+      <p class="ans a-right" style="--d:.8s">Panjara: $4 \cdot 50 = 200$ m</p>
+      <p class="step" style="margin-top:18px">Kafel: kvadrat polda 225 ta kafel (tomoni 30 cm).</p>
+      <p class="step">Bir qatorda $\surd\overline{225} = 15$ ta: $15 \cdot 30 = 450$ cm</p>
+      <p class="ans step">Xona tomoni 4,5 m</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <h2 class="a-left" style="--d:.1s">$\surd\overline{196}$ ni tub ko'paytuvchilar orqali toping</h2>
+  <div class="card a-up" style="--d:.3s">
+    <p class="step">$196 : 2 = 98,\ 98 : 2 = 49,\ 49 : 7 = 7,\ 7 : 7 = 1$</p>
+    <p class="step">$196 = 2^2 \cdot 7^2$ — ko'rsatkichlar juft</p>
+    <p class="step">$\surd\overline{196} = 2 \cdot 7 = 14$</p>
+    <p class="step">Tekshiruv: $14^2 = 196$ ✓</p>
+    <p class="ans step">Javob: 14</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <h2 class="a-left" style="--d:.1s">${}^{3}\!\!\surd\overline{1728}$ ni toping</h2>
+  <div class="card a-up" style="--d:.3s">
+    <p class="step">1728 ni 2 ga 6 marta bo'lamiz: $1728 : 2^6 = 1728 : 64 = 27$</p>
+    <p class="step">$27 = 3^3$, demak $1728 = 2^6 \cdot 3^3$</p>
+    <p class="step">Ko'rsatkichlarni 3 ga bo'lamiz: $2^2 \cdot 3^1$</p>
+    <p class="step">$4 \cdot 3 = 12$. Tekshiruv: $12^3 = 1728$ ✓</p>
+    <p class="ans step">Javob: 12</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <h2 class="a-left" style="--d:.1s">Simdan kub karkasi: $V = 3375\ \text{cm}^3$</h2>
+  <p class="q a-up" style="--d:.3s">a) Kub qirrasini toping. b) Qancha sim ishlatilgan?</p>
+  <div class="card a-up" style="--d:.5s">
+    <p class="step">$3375 : 5 = 675,\ 675 : 5 = 135,\ 135 : 5 = 27 = 3^3$</p>
+    <p class="step">$3375 = 3^3 \cdot 5^3 \Rightarrow$ qirra $= 3 \cdot 5 = 15$ cm</p>
+    <p class="step">Kubda <b>12 ta</b> qirra: $12 \cdot 15 = 180$ cm</p>
+    <p class="ans step">Javob: a) 15 cm; b) 180 cm</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <div class="cols" style="align-items:start">
+    <div class="card a-left" style="--d:.2s"><p class="q">$\surd\overline{121} = \ ?$</p><p class="ans step">$11$, chunki $11^2 = 121$</p></div>
+    <div class="card a-right" style="--d:.4s"><p class="q">$4^3 = \ ?$</p><p class="ans step">$4 \cdot 4 \cdot 4 = 64$ (12 emas!)</p></div>
+  </div>
+  <div class="row a-pop" style="--d:.8s;justify-content:center;margin-top:auto"><span class="pill">Avval o'ylang, keyin bosing!</span></div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <div class="cols" style="align-items:start">
+    <div class="card a-left" style="--d:.2s"><p class="q">${}^{3}\!\!\surd\overline{2^9 \cdot 3^3} = \ ?$</p><p class="step">$2^{9:3} \cdot 3^{3:3} = 2^3 \cdot 3$</p><p class="ans step">$= 24$</p></div>
+    <div class="card a-right" style="--d:.4s"><p class="q">Qaysi biri to'liq kvadrat: 2023, 1487, 1764?</p><p class="step">2023 (3 bilan), 1487 (7 bilan) tugaydi — yo'q</p><p class="ans step">$1764 = 42^2$</p></div>
+  </div>
+  <div class="row a-pop" style="--d:.8s;justify-content:center;margin-top:auto"><span class="pill">Avval o'ylang, keyin bosing!</span></div>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <div class="cols" style="align-items:start">
+    <div class="card a-left" style="--d:.2s"><p class="q">$\surd\overline{90}$ qaysi ikki ketma-ket butun son orasida?</p><p class="step">$81 &lt; 90 &lt; 100$</p><p class="ans step">$9 &lt; \surd\overline{90} &lt; 10$</p></div>
+    <div class="card a-right" style="--d:.4s"><p class="q">$18 \cdot k$ to'liq kvadrat. Eng kichik natural $k$?</p><p class="step">$18 = 2 \cdot 3^2$ — bitta 2 yetmaydi</p><p class="ans step">$k = 2$: $36 = 6^2$</p></div>
+  </div>
+  <div class="row a-pop" style="--d:.8s;justify-content:center;margin-top:auto"><span class="pill">Avval o'ylang, keyin bosing!</span></div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">$a^2$ — kvadrat yuzi, $a^3$ — kub hajmi</li>
+    <li class="step">$\surd\overline{a} = b \iff b \ge 0,\ b^2 = a$; $\ {}^{3}\!\!\surd\overline{a} = b \iff b^3 = a$</li>
+    <li class="step">Ildiz: tub ko'paytuvchilar, ko'rsatkich $: 2$ (kvadrat) yoki $: 3$ (kub)</li>
+    <li class="step">Juft ko'rsatkichlar ⇔ to'liq kvadrat; 3 ga karrali ⇔ to'liq kub</li>
+    <li class="step">$n^2 &lt; a &lt; (n+1)^2 \Rightarrow n &lt; \surd\overline{a} &lt; n+1$</li>
+    <li class="step">$\surd\overline{ab} = \surd\overline{a}\surd\overline{b}$, lekin $\surd\overline{a+b} \ne \surd\overline{a} + \surd\overline{b}$</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="center">
+    <div class="big hl a-pop" style="--d:.2s">39 ta masala</div>
+    <p class="a-up" style="--d:.6s;margin-top:22px">Saytdagi <b>"Uyga vazifa"</b> bo'limida yoki PDF'da.</p>
+    <p class="a-up" style="--d:.9s">Oxiridagi ★ masalalar — eng qiziqarlilari!</p>
+    <div class="card tip a-up" style="--d:1.2s;margin-top:14px"><b>Test</b>Test natijasi <b>90% dan</b> o'tsa, keyingi dars ochiladi.</div>
+  </div>
+</section>
+
+<section class="slide end">
+  <svg viewBox="0 0 440 250" style="width:420px">
+<path d="M80 140 L120 125 L170 210 L230 40 L380 40" fill="none" stroke="var(--yel)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--d:.2s"/>
+<text x="305" y="160" fill="var(--ink)" font-size="96" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">✓</text>
+<g class="a-pop" style="--d:1.4s"><circle cx="60" cy="60" r="8" fill="var(--yel)" class="float" style="--d:0.0s"/></g>
+<g class="a-pop" style="--d:1.6s"><circle cx="380" cy="50" r="11" fill="var(--red)" class="float" style="--d:0.3s"/></g>
+<g class="a-pop" style="--d:1.8s"><circle cx="40" cy="200" r="14" fill="var(--grn)" class="float" style="--d:0.6s"/></g>
+<g class="a-pop" style="--d:2.0s"><circle cx="400" cy="210" r="8" fill="var(--sky)" class="float" style="--d:0.9s"/></g>
+<g class="a-pop" style="--d:2.2s"><circle cx="220" cy="20" r="11" fill="var(--yel)" class="float" style="--d:1.2s"/></g>
+</svg>
+  <h2 class="a-up" style="--d:.8s">Barakalla! Dars tugadi</h2>
+  <p class="mut a-fade" style="--d:1.4s">Endi har qanday kvadrat va kub sizga bo'ysunadi. Keyingi darsda ko'rishguncha!</p>
+</section>
+
+</main>
+</body>
+</html>

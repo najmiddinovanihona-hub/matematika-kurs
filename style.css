@@ -292,3 +292,17 @@ fieldset.tq legend{display:contents}
 @media(max-width:520px){.opt,.tq .ex{margin-left:0}}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* ===== Admin: dars materiallari ===== */
+#materiallar{border-top:1px solid var(--line)}
+.mstage{margin-bottom:24px}
+.mstage h3{margin:0 0 10px;font-size:20px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.mat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mat .n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blue2);color:#fff;font-weight:900}
+.mat b{display:block;line-height:1.25}
+.mat .s{font-size:14px;color:var(--mut)}
+.mbtns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.mbtns .btn{flex:1;min-width:150px;text-align:center;justify-content:center}
+.mat.off{opacity:.55}
+.mat.off .n{background:var(--soft);color:var(--mut)}
