@@ -1,17 +1,17 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth, initializeAuth, inMemoryPersistence, signInWithEmailAndPassword,
-  createUserWithEmailAndPassword, signOut, onAuthStateChanged,
+  createUserWithEmailAndPassword, signOut, onAuthStateChanged, deleteUser,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  doc, setDoc, updateDoc, deleteDoc, collection, onSnapshot,
+  doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, collection, onSnapshot,
   arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
 import { STAGES, TOTAL, READY, PASS } from "./data.js?v=5";
 
-const VER = "7";
+const VER = "8";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -73,6 +73,8 @@ function toEmail(name) {
   return `${local}@${EMAIL_DOMAIN}`;
 }
 const ADMIN_EMAIL = toEmail(ADMIN_NAME);
+// Ism uchun qo'shimcha (zaxira) email — eski hisob qolib ketgan bo'lsa ishlatiladi
+const aliasKey = name => toEmail(name).split("@")[0];
 
 const authMsg = e => {
   const c = e?.code || "";
@@ -207,7 +209,16 @@ function start() {
     $("lerr").textContent = "";
     if (!name || !code) { $("lerr").textContent = "Ism va kodni kiriting."; return; }
     $("lbtn").disabled = true; $("lbtn").textContent = "Kirilmoqda…";
-    try { await signInWithEmailAndPassword(auth, toEmail(name), code); $("lcode").value = ""; }
+    try {
+      try { await signInWithEmailAndPassword(auth, toEmail(name), code); }
+      catch (err) {
+        if (!/invalid-credential|wrong-password|user-not-found/.test(err?.code || "")) throw err;
+        const a = await getDoc(doc(db, "alias", aliasKey(name))).catch(() => null);
+        if (!a?.exists()) throw err;
+        await signInWithEmailAndPassword(auth, a.data().email, code);
+      }
+      $("lcode").value = "";
+    }
     catch (err) { $("lerr").textContent = authMsg(err); }
     finally { $("lbtn").disabled = false; $("lbtn").textContent = "Kirish"; }
   });
@@ -700,8 +711,33 @@ ${inviteHTML(u)}
         setTimeout(() => { if ($("del") === del) { delete del.dataset.sure; del.textContent = "O'chirish"; del.classList.remove("red"); del.style.color = ""; } }, 4000);
         return;
       }
-      deleteDoc(doc(db, "users", u.id)).then(() => { AD.sel = null; deleteDoc(doc(db, "codes", u.id)).catch(() => {}); }).catch(err => alertBox(authMsg(err)));
+      del.disabled = true; del.textContent = "O'chirilmoqda…";
+      removeStudent(u).catch(err => { del.disabled = false; del.textContent = "O'chirish"; alertBox(authMsg(err)); });
     });
+  }
+  // O'quvchini butunlay o'chirish: kirish hisobi, profil, kod, kirishlar tarixi
+  async function removeStudent(u) {
+    const c = AD.codes[u.id];
+    let gone = false;
+    if (c?.code) {
+      for (const email of [c.email, toEmail(u.name)].filter(Boolean)) {
+        try {
+          const cred = await signInWithEmailAndPassword(creatorAuth, email, c.code);
+          if (cred.user.uid === u.id) { await deleteUser(cred.user); gone = true; break; }
+          await signOut(creatorAuth);
+        } catch { /* keyingisini sinab ko'ramiz */ }
+      }
+    }
+    const vs = await getDocs(collection(db, "users", u.id, "visits")).catch(() => null);
+    await Promise.all((vs?.docs || []).map(d => deleteDoc(d.ref).catch(() => {})));
+    await deleteDoc(doc(db, "users", u.id));
+    AD.sel = null;
+    await deleteDoc(doc(db, "codes", u.id)).catch(() => {});
+    if (c?.email && c.email !== toEmail(u.name)) {
+      const a = await getDoc(doc(db, "alias", aliasKey(u.name))).catch(() => null);
+      if (a?.exists() && a.data().email === c.email) await deleteDoc(a.ref).catch(() => {});
+    }
+    toast(gone ? `${u.name} butunlay o'chirildi.` : `${u.name} o'chirildi. Shu ism bilan qayta qo'shish mumkin.`);
   }
   function watchVisits() {
     if (AD.vFor === AD.sel) return renderVisits();
@@ -757,13 +793,27 @@ ${vs.length > 10 ? `<details><summary>Yana ${vs.length - 10} ta kirishni ko'rsat
     if (!name) { er.textContent = "Ismni kiriting."; return; }
     if (code.length < 6) { er.textContent = "Kod kamida 6 belgidan iborat bo'lsin."; return; }
     if (toEmail(name) === ADMIN_EMAIL) { er.textContent = "Bu ism admin uchun band."; return; }
+    if (AD.list.some(x => aliasKey(x.name) === aliasKey(name))) { er.textContent = "Bu ismli o'quvchi allaqachon bor. Boshqa ism yozing (masalan, familiyasi bilan)."; return; }
     $("abtn").disabled = true; $("abtn").textContent = "Qo'shilmoqda…";
     try {
-      const cred = await createUserWithEmailAndPassword(creatorAuth, toEmail(name), code);
+      let email = toEmail(name), cred;
+      try { cred = await createUserWithEmailAndPassword(creatorAuth, email, code); }
+      catch (err) {
+        if (!/email-already-in-use/.test(err?.code || "")) throw err;
+        // Avval o'chirilgan o'quvchining kirish hisobi qolib ketgan
+        try { cred = await signInWithEmailAndPassword(creatorAuth, email, code); }
+        catch {
+          // Eski kod noma'lum — shu ism uchun yangi zaxira hisob ochamiz
+          const r = new Uint32Array(1); crypto.getRandomValues(r);
+          email = `${aliasKey(name)}.${r[0].toString(36)}@${EMAIL_DOMAIN}`;
+          cred = await createUserWithEmailAndPassword(creatorAuth, email, code);
+          await setDoc(doc(db, "alias", aliasKey(name)), { email });
+        }
+      }
       await setDoc(doc(db, "users", cred.user.uid), { name, done: [], doneAt: {}, tests: {}, stage: {}, hw: {}, createdAt: serverTimestamp(), lastSeen: null });
       await signOut(creatorAuth);
-      AD.codes[cred.user.uid] = { code, name };
-      await setDoc(doc(db, "codes", cred.user.uid), { code, name }).catch(() => {});
+      AD.codes[cred.user.uid] = { code, name, email };
+      await setDoc(doc(db, "codes", cred.user.uid), { code, name, email }).catch(() => {});
       AD.sel = cred.user.uid; AD.fresh = cred.user.uid;
       $("aname").value = ""; $("acode").value = "";
       er.className = "ok"; er.textContent = `${name} qo'shildi. Yuborish uchun xabar o'quvchi kartasida tayyor — "Nusxa olish"ni bosing.`;
