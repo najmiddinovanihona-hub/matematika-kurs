@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 </head>
@@ -58,6 +58,7 @@
       <p class="lmeta" id="lmeta"></p>
       <h1 id="ltitle"></h1>
       <ul class="goals" id="lgoals"></ul>
+      <div class="lact" id="lact"><button class="btn white nbtn" id="nbBtn" type="button">📒 Daftarga ko'chirish</button><span>formulalar, ta'riflar va qoidalar — qo'lyozma daftar uchun</span></div>
       <div class="ltabs" id="ltabs" role="tablist">
         <button data-t="nazariya" role="tab"><b>1</b>Nazariya</button>
         <button data-t="sinf" role="tab"><b>2</b>Sinf ishi</button>
@@ -104,6 +105,11 @@
 
 <div class="toast" id="toast" role="status" hidden></div>
 
+<dialog id="nb" aria-labelledby="nbT">
+  <div class="nbhead"><b id="nbT">📒 Daftarga ko'chirish</b><div class="nbbtns"><button class="btn ghost" id="nbPrint" type="button">Chop etish</button><button class="btn" id="nbClose" type="button">Yopish</button></div></div>
+  <div class="nbscroll"><div class="nbpage" id="nbBody"></div></div>
+</dialog>
+
 <!-- ============ ADMIN ============ -->
 <div id="admin" hidden>
   <header><div class="wrap">
@@ -140,6 +146,6 @@
   </div></section>
 </div>
 
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>

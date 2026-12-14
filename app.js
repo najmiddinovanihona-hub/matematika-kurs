@@ -11,7 +11,7 @@ import {
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
 import { STAGES, TOTAL, READY, PASS } from "./data.js?v=5";
 
-const VER = "6";
+const VER = "7";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -94,6 +94,8 @@ const lastOf = s => STAGES[s].ls[STAGES[s].ls.length - 1].n;
 const stageReady = s => STAGES[s].ls.every(l => READY.has(l.n));
 const emptyU = () => ({ done: new Set(), at: {}, tests: {}, stage: {}, hw: {} });
 const LC = {};
+const NC = {};
+const getNotes = n => (NC[n] ??= import(`./lessons/D${pad(n)}.js?v=${VER}`).then(m => m.default).catch(e => { delete NC[n]; throw e; }));
 const getLesson = n => (LC[n] ??= import(`./lessons/L${pad(n)}.js?v=${VER}`).then(m => m.default));
 
 const LOCK = `<svg class="lock" viewBox="0 0 24 24" aria-label="Yopiq"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`;
@@ -304,6 +306,31 @@ function start() {
     if (g && CUR?.kind === "l") { CUR.tab = g.dataset.goto; renderTab(); $("ltabs").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); }
   });
 
+  // ----- Daftarga ko'chirish -----
+  const nb = $("nb");
+  $("nbBtn").addEventListener("click", async () => {
+    if (CUR?.kind !== "l") return;
+    const { n, L } = CUR;
+    $("nbBody").innerHTML = `<p class="hint">Yuklanmoqda…</p>`;
+    nb.showModal();
+    try {
+      const D = await getNotes(n);
+      $("nbBody").innerHTML = `<div class="nbtop"><span>Sana: ______________</span><span>${n}-dars</span></div><h3 class="nbtitle">Mavzu: ${esc(L.title)}</h3>${D.notes}`;
+      math($("nbBody"));
+    } catch { $("nbBody").innerHTML = `<p>Bu dars uchun daftar sahifasi hali tayyorlanmagan.</p>`; }
+  });
+  $("nbClose").addEventListener("click", () => nb.close());
+  nb.addEventListener("click", e => { if (e.target === nb) nb.close(); });
+  $("nbPrint").addEventListener("click", () => {
+    const w = open("", "_blank");
+    if (!w) { toast("Brauzer yangi oynani to'sib qo'ydi."); return; }
+    w.document.write(`<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>${esc($("nbT").textContent)}</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="${location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "")}style.css?v=${VER}">
+</head><body class="nbprint"><div class="nbpage">${$("nbBody").innerHTML}</div><script>addEventListener("load",()=>setTimeout(()=>print(),400))<\/script></body></html>`);
+    w.document.close();
+  });
+
   async function openLesson(n) {
     const l = LES(n);
     if (!l) return setHash("dars-rejasi");
@@ -311,7 +338,7 @@ function start() {
     if (!acc().lessonOpen(n)) { toast("Bu dars hali yopiq. Avval oldingi darsning testidan 90% oling."); return setHash("dars-rejasi"); }
     showSub("lesson");
     $("lmeta").textContent = `${l.s + 1}-bosqich · ${n}-dars · ${l.lvl} daraja`;
-    $("ltitle").textContent = l.t; $("lgoals").innerHTML = ""; $("ltabs").hidden = false;
+    $("ltitle").textContent = l.t; $("lgoals").innerHTML = ""; $("ltabs").hidden = false; $("lact").hidden = false;
     lbody.innerHTML = `<div class="tintro"><div class="spin"></div>Dars yuklanmoqda…</div>`;
     $("lnav").innerHTML = "";
     if (!(CUR?.kind === "l" && CUR.n === n)) scrollTo(0, 0);
@@ -487,7 +514,7 @@ ${passed ? "" : `<p class="hint">Xato qilingan savollar qizil bilan belgilandi, 
     showSub("lesson"); scrollTo(0, 0);
     $("lmeta").textContent = `${s + 1}-bosqich · ${st.ls[0].n}–${st.ls[st.ls.length - 1].n}-darslar`;
     $("ltitle").textContent = `Bosqich testi: ${st.name}`;
-    $("lgoals").innerHTML = ""; $("ltabs").hidden = true; $("lnav").innerHTML = "";
+    $("lgoals").innerHTML = ""; $("ltabs").hidden = true; $("lact").hidden = true; $("lnav").innerHTML = "";
     lbody.innerHTML = `<div class="tintro"><div class="spin"></div>Savollar yuklanmoqda…</div>`;
     let Ls;
     try { Ls = await Promise.all(st.ls.map(l => getLesson(l.n))); } catch { lbody.innerHTML = `<div class="tintro"><p class="err">Yuklab bo'lmadi. Sahifani yangilang.</p></div>`; return; }
