@@ -259,13 +259,17 @@ ol.steps>li::before{content:counter(st);position:absolute;left:0;top:0;width:28p
 .hwgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 @media(min-width:900px){.hwgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hw{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px 12px;align-content:start}
-.hw .hin,.hw .hint,.hw .adm-a{grid-column:2}
+.hw .hin,.hw .hint,.hw .mk{grid-column:2}
 .hin{display:flex;gap:8px;align-items:center}
 .hin input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg)}
 .hw.ok{border-color:var(--blue2);box-shadow:inset 0 0 0 1px var(--blue2)}
 .hw.ok .hin input{border-color:var(--blue2)}
 .hw.bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-.mk{width:28px;text-align:center;font-weight:900;font-size:20px}
+.mk{margin:0;font-weight:800;font-size:15px;min-height:0}
+.mk:empty{display:none}
+.hck{min-height:44px;padding:0 14px;white-space:nowrap;flex:none}
+.hw.ok{background:color-mix(in srgb,var(--blue2) 7%,var(--card))}
+.hw.bad{background:color-mix(in srgb,var(--red) 6%,var(--card))}
 .hw.ok .mk{color:var(--blue2)}.hw.bad .mk{color:var(--red)}
 .adm-a{font-size:14px;color:var(--red);font-weight:700;margin:0}
 .hwbar{position:sticky;bottom:0;z-index:3;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:16px;box-shadow:0 -6px 18px rgba(20,30,80,.08)}
@@ -371,3 +375,6 @@ fieldset.tq legend{display:contents}
 body.nbprint{background:#fff;margin:0}
 body.nbprint .nbpage{box-shadow:none;border-radius:0}
 @media print{body.nbprint .nbpage{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Telefonda tezlik: ekrandan tashqaridagi kartalar chizilmaydi */
+.hw,.cw{content-visibility:auto;contain-intrinsic-size:auto 180px}

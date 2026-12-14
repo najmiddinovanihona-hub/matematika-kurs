@@ -11,7 +11,7 @@ import {
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
 import { STAGES, TOTAL, READY, PASS } from "./data.js?v=6";
 
-const VER = "9";
+const VER = "10";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -36,7 +36,7 @@ const dur = ms => {
   if (m < 60) return `${m} daqiqa`;
   return `${Math.floor(m / 60)} soat${m % 60 ? " " + (m % 60) + " daqiqa" : ""}`;
 };
-const ONLINE_MS = 5 * 60000;
+const ONLINE_MS = 3 * 60000;   // belgi har 60 s da keladi; 3 daqiqa kelmasa — chiqib ketgan
 function devName() {
   const ua = navigator.userAgent;
   const type = /iPad|Tablet/i.test(ua) ? "Planshet" : /Mobi|Android|iPhone/i.test(ua) ? "Telefon" : "Kompyuter";
@@ -53,6 +53,69 @@ const normA = s => String(s ?? "").toLowerCase()
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + [...m].map(c => SUP[c]).join(""))
   .replace(/\s+/g, "").replace(/,/g, ".").replace(/[·×∙]/g, "*").replace(/[−–]/g, "-")
   .replace(/\.+$/, "");
+// ----- Javobni aqlli tekshirish: bir xil qiymatning turli yozilishlari to'g'ri hisoblanadi -----
+// 3/4 = 0,75 = 6/8 ; 11/4 = 2 3/4 = 2,75 ; "x = 5" = 5 ; "12 sm" = 12 ; 2^3*5 = 5*2^3 = 2*2*2*5 ; ha = xa ; yo'q = yoq
+const YES = new Set(["ha", "xa", "haa", "ha'", "togri", "to'g'ri", "bor", "yes"]);
+const NO = new Set(["yoq", "yo'q", "yuq", "yo'k", "yok", "emas", "yo'q'", "no", "notogri", "noto'g'ri"]);
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+function cleanAns(raw) {
+  let s = String(raw ?? "").toLowerCase().trim()
+    .replace(/[ʻʼ‘’`´]/g, "'")
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + [...m].map(c => SUP[c]).join(""))
+    .replace(/[·×∙⋅]/g, "*").replace(/[−–—]/g, "-").replace(/÷/g, ":")
+    .replace(/^(javob|j)\s*[:\-]\s*/, "")
+    .replace(/^[a-z]\s*=\s*/, "")           // x = 5 → 5
+    .replace(/[.;!]+$/, "").trim();
+  return s;
+}
+// Oddiy son ko'rinishlari: 12 | -3 | 2,5 | 3/4 | 2 3/4 | 25% | 12 sm (birlik tashlanadi). Natija: [surat, maxraj] yoki null
+function numVal(raw) {
+  let s = cleanAns(raw).replace(/\s*(sm|mm|dm|km|m|kg|g|t|l|ml|so'm|som|sum|ta|kun|soat|daqiqa|minut|sekund|yil|oy|marta|qism|qadam|bet|litr|metr|gramm|tonna|°|daraja|%)(\/[a-z']+)?$/i, "").trim();
+  s = s.replace(/(\d)\s+(?=\d{3}(\D|$))/g, "$1");  // 1 000 → 1000
+  let m;
+  if ((m = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/))) { const d = +m[4]; if (!d) return null; return [(m[1] ? -1 : 1) * (+m[2] * d + +m[3]), d]; }
+  s = s.replace(/\s+/g, "");
+  if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) { const d = +m[2]; if (!d) return null; return [+m[1], d]; }
+  if ((m = s.match(/^(-?)(\d*)[.,](\d+)$/)) && (m[2] || m[3])) { const d = 10 ** m[3].length; return [(m[1] ? -1 : 1) * (+(m[2] || 0) * d + +m[3]), d]; }
+  if ((m = s.match(/^-?\d+$/))) return [+s, 1];
+  return null;
+}
+const sameNum = (a, b) => a && b && a[0] * b[1] === b[0] * a[1];
+// Ko'paytuvchilar: 2^3*3*5^2 → {2:3,3:1,5:2}
+function factors(raw) {
+  const s = cleanAns(raw).replace(/\s+/g, "").replace(/(\d)x(?=\d)/g, "$1*");
+  if (!/^\d+(\^\d+)?(\*\d+(\^\d+)?)+$|^\d+\^\d+$/.test(s)) return null;
+  const f = {};
+  for (const t of s.split("*")) { const [b, e = "1"] = t.split("^"); f[b] = (f[b] || 0) + +e; }
+  return JSON.stringify(Object.keys(f).sort((a, b) => a - b).map(k => [k, f[k]]));
+}
+const plain = s => cleanAns(s).replace(/\s+/g, "").replace(/'/g, "").replace(/,/g, ".");
+function oneMatch(given, exp) {
+  const e = numVal(exp);
+  if (e) return sameNum(numVal(given), e) || plain(given) === plain(exp);
+  const fe = factors(exp);
+  if (fe) return factors(given) === fe;
+  const pe = plain(exp), pg = plain(given);
+  if (YES.has(pe) || YES.has(cleanAns(exp))) return YES.has(pg) || YES.has(cleanAns(given));
+  if (NO.has(pe) || NO.has(cleanAns(exp))) return NO.has(pg) || NO.has(cleanAns(given));
+  return pg === pe || pg.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "") === pe.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "");
+}
+function checkAns(given, accepted) {
+  if (!String(given ?? "").trim()) return false;
+  for (const exp of accepted) {
+    if (oneMatch(given, exp)) return true;
+    if (exp.includes(";")) {          // ro'yxat: ; , yoki bo'shliq bilan ajratilgan bo'lishi mumkin
+      const ex = exp.split(";");
+      const g = String(given).trim();
+      const parts = (g.includes(";") ? g.split(";") : g.split(/[,\s]+/)).map(x => x.trim()).filter(Boolean);
+      if (parts.length !== ex.length) continue;
+      const used = new Set();
+      const ok = ex.every(x => { const j = parts.findIndex((p, k) => !used.has(k) && oneMatch(p, x)); if (j < 0) return false; used.add(j); return true; });
+      if (ok) return true;
+    }
+  }
+  return false;
+}
 let toastT;
 const toast = t => { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (el.hidden = true), 4000); };
 const math = el => {
@@ -176,7 +239,7 @@ const readUser = snap => {
   return {
     id: snap.id, name: v.name || "", done: new Set(v.done || []), at,
     tests: fix(v.tests), stage: fix(v.stage), hw: fix(v.hw),
-    lastSeen: toDate(v.lastSeen), createdAt: toDate(v.createdAt),
+    lastSeen: toDate(v.lastSeen), createdAt: toDate(v.createdAt), off: v.off === true,
   };
 };
 const toggleData = (n, on, withSeen) => {
@@ -222,7 +285,10 @@ function start() {
     catch (err) { $("lerr").textContent = authMsg(err); }
     finally { $("lbtn").disabled = false; $("lbtn").textContent = "Kirish"; }
   });
-  document.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => { stopAll(); signOut(auth); history.replaceState(null, "", location.pathname); }));
+  document.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", async () => {
+    if (S.uid && !S.admin && auth.currentUser) await Promise.race([updateDoc(userRef(), { lastSeen: serverTimestamp(), off: true }).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
+    stopAll(); signOut(auth); history.replaceState(null, "", location.pathname);
+  }));
 
   onAuthStateChanged(auth, user => {
     stopAll();
@@ -376,12 +442,31 @@ function start() {
     $("lnav").innerHTML = prev + next;
   }
 
+  // Katta matnni bo'lib-bo'lib chiqarish: telefonda sahifa qotib qolmasligi uchun
+  let chunkJob = 0;
+  function appendChunks(target, parts) {
+    const job = ++chunkJob;
+    const step = () => {
+      if (job !== chunkJob || !parts.length || !target.isConnected) return;
+      const tmp = document.createElement("div");
+      tmp.innerHTML = parts.shift();
+      math(tmp);
+      target.append(...tmp.childNodes);
+      (window.requestIdleCallback ? requestIdleCallback(step, { timeout: 120 }) : setTimeout(step, 16));
+    };
+    setTimeout(step, 30);
+  }
   function renderTab() {
     const { L, n, tab } = CUR;
+    chunkJob++;
     $("ltabs").querySelectorAll("button").forEach(b => { const on = b.dataset.t === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     if (tab === "nazariya") {
-      lbody.innerHTML = `<article class="theory">${L.theory}</article>
+      const parts = L.theory.split(/(?=<h3[\s>])/);
+      lbody.innerHTML = `<article class="theory">${parts.shift() + (parts.length ? parts.shift() : "")}</article>
 ${nextBtn("sinf", "Sinf ishiga o'tish →")}`;
+      math(lbody);
+      appendChunks(lbody.querySelector(".theory"), parts);
+      return;
     } else if (tab === "sinf") {
       lbody.innerHTML = `<div class="sec-h"><div><h2>Sinf ishi</h2><p>Avval o'zingiz yeching, keyin "Yechimni ko'rish" bilan solishtiring.</p></div></div>
 ${L.classwork.map((c, i) => `<div class="cw"><span class="qn">${i + 1}</span><div><div>${c.q}</div><details><summary>Yechimni ko'rish</summary><div class="sol">${c.steps}<p class="ans"><b>Javob:</b> ${c.a}</p></div></details></div></div>`).join("")}
@@ -399,37 +484,41 @@ ${nextBtn("uy", "Uyga vazifaga o'tish →")}`;
     const { L, n } = CUR;
     const saved = S.U.hw[n] || {};
     const sa = saved.a || {};
-    lbody.innerHTML = `<div class="sec-h"><div><h2>Uyga vazifa</h2><p>${L.homework.length} ta masala va misol, osondan qiyinga. Javobni yozing va pastdagi tugma bilan tekshiring.${S.admin ? " <b>Admin: to'g'ri javoblar qizil rangda ko'rsatilgan.</b>" : ""}</p></div></div>
+    lbody.innerHTML = `<div class="sec-h"><div><h2>Uyga vazifa</h2><p>${L.homework.length} ta masala va misol, osondan qiyinga. Avval daftaringizda ishlang, keyin javobni yozib <b>"Tekshirish"</b>ni bosing. Kasrni 3/4, o'nli kasrni 0,75 ko'rinishida yozish mumkin.</p></div></div>
 <div class="hwgrid">${L.homework.map((h, i) => `<div class="hw" data-i="${i}"><span class="qn">${i + 1}</span><div class="hq">${h.q}</div>
-<div class="hin"><input id="hw-${n}-${i}" autocomplete="off" aria-label="${i + 1}-masala javobi" value="${esc(sa[i] ?? "")}"><span class="mk"></span></div>
-${h.hint ? `<details class="hint"><summary>Yordam</summary><div>${h.hint}</div></details>` : ""}
-${S.admin ? `<p class="adm-a">Javob: ${esc(h.a[0])}</p>` : ""}</div>`).join("")}</div>
-<div class="hwbar"><span id="hwres">${saved.total ? `Oxirgi tekshiruv: <b>${saved.score}/${saved.total}</b> to'g'ri` : "Hali tekshirilmagan"}</span><button class="btn" id="hwcheck">Javoblarni tekshirish</button></div>
+<div class="hin"><input id="hw-${n}-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="${i + 1}-masala javobi" placeholder="Javob" value="${esc(sa[i] ?? "")}"><button class="btn ghost hck" type="button" data-i="${i}">Tekshirish</button></div><p class="mk" aria-live="polite"></p>
+${h.hint ? `<details class="hint"><summary>Yordam</summary><div>${h.hint}</div></details>` : ""}</div>`).join("")}</div>
+<div class="hwbar"><span id="hwres">${saved.total ? `Oxirgi tekshiruv: <b>${saved.score}/${saved.total}</b> to'g'ri` : "Hali tekshirilmagan"}</span><button class="btn" id="hwcheck">Hammasini tekshirish</button></div>
 ${nextBtn("test", "Testga o'tish →")}`;
     if (saved.total) markHW(false);
     $("hwcheck").addEventListener("click", () => markHW(true));
-    lbody.querySelector(".hwgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") markHW(true); });
+    const grid = lbody.querySelector(".hwgrid");
+    grid.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); markHW(true, +e.target.closest(".hw").dataset.i); } });
+    grid.addEventListener("click", e => { const b = e.target.closest(".hck"); if (b) markHW(true, +b.dataset.i); });
+    grid.addEventListener("input", e => { const c = e.target.closest(".hw"); if (c) { c.classList.remove("ok", "bad"); c.querySelector(".mk").textContent = ""; } });
   }
-  function markHW(save) {
+  function markHW(save, only) {
     const { L, n } = CUR;
     let ok = 0, filled = 0; const answers = {};
     L.homework.forEach((h, i) => {
       const card = lbody.querySelector(`.hw[data-i="${i}"]`), v = $(`hw-${n}-${i}`).value;
-      card.classList.remove("ok", "bad"); card.querySelector(".mk").textContent = "";
-      if (!v.trim()) return;
+      const show = only === undefined || only === i;
+      if (show) { card.classList.remove("ok", "bad"); card.querySelector(".mk").textContent = ""; }
+      if (!v.trim()) { if (show && only === i) card.querySelector(".mk").textContent = "Avval javobni yozing."; return; }
       filled++; answers[i] = v.trim();
-      const right = h.a.map(normA).includes(normA(v));
+      const right = checkAns(v, h.a);
       if (right) ok++;
+      if (!show) return;
       card.classList.add(right ? "ok" : "bad");
-      card.querySelector(".mk").textContent = right ? "✓" : "✗";
+      card.querySelector(".mk").textContent = right ? "✓ To'g'ri!" : "✗ Xato. Daftaringizda qaytadan ishlab ko'ring.";
     });
     const total = L.homework.length;
     $("hwres").innerHTML = `Natija: <b>${ok}/${total}</b> to'g'ri${filled < total ? ` · ${total - filled} ta bo'sh` : ""}`;
     if (!save) return;
-    if (S.admin) { toast("Admin rejimi: natija saqlanmaydi."); return; }
+    if (S.admin) { if (only === undefined) toast("Admin rejimi: natija saqlanmaydi."); return; }
     S.U.hw[n] = { a: answers, score: ok, total, at: new Date() };
     updateDoc(userRef(), { [`hw.${n}`]: { a: answers, score: ok, total, at: serverTimestamp() }, lastSeen: serverTimestamp() })
-      .then(() => toast(`Saqlandi: ${ok}/${total} to'g'ri.`))
+      .then(() => { if (only === undefined) toast(`Saqlandi: ${ok}/${total} to'g'ri.`); })
       .catch(err => toast(navigator.onLine ? authMsg(err) : "Internet yo'q — keyin saqlanadi."));
   }
 
@@ -563,29 +652,30 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
   $("toAdmin").addEventListener("click", () => { show("admin"); history.replaceState(null, "", location.pathname); scrollTo(0, 0); });
 
   // ----- Kirishlarni yozib borish (har bir kirish: vaqt, davomiylik, qurilma) -----
+  // Onlayn: o'quvchi sahifani ochib turganda har 60 soniyada belgi yuboradi; yopsa yoki boshqa ilovaga o'tsa darhol "off"
   const V = { ref: null, hb: null, hiddenAt: 0 };
+  const HB = 60000;
   function startVisit() {
     if (V.ref || S.admin || !S.uid) return;
     V.ref = doc(collection(db, "users", S.uid, "visits"));
     setDoc(V.ref, { at: serverTimestamp(), last: serverTimestamp(), dev: devName() }).catch(() => { V.ref = null; });
-    clearInterval(V.hb);
-    V.hb = setInterval(beat, 2 * 60000);
+    updateDoc(userRef(), { lastSeen: serverTimestamp(), off: false }).catch(() => {});
+    clearInterval(V.hb); V.hb = setInterval(beat, HB);
   }
-  function beat() {
-    if (!V.ref) return;
+  function beat(off = false) {
+    if (!V.ref || S.admin) return;
     updateDoc(V.ref, { last: serverTimestamp() }).catch(() => {});
-    updateDoc(userRef(), { lastSeen: serverTimestamp() }).catch(() => {});
-    unsubs.push(stopVisit);
+    updateDoc(userRef(), { lastSeen: serverTimestamp(), off }).catch(() => {});
   }
-  function stopVisit() { clearInterval(V.hb); V.ref = null; }
+  function stopVisit() { clearInterval(V.hb); V.ref = null; V.hiddenAt = 0; }
   document.addEventListener("visibilitychange", () => {
     if (!V.ref && !V.hiddenAt) return;
-    if (document.hidden) { beat(); clearInterval(V.hb); V.hiddenAt = Date.now(); return; }
+    if (document.hidden) { beat(true); clearInterval(V.hb); V.hiddenAt = Date.now(); return; }
     // 30 daqiqadan ko'p yopiq turgan bo'lsa — yangi kirish deb hisoblanadi
     if (V.hiddenAt && Date.now() - V.hiddenAt > 30 * 60000) { V.ref = null; V.hiddenAt = 0; startVisit(); }
-    else if (V.ref) { V.hiddenAt = 0; beat(); clearInterval(V.hb); V.hb = setInterval(beat, 2 * 60000); }
+    else if (V.ref) { V.hiddenAt = 0; beat(false); clearInterval(V.hb); V.hb = setInterval(beat, HB); }
   });
-  addEventListener("pagehide", beat);
+  addEventListener("pagehide", () => beat(true));
 
   function startStudent(user) {
     S.uid = user.uid; S.first = true; S.admin = false; S.U = emptyU();
@@ -607,7 +697,7 @@ ${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`
       } else if (!$("home").hidden) renderS();
       else if (CUR?.kind === "l") lessonNav();
     }, err => { show("login"); $("lerr").textContent = authMsg(err); }));
-    updateDoc(userRef(), { lastSeen: serverTimestamp() }).catch(() => {});
+    unsubs.push(stopVisit);
   }
 
   // =========================================================
@@ -660,7 +750,7 @@ ${code ? "" : `<form class="icode" id="icode"><label class="fld">Bu o'quvchining
   const creator = initializeApp(FIREBASE_CONFIG, "creator");
   const creatorAuth = initializeAuth(creator, { persistence: inMemoryPersistence });
 
-  const isOnline = u => u.lastSeen && Date.now() - u.lastSeen.getTime() < ONLINE_MS;
+  const isOnline = u => !u.off && u.lastSeen && Date.now() - u.lastSeen.getTime() < ONLINE_MS;
   function renderList() {
     const el = $("slist");
     if (!AD.list.length) { el.innerHTML = `<p class="hint">Hali o'quvchi yo'q. Pastdan qo'shing.</p>`; return; }
@@ -757,7 +847,7 @@ ${inviteHTML(u)}
     const today = vs.filter(v => v.at >= day), week = vs.filter(v => now - v.at < 7 * 864e5);
     const days7 = new Set(week.map(v => v.at.toDateString())).size;
     const row = (v, i) => {
-      const on = i === 0 && v.last && now - v.last < ONLINE_MS;
+      const on = i === 0 && v.last && now - v.last < ONLINE_MS && isOnline(AD.list.find(x => x.id === AD.sel) || {});
       return `<tr><td><b>${fmtD(v.at)}.${v.at.getFullYear()}</b><br><small>${WD[v.at.getDay()]}</small></td><td>${pad(v.at.getHours())}:${pad(v.at.getMinutes())}</td><td>${on ? `<span class="online">● hozir saytda</span>` : v.last ? `${pad(v.last.getHours())}:${pad(v.last.getMinutes())}` : "—"}</td><td>${dur(len(v))}</td><td><small>${esc(v.dev)}</small></td></tr>`;
     };
     el.innerHTML = `<h4>Kirishlar tarixi</h4>
@@ -840,7 +930,7 @@ ${vs.length > 10 ? `<details><summary>Yana ${vs.length - 10} ta kirishni ko'rsat
       if (!AD.sel && AD.list.length === 1) AD.sel = AD.list[0].id;
       renderList(); renderDetail();
     }, err => { $("slist").innerHTML = `<p class="err">${esc(authMsg(err))}</p>`; }));
-    const tick = setInterval(() => { renderList(); }, 60000);
+    const tick = setInterval(() => { renderList(); }, 30000);
     unsubs.push(() => { clearInterval(tick); AD.vUnsub?.(); AD.vUnsub = null; AD.vFor = undefined; });
     unsubs.push(onSnapshot(collection(db, "codes"), qs => {
       AD.codes = Object.fromEntries(qs.docs.map(d => [d.id, d.data()]));

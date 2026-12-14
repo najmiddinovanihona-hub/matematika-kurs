@@ -17,7 +17,7 @@ service cloud.firestore {
       // O'quvchi faqat o'z progressini o'zgartira oladi (ismini emas)
       allow update: if isAdmin() || (
         request.auth != null && request.auth.uid == uid &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneAt', 'lastSeen', 'tests', 'stage', 'hw'])
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'doneAt', 'lastSeen', 'off', 'tests', 'stage', 'hw'])
       );
     }
 
