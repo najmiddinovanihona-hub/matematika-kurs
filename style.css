@@ -378,3 +378,9 @@ body.nbprint .nbpage{box-shadow:none;border-radius:0}
 
 /* Telefonda tezlik: ekrandan tashqaridagi kartalar chizilmaydi */
 .hw,.cw{content-visibility:auto;contain-intrinsic-size:auto 180px}
+
+/* Dars ichidagi qulflangan bo'limlar */
+.ltabs button.lock{opacity:.55}
+.ltabs button.lock::after{content:"🔒";font-size:13px;margin-left:4px}
+.done-step{flex-direction:column;align-items:stretch;text-align:center;gap:10px}
+.done-step p{margin:0;color:var(--mut)}
