@@ -349,7 +349,7 @@ function start() {
     if (!acc().lessonOpen(n)) { toast("Bu dars hali yopiq. Avval oldingi darsning testidan 90% oling."); return setHash("dars-rejasi"); }
     showSub("lesson");
     $("lmeta").textContent = `${l.s + 1}-bosqich · ${n}-dars · ${l.lvl} daraja`;
-    $("ltitle").textContent = l.t; $("lgoals").innerHTML = ""; $("ltabs").hidden = false; $("lact").hidden = false;
+    $("ltitle").textContent = l.t; $("lgoals").innerHTML = ""; $("ltabs").hidden = false; $("lact").hidden = false; $("slBtn").href = `slides/S${pad(n)}.html`;
     lbody.innerHTML = `<div class="tintro"><div class="spin"></div>Dars yuklanmoqda…</div>`;
     $("lnav").innerHTML = "";
     if (!(CUR?.kind === "l" && CUR.n === n)) scrollTo(0, 0);
