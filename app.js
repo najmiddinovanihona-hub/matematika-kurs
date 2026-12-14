@@ -9,8 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, BOOKS, TOTAL } from "./data.js";
+import { STAGES, BOOKS, TOTAL, READY, PASS } from "./data.js?v=3";
 
+const VER = "3";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -28,8 +29,24 @@ const ago = d => {
   if (h < 24) return `${h} soat oldin`;
   return `${Math.round(h / 24)} kun oldin`;
 };
-const toDate = t => (t && t.toDate ? t.toDate() : null);
+const toDate = t => (t && t.toDate ? t.toDate() : t instanceof Date ? t : null);
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+const normA = s => String(s ?? "").toLowerCase()
+  .replace(/[ʻʼ‘’`]/g, "'")
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + [...m].map(c => SUP[c]).join(""))
+  .replace(/\s+/g, "").replace(/,/g, ".").replace(/[·×∙]/g, "*").replace(/[−–]/g, "-")
+  .replace(/\.+$/, "");
+let toastT;
+const toast = t => { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (el.hidden = true), 4000); };
+const math = el => {
+  const go = () => window.renderMathInElement && window.renderMathInElement(el, {
+    delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+    throwOnError: false,
+  });
+  if (window.renderMathInElement) go(); else window.addEventListener("load", go, { once: true });
+};
 
 // "Ali Valiyev" → ali.valiyev@example.com ; lotin bo'lmagan ismlar → hex
 function toEmail(name) {
@@ -54,46 +71,99 @@ const authMsg = e => {
   return "Xatolik: " + (c || e?.message || "noma'lum");
 };
 
-// ---------- Umumiy: dars rejasi ----------
+// ---------- Darslar, qulflar ----------
+const ALL = STAGES.flatMap(s => s.ls.map(l => ({ ...l, s: s.i })));
+const LES = n => ALL[n - 1];
+const firstOf = s => STAGES[s].ls[0].n;
+const lastOf = s => STAGES[s].ls[STAGES[s].ls.length - 1].n;
+const stageReady = s => STAGES[s].ls.every(l => READY.has(l.n));
+const emptyU = () => ({ done: new Set(), at: {}, tests: {}, stage: {}, hw: {} });
+const LC = {};
+const getLesson = n => (LC[n] ??= import(`./lessons/L${pad(n)}.js?v=${VER}`).then(m => m.default));
+
+const LOCK = `<svg class="lock" viewBox="0 0 24 24" aria-label="Yopiq"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`;
+
+function makeAccess(U, admin) {
+  const stagePassed = s => (U.stage[s]?.best ?? 0) >= PASS;
+  const lessonOpen = n => {
+    if (admin) return true;
+    if (n === 1) return true;
+    if (!U.done.has(n - 1)) return false;
+    const l = LES(n);
+    return firstOf(l.s) === n ? stagePassed(l.s - 1) : true;
+  };
+  const stageOpen = s => admin || STAGES[s].ls.every(l => U.done.has(l.n));
+  const status = n => !READY.has(n) ? "soon" : U.done.has(n) ? "done" : lessonOpen(n) ? "open" : "lock";
+  const next = () => {
+    for (const s of STAGES) {
+      for (const l of s.ls) if (!U.done.has(l.n)) return READY.has(l.n) && lessonOpen(l.n) ? `dars-${l.n}` : null;
+      if (!stagePassed(s.i)) return stageReady(s.i) ? `bosqich-${s.i + 1}-test` : null;
+    }
+    return null;
+  };
+  return { stagePassed, lessonOpen, stageOpen, status, next };
+}
+
+// ---------- Dars rejasi ro'yxati ----------
+// ctx: {U, admin, q, cls, onlyLeft, open:Set, pfx, mode:'link'|'check'}
 function planHTML(ctx) {
+  const U = ctx.U, A = makeAccess(U, ctx.admin);
   let html = "";
   for (const s of STAGES) {
     const ls = s.ls.filter(l =>
       (ctx.cls === "all" || l.cls.includes(ctx.cls)) &&
       (!ctx.q || norm(l.t).includes(ctx.q) || norm(s.name).includes(ctx.q)) &&
-      (!ctx.onlyLeft || !ctx.done.has(l.n)));
+      (!ctx.onlyLeft || !U.done.has(l.n)));
     if (!ls.length) continue;
-    const dc = s.ls.filter(l => ctx.done.has(l.n)).length;
+    const dc = s.ls.filter(l => U.done.has(l.n)).length;
     const a = s.ls[0].n, b = s.ls[s.ls.length - 1].n;
     const hi = t => {
       const e = esc(t); if (!ctx.q) return e;
       const i = norm(t).indexOf(ctx.q); if (i < 0) return e;
       return esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + ctx.q.length)) + "</mark>" + esc(t.slice(i + ctx.q.length));
     };
+    const rows = ls.map(l => {
+      const d = U.done.has(l.n), at = U.at[l.n], t = U.tests[l.n], h = U.hw[l.n];
+      const info = `${esc(l.src)}<span class="tag">${l.cls}-sinf</span>${t ? `<span class="tag sc">Test: ${t.best}%</span>` : ""}${h && ctx.mode === "check" ? `<span class="tag">Uy: ${h.score}/${h.total}</span>` : ""}${d && at ? `<span class="when" title="${fmt(at)}">✓ ${fmtD(at)}</span>` : ""}`;
+      const body = `<span class="n">${l.n}</span><div><span class="t">${hi(l.t)}</span><span class="s">${info}</span></div>`;
+      if (ctx.mode === "check") {
+        return `<li class="${d ? "done" : ""}"><div class="lrow">${body}<label title="O'tildi"><input type="checkbox" data-n="${l.n}" ${d ? "checked" : ""} aria-label="${l.n}-dars o'tildi"></label></div></li>`;
+      }
+      const st = A.status(l.n);
+      const right = { done: `<span class="badge ok">✓${t ? " " + t.best + "%" : ""}</span>`, open: `<span class="badge go">${t ? "Davom etish" : "Boshlash"} →</span>`, lock: LOCK, soon: `<span class="badge">Tez orada</span>` }[st];
+      return st === "done" || st === "open"
+        ? `<li class="${st}"><a class="lrow" href="#dars-${l.n}">${body}${right}</a></li>`
+        : `<li class="${st}"><div class="lrow">${body}${right}</div></li>`;
+    }).join("");
+    const sp = U.stage[s.i], ready = stageReady(s.i), sopen = ready && A.stageOpen(s.i);
+    const sright = sp ? `<span class="badge ${sp.best >= PASS ? "ok" : "bad"}">${sp.best >= PASS ? "✓ " : ""}${sp.best}%</span>`
+      : ctx.mode === "check" ? "" : sopen ? `<span class="badge go">Boshlash →</span>` : ready ? LOCK : `<span class="badge">Tez orada</span>`;
+    const sbody = `<span class="n">✓</span><div><span class="t">Bosqich testi</span><span class="s">Shu bosqichdagi barcha dars testlari qaytadan · o'tish uchun ${PASS}%</span></div>${sright}`;
+    const srow = ctx.mode === "link" && sopen ? `<a class="lrow" href="#bosqich-${s.i + 1}-test">${sbody}</a>` : `<div class="lrow">${sbody}</div>`;
     html += `<details class="stage${s.i >= 10 ? " hardst" : ""}" data-s="${s.i}" id="${ctx.pfx}${s.i}" ${ctx.open.has(s.i) || ctx.q ? "open" : ""}>
 <summary><div class="num">${s.i + 1}</div><div><h3>${hi(s.name)}</h3><div class="meta">${a === b ? a : a + "–" + b}-darslar · ${s.ls.length} ta dars</div></div><div class="cnt${dc === s.ls.length ? " full" : ""}"><span class="cv">${dc}/${s.ls.length}</span><span class="arr">▾</span></div></summary>
-<ol>${ls.map(l => {
-      const d = ctx.done.has(l.n), at = ctx.at[l.n];
-      return `<li class="${d ? "done" : ""}"><span class="n">${l.n}</span><div><span class="t">${hi(l.t)}</span><span class="s">${esc(l.src)}<span class="tag">${l.cls}-sinf</span>${d && at ? `<span class="when" title="${fmt(at)}">✓ ${fmtD(at)}</span>` : ""}</span></div>${ctx.ro ? "<span></span>" : `<label title="O'tildi"><input type="checkbox" data-n="${l.n}" ${d ? "checked" : ""} aria-label="${l.n}-dars o'tildi"></label>`}</li>`;
-    }).join("")}
-<li class="test"><span class="n">✓</span><div><span class="t">Bosqich bo'yicha takrorlash testi</span><span class="s">Kitobdagi "O'ylab ko'ring" va "Bilimingizni sinab ko'ring" bo'limlari asosida</span></div><span></span></li></ol></details>`;
+<ol>${rows}<li class="test">${srow}</li></ol></details>`;
   }
   return html || `<div class="empty">Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring.</div>`;
 }
 const stageDone = (done, s) => s.ls.filter(l => done.has(l.n)).length;
 const curStage = done => { const s = STAGES.find(s => stageDone(done, s) < s.ls.length); return s ? s.i : STAGES.length - 1; };
 
-// toggle yozuvi (o'quvchi ham, admin ham)
-const toggleData = (n, on, withSeen) => {
-  const d = { done: on ? arrayUnion(n) : arrayRemove(n), [`doneAt.${n}`]: on ? serverTimestamp() : deleteField() };
-  if (withSeen) d.lastSeen = serverTimestamp();
-  return d;
-};
 const readUser = snap => {
   const v = snap.data({ serverTimestamps: "estimate" }) || {};
   const at = {};
   for (const [k, t] of Object.entries(v.doneAt || {})) at[k] = toDate(t);
-  return { id: snap.id, name: v.name || "", done: new Set(v.done || []), at, lastSeen: toDate(v.lastSeen), createdAt: toDate(v.createdAt) };
+  const fix = o => Object.fromEntries(Object.entries(o || {}).map(([k, x]) => [k, { ...x, at: toDate(x?.at) }]));
+  return {
+    id: snap.id, name: v.name || "", done: new Set(v.done || []), at,
+    tests: fix(v.tests), stage: fix(v.stage), hw: fix(v.hw),
+    lastSeen: toDate(v.lastSeen), createdAt: toDate(v.createdAt),
+  };
+};
+const toggleData = (n, on, withSeen) => {
+  const d = { done: on ? arrayUnion(n) : arrayRemove(n), [`doneAt.${n}`]: on ? serverTimestamp() : deleteField() };
+  if (withSeen) d.lastSeen = serverTimestamp();
+  return d;
 };
 
 // ---------- Ishga tushirish ----------
@@ -125,7 +195,7 @@ function start() {
     catch (err) { $("lerr").textContent = authMsg(err); }
     finally { $("lbtn").disabled = false; $("lbtn").textContent = "Kirish"; }
   });
-  document.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => { stopAll(); signOut(auth); }));
+  document.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => { stopAll(); signOut(auth); history.replaceState(null, "", location.pathname); }));
 
   onAuthStateChanged(auth, user => {
     stopAll();
@@ -133,10 +203,14 @@ function start() {
     if (user.email === ADMIN_EMAIL) startAdmin(); else startStudent(user);
   });
 
-  // ----- O'quvchi -----
-  const S = { done: new Set(), at: {}, q: "", cls: "all", onlyLeft: false, open: new Set([0]), pfx: "st", first: true };
-  const plan = $("plan");
-  const stairs = $("stairs");
+  // =========================================================
+  //  O'QUVCHI (va admin "kurs sahifasi" rejimi)
+  // =========================================================
+  const S = { U: emptyU(), admin: false, q: "", cls: "all", onlyLeft: false, open: new Set([0]), pfx: "st", first: true, uid: null };
+  const acc = () => makeAccess(S.U, S.admin);
+  const userRef = () => doc(db, "users", S.uid);
+  const plan = $("plan"), stairs = $("stairs");
+
   stairs.insertAdjacentHTML("beforeend", STAGES.map(s =>
     `<button class="${s.i >= 10 ? "hard" : ""}" style="height:${18 + s.i * 82 / 13}%" data-go="${s.i}" aria-label="${s.i + 1}-bosqich: ${esc(s.name)}" title="${s.i + 1}-bosqich: ${esc(s.name)}"><i></i><span>${s.i + 1}</span></button>`).join(""));
   const goStage = i => {
@@ -146,43 +220,27 @@ function start() {
     if (d) { d.open = true; d.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); }
   };
   stairs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) goStage(+b.dataset.go); });
-  $("hgo").addEventListener("click", e => { e.preventDefault(); goStage(curStage(S.done)); });
+  $("hgo").addEventListener("click", e => {
+    e.preventDefault();
+    const nx = acc().next();
+    if (nx && !S.admin) setHash(nx); else goStage(S.admin ? 0 : curStage(S.U.done));
+  });
 
   function heroS() {
-    const c = S.done.size;
+    const c = S.U.done.size;
     $("dn").textContent = c; $("bi").style.width = (c / TOTAL * 100) + "%";
     $("hdone").textContent = c; $("hpct").textContent = Math.round(c / TOTAL * 100) + "%";
-    const cs = curStage(S.done); $("hstage").textContent = cs + 1;
-    $("hgo").textContent = S.ro ? "Dars rejasini ko'rish" : c ? "Davom ettirish" : "Boshlash";
-    $("hnums").hidden = !!S.ro;
-    $("prog").hidden = !!S.ro;
-    $("toAdmin").hidden = !S.ro;
+    $("hstage").textContent = curStage(S.U.done) + 1;
+    $("hgo").textContent = S.admin ? "Dars rejasini ko'rish" : c ? "Davom ettirish" : "Boshlash";
+    $("hnums").hidden = S.admin;
+    $("prog").hidden = S.admin;
+    $("toAdmin").hidden = !S.admin;
     stairs.querySelectorAll("button").forEach(b => {
-      const s = STAGES[+b.dataset.go], f = stageDone(S.done, s) / s.ls.length;
+      const s = STAGES[+b.dataset.go], f = stageDone(S.U.done, s) / s.ls.length;
       b.querySelector("i").style.height = (f * 100) + "%";
     });
   }
-  function renderS() { plan.innerHTML = planHTML(S); heroS(); }
-  let syncT;
-  const setSync = (t) => { clearTimeout(syncT); $("sync").textContent = t; };
-  plan.addEventListener("change", e => {
-    const n = +e.target.dataset.n; if (!n) return;
-    const on = e.target.checked;
-    on ? S.done.add(n) : S.done.delete(n);
-    if (on) S.at[n] = new Date(); else delete S.at[n];
-    if (S.onlyLeft) renderS();
-    else {
-      const li = e.target.closest("li"); li.classList.toggle("done", on);
-      const d = li.closest("details"), s = STAGES[+d.dataset.s], dc = stageDone(S.done, s);
-      d.querySelector(".cv").textContent = dc + "/" + s.ls.length;
-      d.querySelector(".cnt").classList.toggle("full", dc === s.ls.length);
-      heroS();
-    }
-    setSync(navigator.onLine ? "Saqlanmoqda…" : "Internet yo'q — keyin saqlanadi");
-    updateDoc(doc(db, "users", S.uid), toggleData(n, on, true))
-      .then(() => setSync("Saqlangan ✓"))
-      .catch(err => setSync(authMsg(err)));
-  });
+  function renderS() { plan.innerHTML = planHTML({ ...S, mode: "link" }); heroS(); }
   plan.addEventListener("toggle", e => {
     const d = e.target; if (d.tagName !== "DETAILS" || S.q) return;
     d.open ? S.open.add(+d.dataset.s) : S.open.delete(+d.dataset.s);
@@ -201,71 +259,316 @@ function start() {
   }, { rootMargin: "-40% 0px -55% 0px" });
   ["bosh", "dars-rejasi", "manbalar"].forEach(id => navObs.observe($(id)));
 
-  // Admin: kurs sahifasini ko'rish (faqat o'qish) va qaytish
+  // ----- Marshrut (#dars-3, #bosqich-1-test, #dars-rejasi) -----
+  const setHash = h => { if (location.hash === "#" + h) route(); else location.hash = h; };
+  const showSub = w => { $("home").hidden = w !== "home"; $("lesson").hidden = w !== "lesson"; };
+  function route() {
+    if ($("student").hidden) return;
+    const h = decodeURIComponent(location.hash.slice(1));
+    let m;
+    if ((m = h.match(/^dars-(\d+)$/))) return openLesson(+m[1]);
+    if ((m = h.match(/^bosqich-(\d+)-test$/))) return openStage(+m[1] - 1);
+    CUR = null;
+    showSub("home"); renderS();
+    const el = h && $(h);
+    if (el) el.scrollIntoView(); else if (!h) scrollTo(0, 0);
+  }
+  addEventListener("hashchange", route);
+
+  // ----- Dars sahifasi -----
+  let CUR = null; // {kind:'l', n, L, tab} | {kind:'s', s}
+  const TABS = ["nazariya", "sinf", "uy", "test"];
+  $("ltabs").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || !CUR || CUR.kind !== "l") return;
+    CUR.tab = b.dataset.t; renderTab();
+    $("ltabs").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  });
+  const lbody = $("lbody");
+  const nextBtn = (t, label) => `<div class="next"><button class="btn" data-goto="${t}">${label}</button></div>`;
+  lbody.addEventListener("click", e => {
+    const g = e.target.closest("[data-goto]");
+    if (g && CUR?.kind === "l") { CUR.tab = g.dataset.goto; renderTab(); $("ltabs").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); }
+  });
+
+  async function openLesson(n) {
+    const l = LES(n);
+    if (!l) return setHash("dars-rejasi");
+    if (!READY.has(n)) { toast("Bu dars tez orada qo'shiladi."); return setHash("dars-rejasi"); }
+    if (!acc().lessonOpen(n)) { toast("Bu dars hali yopiq. Avval oldingi darsning testidan 90% oling."); return setHash("dars-rejasi"); }
+    showSub("lesson");
+    $("lmeta").textContent = `${l.s + 1}-bosqich · ${n}-dars · ${l.src}`;
+    $("ltitle").textContent = l.t; $("lgoals").innerHTML = ""; $("ltabs").hidden = false;
+    lbody.innerHTML = `<div class="tintro"><div class="spin"></div>Dars yuklanmoqda…</div>`;
+    $("lnav").innerHTML = "";
+    if (!(CUR?.kind === "l" && CUR.n === n)) scrollTo(0, 0);
+    let L;
+    try { L = await getLesson(n); } catch (err) { lbody.innerHTML = `<div class="tintro"><p class="err">Darsni yuklab bo'lmadi. Internetni tekshirib, sahifani yangilang.</p></div>`; delete LC[n]; return; }
+    if (location.hash !== `#dars-${n}`) return;
+    const keepTab = CUR?.kind === "l" && CUR.n === n ? CUR.tab : "nazariya";
+    CUR = { kind: "l", n, L, tab: keepTab };
+    $("ltitle").textContent = L.title;
+    $("lgoals").innerHTML = (L.goals || []).map(g => `<li>${esc(g)}</li>`).join("");
+    math($("lgoals"));
+    renderTab(); lessonNav();
+  }
+
+  function lessonNav() {
+    const A = acc(), n = CUR.n, l = LES(n);
+    const prev = n > 1 && READY.has(n - 1) ? `<a class="btn ghost" href="#dars-${n - 1}">← ${n - 1}-dars</a>` : `<span></span>`;
+    let next;
+    if (lastOf(l.s) === n) {
+      next = stageReady(l.s) && A.stageOpen(l.s) ? `<a class="btn" href="#bosqich-${l.s + 1}-test">Bosqich testi →</a>` : `<span class="btn dis" title="Avval shu darsning testidan o'ting">Bosqich testi (yopiq)</span>`;
+    } else {
+      next = READY.has(n + 1) && A.lessonOpen(n + 1) ? `<a class="btn" href="#dars-${n + 1}">${n + 1}-dars →</a>` : `<span class="btn dis" title="Testdan ${PASS}% olgach ochiladi">${n + 1}-dars (yopiq)</span>`;
+    }
+    $("lnav").innerHTML = prev + next;
+  }
+
+  function renderTab() {
+    const { L, n, tab } = CUR;
+    $("ltabs").querySelectorAll("button").forEach(b => { const on = b.dataset.t === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    if (tab === "nazariya") {
+      lbody.innerHTML = `<article class="theory">${L.theory}</article>
+${L.sources?.length ? `<div class="srcs"><h4>Manbalar</h4><ul>${L.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+${nextBtn("sinf", "Sinf ishiga o'tish →")}`;
+    } else if (tab === "sinf") {
+      lbody.innerHTML = `<div class="sec-h"><div><h2>Sinf ishi</h2><p>Avval o'zingiz yeching, keyin "Yechimni ko'rish" bilan solishtiring.</p></div></div>
+${L.classwork.map((c, i) => `<div class="cw"><span class="qn">${i + 1}</span><div><div>${c.q}</div><details><summary>Yechimni ko'rish</summary><div class="sol">${c.steps}<p class="ans"><b>Javob:</b> ${c.a}</p></div></details></div></div>`).join("")}
+${nextBtn("uy", "Uyga vazifaga o'tish →")}`;
+    } else if (tab === "uy") {
+      renderHW();
+    } else {
+      renderTestIntro();
+    }
+    math(lbody);
+  }
+
+  // ----- Uyga vazifa -----
+  function renderHW() {
+    const { L, n } = CUR;
+    const saved = S.U.hw[n] || {};
+    const sa = saved.a || {};
+    lbody.innerHTML = `<div class="sec-h"><div><h2>Uyga vazifa</h2><p>${L.homework.length} ta masala va misol, osondan qiyinga. Javobni yozing va pastdagi tugma bilan tekshiring.${S.admin ? " <b>Admin: to'g'ri javoblar qizil rangda ko'rsatilgan.</b>" : ""}</p></div></div>
+<div class="hwgrid">${L.homework.map((h, i) => `<div class="hw" data-i="${i}"><span class="qn">${i + 1}</span><div class="hq">${h.q}</div>
+<div class="hin"><input id="hw-${n}-${i}" autocomplete="off" aria-label="${i + 1}-masala javobi" value="${esc(sa[i] ?? "")}"><span class="mk"></span></div>
+${h.hint ? `<details class="hint"><summary>Yordam</summary><div>${h.hint}</div></details>` : ""}
+${S.admin ? `<p class="adm-a">Javob: ${esc(h.a[0])}</p>` : ""}</div>`).join("")}</div>
+<div class="hwbar"><span id="hwres">${saved.total ? `Oxirgi tekshiruv: <b>${saved.score}/${saved.total}</b> to'g'ri` : "Hali tekshirilmagan"}</span><button class="btn" id="hwcheck">Javoblarni tekshirish</button></div>
+${nextBtn("test", "Testga o'tish →")}`;
+    if (saved.total) markHW(false);
+    $("hwcheck").addEventListener("click", () => markHW(true));
+    lbody.querySelector(".hwgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") markHW(true); });
+  }
+  function markHW(save) {
+    const { L, n } = CUR;
+    let ok = 0, filled = 0; const answers = {};
+    L.homework.forEach((h, i) => {
+      const card = lbody.querySelector(`.hw[data-i="${i}"]`), v = $(`hw-${n}-${i}`).value;
+      card.classList.remove("ok", "bad"); card.querySelector(".mk").textContent = "";
+      if (!v.trim()) return;
+      filled++; answers[i] = v.trim();
+      const right = h.a.map(normA).includes(normA(v));
+      if (right) ok++;
+      card.classList.add(right ? "ok" : "bad");
+      card.querySelector(".mk").textContent = right ? "✓" : "✗";
+    });
+    const total = L.homework.length;
+    $("hwres").innerHTML = `Natija: <b>${ok}/${total}</b> to'g'ri${filled < total ? ` · ${total - filled} ta bo'sh` : ""}`;
+    if (!save) return;
+    if (S.admin) { toast("Admin rejimi: natija saqlanmaydi."); return; }
+    S.U.hw[n] = { a: answers, score: ok, total, at: new Date() };
+    updateDoc(userRef(), { [`hw.${n}`]: { a: answers, score: ok, total, at: serverTimestamp() }, lastSeen: serverTimestamp() })
+      .then(() => toast(`Saqlandi: ${ok}/${total} to'g'ri.`))
+      .catch(err => toast(navigator.onLine ? authMsg(err) : "Internet yo'q — keyin saqlanadi."));
+  }
+
+  // ----- Test -----
+  function renderTestIntro() {
+    const { L, n } = CUR;
+    const t = S.U.tests[n];
+    lbody.innerHTML = `<div class="tintro"><h2>${n}-dars testi</h2>
+<p>${L.test.length} ta savol. Keyingi dars ochilishi uchun kamida <b>${PASS}%</b> to'g'ri javob kerak.</p>
+${t ? `<div class="big ${t.best >= PASS ? "" : "r"}">${t.best}%</div><p>Eng yaxshi natija · urinishlar: ${t.tries}</p>` : ""}
+<div class="row"><button class="btn" id="tstart">${t ? "Qayta topshirish" : "Testni boshlash"}</button><button class="btn ghost" data-goto="nazariya">Nazariyani takrorlash</button></div>
+${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`;
+    $("tstart").addEventListener("click", () => runTest(L.test, {
+      save: score => saveTest(n, score),
+      after: passed => passed ? afterLessonPass(n) : "",
+      retry: renderTestIntro,
+    }));
+  }
+  function afterLessonPass(n) {
+    const l = LES(n);
+    if (lastOf(l.s) === n) return `<a class="btn" href="#bosqich-${l.s + 1}-test">Bosqich testiga o'tish →</a>`;
+    return READY.has(n + 1) ? `<a class="btn" href="#dars-${n + 1}">${n + 1}-darsga o'tish →</a>` : `<a class="btn" href="#dars-rejasi">Dars rejasiga</a>`;
+  }
+  function saveTest(n, score) {
+    if (S.admin) return Promise.resolve();
+    const prev = S.U.tests[n] || {};
+    const rec = { best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1 };
+    const d = { [`tests.${n}`]: { ...rec, at: serverTimestamp() }, lastSeen: serverTimestamp() };
+    S.U.tests[n] = { ...rec, at: new Date() };
+    if (score >= PASS && !S.U.done.has(n)) {
+      d.done = arrayUnion(n); d[`doneAt.${n}`] = serverTimestamp();
+      S.U.done.add(n); S.U.at[n] = new Date();
+    }
+    return updateDoc(userRef(), d);
+  }
+
+  // Umumiy test dvigateli
+  function runTest(questions, { save, after, retry }) {
+    const items = shuffle(questions).map(x => ({ ...x, order: shuffle(x.o.map((_, k) => k)) }));
+    lbody.innerHTML = `<form class="test" id="tf" novalidate>${items.map((x, i) => `<fieldset class="tq" data-i="${i}"><legend><div class="qhead"><span class="qn">${i + 1}</span><div>${x.q}</div></div></legend>
+${x.order.map(k => `<label class="opt" data-k="${k}"><input type="radio" name="q${i}" value="${k}"><span>${x.o[k]}</span></label>`).join("")}
+<div class="ex" hidden></div></fieldset>`).join("")}
+<div class="tbar"><span id="tcount">0/${items.length} javob berildi</span><button class="btn" type="submit">Yakunlash</button></div></form>`;
+    math(lbody);
+    lbody.scrollIntoView({ behavior: "auto", block: "start" });
+    const form = $("tf");
+    const answered = () => items.filter((_, i) => form.querySelector(`input[name="q${i}"]:checked`)).length;
+    form.addEventListener("change", () => { $("tcount").textContent = `${answered()}/${items.length} javob berildi`; });
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const missing = items.findIndex((_, i) => !form.querySelector(`input[name="q${i}"]:checked`));
+      if (missing >= 0) {
+        toast("Avval barcha savollarga javob bering.");
+        form.querySelector(`.tq[data-i="${missing}"]`).scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
+        return;
+      }
+      let ok = 0;
+      items.forEach((x, i) => {
+        const fs = form.querySelector(`.tq[data-i="${i}"]`);
+        const ch = +form.querySelector(`input[name="q${i}"]:checked`).value;
+        if (ch === x.c) ok++; else fs.classList.add("wrong");
+        fs.querySelector(`.opt[data-k="${x.c}"]`).classList.add("ok");
+        if (ch !== x.c) fs.querySelector(`.opt[data-k="${ch}"]`).classList.add("no");
+        fs.querySelectorAll("input").forEach(inp => (inp.disabled = true));
+        if (x.e) { const ex = fs.querySelector(".ex"); ex.innerHTML = `<b>Izoh:</b> ${x.e}`; ex.hidden = false; }
+      });
+      const score = Math.round(ok / items.length * 100), passed = score >= PASS;
+      form.querySelector(".tbar").remove();
+      const res = document.createElement("div");
+      res.className = "tintro"; res.style.marginBottom = "16px";
+      res.innerHTML = `<h2>${passed ? "Tabriklaymiz! Testdan o'tdingiz" : "Bu safar yetmadi"}</h2>
+<div class="big ${passed ? "" : "r"}">${score}%</div><p>${ok} / ${items.length} to'g'ri javob · o'tish chegarasi ${PASS}%</p>
+<p id="tsave">${S.admin ? "Admin rejimi: natija saqlanmaydi." : "Saqlanmoqda…"}</p>
+<div class="row">${passed ? after(true) : ""}<button class="btn ${passed ? "ghost" : ""}" type="button" id="tretry">${passed ? "Yana bir bor topshirish" : "Qayta topshirish"}</button>${CUR?.kind === "l" ? `<button class="btn ghost" type="button" data-goto="nazariya">Nazariyaga qaytish</button>` : ""}</div>
+${passed ? "" : `<p class="hint">Xato qilingan savollar qizil bilan belgilandi, pastda izohlarini o'qing.</p>`}`;
+      lbody.prepend(res); math(res);
+      res.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+      $("tretry").addEventListener("click", retry);
+      if (!S.admin) {
+        try { await save(score); $("tsave") && ($("tsave").textContent = "Natija saqlandi ✓"); }
+        catch (err) { $("tsave") && ($("tsave").textContent = navigator.onLine ? authMsg(err) : "Internet yo'q — natija ulanish tiklanganda saqlanadi."); }
+        if (CUR?.kind === "l") lessonNav();
+      }
+    });
+  }
+
+  // ----- Bosqich testi -----
+  async function openStage(s) {
+    const st = STAGES[s];
+    if (!st) return setHash("dars-rejasi");
+    if (!stageReady(s)) { toast("Bu bosqich darslari tez orada qo'shiladi."); return setHash("dars-rejasi"); }
+    if (!acc().stageOpen(s)) { toast("Bosqich testi shu bosqichdagi barcha darslardan o'tgandan keyin ochiladi."); return setHash("dars-rejasi"); }
+    showSub("lesson"); scrollTo(0, 0);
+    $("lmeta").textContent = `${s + 1}-bosqich · ${st.ls[0].n}–${st.ls[st.ls.length - 1].n}-darslar`;
+    $("ltitle").textContent = `Bosqich testi: ${st.name}`;
+    $("lgoals").innerHTML = ""; $("ltabs").hidden = true; $("lnav").innerHTML = "";
+    lbody.innerHTML = `<div class="tintro"><div class="spin"></div>Savollar yuklanmoqda…</div>`;
+    let Ls;
+    try { Ls = await Promise.all(st.ls.map(l => getLesson(l.n))); } catch { lbody.innerHTML = `<div class="tintro"><p class="err">Yuklab bo'lmadi. Sahifani yangilang.</p></div>`; return; }
+    CUR = { kind: "s", s };
+    const qs = Ls.flatMap(L => L.test);
+    const intro = () => {
+      const r = S.U.stage[s];
+      lbody.innerHTML = `<div class="tintro"><h2>${s + 1}-bosqich testi</h2>
+<p>Shu bosqichdagi ${st.ls.length} ta darsning barcha testlari qaytadan: jami <b>${qs.length} ta savol</b>. Keyingi bosqich ochilishi uchun kamida <b>${PASS}%</b> kerak.</p>
+${r ? `<div class="big ${r.best >= PASS ? "" : "r"}">${r.best}%</div><p>Eng yaxshi natija · urinishlar: ${r.tries}</p>` : ""}
+<div class="row"><button class="btn" id="tstart">${r ? "Qayta topshirish" : "Testni boshlash"}</button><a class="btn ghost" href="#dars-rejasi">Dars rejasiga</a></div>
+${S.admin ? `<p class="hint">Admin rejimi: natija saqlanmaydi.</p>` : ""}</div>`;
+      $("tstart").addEventListener("click", () => runTest(qs, {
+        save: score => {
+          const prev = S.U.stage[s] || {};
+          const rec = { best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1 };
+          S.U.stage[s] = { ...rec, at: new Date() };
+          return updateDoc(userRef(), { [`stage.${s}`]: { ...rec, at: serverTimestamp() }, lastSeen: serverTimestamp() });
+        },
+        after: () => STAGES[s + 1] && stageReady(s + 1) ? `<a class="btn" href="#dars-${firstOf(s + 1)}">${s + 2}-bosqichga o'tish →</a>` : `<a class="btn" href="#dars-rejasi">Dars rejasiga</a>`,
+        retry: intro,
+      }));
+    };
+    intro();
+  }
+
+  // ----- Admin: kurs sahifasi (hammasi ochiq, saqlanmaydi) -----
   $("toCourse").addEventListener("click", () => {
-    S.ro = true; S.done = new Set(); S.at = {}; S.open = new Set([0]);
+    S.admin = true; S.U = emptyU(); S.open = new Set([0]); CUR = null;
     $("sname").textContent = "";
     $("hello").textContent = "Kurs sahifasi";
-    $("hsub").textContent = "O'quvchi ko'radigan sahifa. Bu yerda faqat ko'rasiz — progressni admin panelda belgilaysiz.";
-    show("student"); renderS(); scrollTo(0, 0);
+    $("hsub").textContent = "Admin ko'rinishi: barcha darslar va testlar ochiq. Natijalar saqlanmaydi.";
+    show("student"); setHash("bosh");
   });
-  $("toAdmin").addEventListener("click", () => { show("admin"); scrollTo(0, 0); });
+  $("toAdmin").addEventListener("click", () => { show("admin"); history.replaceState(null, "", location.pathname); scrollTo(0, 0); });
 
   function startStudent(user) {
-    S.uid = user.uid; S.first = true; S.ro = false;
-    $("hsub").textContent = "Mavzular osondan qiyinga, har biri oldingisiga tayanib boradi.";
-    const ref = doc(db, "users", user.uid);
-    unsubs.push(onSnapshot(ref, snap => {
+    S.uid = user.uid; S.first = true; S.admin = false; S.U = emptyU();
+    $("hsub").textContent = "Har bir dars: nazariya, sinf ishi, uyga vazifa va test. Testdan o'tsangiz keyingi dars ochiladi.";
+    unsubs.push(onSnapshot(userRef(), snap => {
       if (!snap.exists()) {
-        if (snap.metadata.fromCache) return; // serverdan javob kutamiz
+        if (snap.metadata.fromCache) return;
         stopAll(); signOut(auth);
         $("lerr").textContent = "Profilingiz topilmadi. Admin bilan bog'laning.";
         return;
       }
       const u = readUser(snap);
+      S.U = u;
       $("sname").textContent = u.name;
       $("hello").textContent = `Salom, ${u.name.split(" ")[0]}!`;
-      const same = u.done.size === S.done.size && [...u.done].every(n => S.done.has(n));
-      S.at = u.at;
-      if (S.first || !same) {
-        S.done = u.done;
-        if (S.first) { S.open = new Set([curStage(S.done)]); S.first = false; show("student"); }
-        renderS();
-      }
+      if (S.first) {
+        S.first = false; S.open = new Set([curStage(u.done)]);
+        show("student"); route();
+      } else if (!$("home").hidden) renderS();
+      else if (CUR?.kind === "l") lessonNav();
     }, err => { show("login"); $("lerr").textContent = authMsg(err); }));
-    updateDoc(ref, { lastSeen: serverTimestamp() }).catch(() => {});
+    updateDoc(userRef(), { lastSeen: serverTimestamp() }).catch(() => {});
   }
 
-  // ----- Admin -----
-  const A = { list: [], sel: null, open: new Set([0]) };
+  // =========================================================
+  //  ADMIN PANEL
+  // =========================================================
+  const AD = { list: [], sel: null, open: new Set([0]) };
   const creator = initializeApp(FIREBASE_CONFIG, "creator");
   const creatorAuth = initializeAuth(creator, { persistence: inMemoryPersistence });
 
   function renderList() {
     const el = $("slist");
-    if (!A.list.length) { el.innerHTML = `<p class="hint">Hali o'quvchi yo'q. Pastdan qo'shing.</p>`; return; }
-    el.innerHTML = A.list.map(u => {
+    if (!AD.list.length) { el.innerHTML = `<p class="hint">Hali o'quvchi yo'q. Pastdan qo'shing.</p>`; return; }
+    el.innerHTML = AD.list.map(u => {
       const p = Math.round(u.done.size / TOTAL * 100);
-      return `<button data-id="${esc(u.id)}" class="${u.id === A.sel ? "on" : ""}"><b>${esc(u.name)}</b><span class="pc">${p}%</span><div class="bar"><i style="width:${p}%"></i></div><small>${u.done.size}/${TOTAL} dars · ${ago(u.lastSeen)}</small></button>`;
+      return `<button data-id="${esc(u.id)}" class="${u.id === AD.sel ? "on" : ""}"><b>${esc(u.name)}</b><span class="pc">${p}%</span><div class="bar"><i style="width:${p}%"></i></div><small>${u.done.size}/${TOTAL} dars · ${ago(u.lastSeen)}</small></button>`;
     }).join("");
   }
   function renderDetail() {
     const el = $("detail");
-    const u = A.list.find(x => x.id === A.sel);
+    const u = AD.list.find(x => x.id === AD.sel);
     if (!u) { el.innerHTML = `<p class="hint">Chapdan o'quvchini tanlang yoki yangisini qo'shing.</p>`; return; }
     const lastN = Object.entries(u.at).filter(([, d]) => d).sort((a, b) => b[1] - a[1])[0];
-    const lastL = lastN && STAGES.flatMap(s => s.ls).find(l => l.n === +lastN[0]);
+    const lastL = lastN && LES(+lastN[0]);
     const p = Math.round(u.done.size / TOTAL * 100);
+    const tv = Object.values(u.tests).map(t => t.best);
+    const avg = tv.length ? Math.round(tv.reduce((a, b) => a + b, 0) / tv.length) : null;
     el.innerHTML = `<div class="dhead"><h3>${esc(u.name)}</h3><button class="btn ghost" id="del">O'chirish</button></div>
 <div class="kpi">
 <div><b class="r">${p}%</b><span>${u.done.size} / ${TOTAL} dars o'tildi</span></div>
 <div><b>${curStage(u.done) + 1}</b><span>joriy bosqich</span></div>
+<div><b>${avg == null ? "—" : avg + "%"}</b><span>testlar o'rtachasi (eng yaxshi natijalar)</span></div>
 <div><b style="font-size:20px">${ago(u.lastSeen)}</b><span>oxirgi kirish · ${fmt(u.lastSeen)}</span></div>
 <div><b style="font-size:18px">${lastL ? esc(lastL.n + ". " + lastL.t) : "—"}</b><span>oxirgi o'tilgan dars${lastN ? " · " + fmt(lastN[1]) : ""}</span></div>
 </div>
-<div class="sbars">${STAGES.map(s => { const dc = stageDone(u.done, s), f = dc / s.ls.length * 100; return `<div class="sbar"><span>${s.i + 1}. ${esc(s.name)}</span><div class="bar"><i style="width:${f}%"></i></div><em>${dc}/${s.ls.length}</em></div>`; }).join("")}</div>
-<p class="hint" style="margin-bottom:10px">Belgi yonidagi sana — dars o'tilgan kun. Belgilasangiz, o'quvchida ham darhol yangilanadi.</p>
-<div id="aplan">${planHTML({ done: u.done, at: u.at, q: "", cls: "all", onlyLeft: false, open: A.open, pfx: "as" })}</div>
+<div class="sbars">${STAGES.map(s => { const dc = stageDone(u.done, s), f = dc / s.ls.length * 100, r = u.stage[s.i]; return `<div class="sbar"><span>${s.i + 1}. ${esc(s.name)}${r ? ` · test ${r.best}%` : ""}</span><div class="bar"><i style="width:${f}%"></i></div><em>${dc}/${s.ls.length}</em></div>`; }).join("")}</div>
+<p class="hint" style="margin-bottom:10px">Har bir darsda test (eng yaxshi natija) va uyga vazifa natijasi ko'rsatilgan. Belgilasangiz, dars o'quvchi uchun "o'tilgan" bo'ladi va keyingisi ochiladi.</p>
+<div id="aplan">${planHTML({ U: u, admin: true, q: "", cls: "all", onlyLeft: false, open: AD.open, pfx: "as", mode: "check" })}</div>
 <p class="hint">Hisob ${fmt(u.createdAt)} da yaratilgan.</p>`;
     const del = $("del");
     del.addEventListener("click", () => {
@@ -274,23 +577,23 @@ function start() {
         setTimeout(() => { if ($("del") === del) { delete del.dataset.sure; del.textContent = "O'chirish"; del.classList.remove("red"); del.style.color = ""; } }, 4000);
         return;
       }
-      deleteDoc(doc(db, "users", u.id)).then(() => { A.sel = null; }).catch(err => alertBox(authMsg(err)));
+      deleteDoc(doc(db, "users", u.id)).then(() => { AD.sel = null; }).catch(err => alertBox(authMsg(err)));
     });
   }
-  const alertBox = t => { const el = $("detail"); el.insertAdjacentHTML("afterbegin", `<p class="err">${esc(t)}</p>`); };
+  const alertBox = t => { $("detail").insertAdjacentHTML("afterbegin", `<p class="err">${esc(t)}</p>`); };
 
   $("slist").addEventListener("click", e => {
     const b = e.target.closest("button[data-id]"); if (!b) return;
-    A.sel = b.dataset.id; renderList(); renderDetail();
+    AD.sel = b.dataset.id; renderList(); renderDetail();
     if (innerWidth < 860) $("detail").scrollIntoView({ behavior: reduced() ? "auto" : "smooth" });
   });
   $("detail").addEventListener("change", e => {
-    const n = +e.target.dataset.n; if (!n || !A.sel) return;
-    updateDoc(doc(db, "users", A.sel), toggleData(n, e.target.checked, false)).catch(err => alertBox(authMsg(err)));
+    const n = +e.target.dataset.n; if (!n || !AD.sel) return;
+    updateDoc(doc(db, "users", AD.sel), toggleData(n, e.target.checked, false)).catch(err => alertBox(authMsg(err)));
   });
   $("detail").addEventListener("toggle", e => {
-    const d = e.target; if (d.tagName !== "DETAILS") return;
-    d.open ? A.open.add(+d.dataset.s) : A.open.delete(+d.dataset.s);
+    const d = e.target; if (d.tagName !== "DETAILS" || !d.dataset.s) return;
+    d.open ? AD.open.add(+d.dataset.s) : AD.open.delete(+d.dataset.s);
   }, true);
 
   $("af").addEventListener("submit", async e => {
@@ -303,9 +606,9 @@ function start() {
     $("abtn").disabled = true; $("abtn").textContent = "Qo'shilmoqda…";
     try {
       const cred = await createUserWithEmailAndPassword(creatorAuth, toEmail(name), code);
-      await setDoc(doc(db, "users", cred.user.uid), { name, done: [], doneAt: {}, createdAt: serverTimestamp(), lastSeen: null });
+      await setDoc(doc(db, "users", cred.user.uid), { name, done: [], doneAt: {}, tests: {}, stage: {}, hw: {}, createdAt: serverTimestamp(), lastSeen: null });
       await signOut(creatorAuth);
-      A.sel = cred.user.uid;
+      AD.sel = cred.user.uid;
       $("aname").value = ""; $("acode").value = "";
       er.className = "ok"; er.textContent = `${name} qo'shildi. Kirish: ism "${name}", kod "${code}".`;
     } catch (err) { er.textContent = authMsg(err); }
@@ -313,10 +616,11 @@ function start() {
   });
 
   function startAdmin() {
+    S.admin = true;
     show("admin");
     unsubs.push(onSnapshot(collection(db, "users"), qs => {
-      A.list = qs.docs.map(readUser).sort((a, b) => a.name.localeCompare(b.name));
-      if (!A.sel && A.list.length === 1) A.sel = A.list[0].id;
+      AD.list = qs.docs.map(readUser).sort((a, b) => a.name.localeCompare(b.name));
+      if (!AD.sel && AD.list.length === 1) AD.sel = AD.list[0].id;
       renderList(); renderDetail();
     }, err => { $("slist").innerHTML = `<p class="err">${esc(authMsg(err))}</p>`; }));
   }

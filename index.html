@@ -9,7 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 </head>
 <body>
 
@@ -49,6 +52,25 @@
     <div class="who"><span id="sname"></span><button class="out" id="toAdmin" hidden>← Admin panel</button><button class="out" data-out>Chiqish</button></div>
   </div></header>
 
+  <!-- Dars / bosqich testi sahifasi -->
+  <main id="lesson" hidden>
+    <div class="lhead"><div class="wrap">
+      <a class="back" href="#dars-rejasi">← Dars rejasi</a>
+      <p class="lmeta" id="lmeta"></p>
+      <h1 id="ltitle"></h1>
+      <ul class="goals" id="lgoals"></ul>
+      <div class="ltabs" id="ltabs" role="tablist">
+        <button data-t="nazariya" role="tab"><b>1</b>Nazariya</button>
+        <button data-t="sinf" role="tab"><b>2</b>Sinf ishi</button>
+        <button data-t="uy" role="tab"><b>3</b>Uyga vazifa</button>
+        <button data-t="test" role="tab"><b>4</b>Test</button>
+      </div>
+    </div></div>
+    <div class="paper lpaper"><div class="wrap"><div class="lbody" id="lbody"></div></div></div>
+    <div class="wrap lnav" id="lnav"></div>
+  </main>
+
+  <div id="home">
   <div class="hero" id="bosh"><div class="wrap">
     <div style="padding-bottom:clamp(28px,5vw,64px)">
       <h1 id="hello">Salom!</h1>
@@ -63,7 +85,7 @@
 
   <section class="paper" id="dars-rejasi"><div class="wrap">
     <h2>Dars rejasi</h2>
-    <p class="lead">Har bir dars yonida darslik va bet ko'rsatilgan. O'tilgan darsni belgilang — u darhol saqlanadi.</p>
+    <p class="lead">Har bir dars: nazariya → sinf ishi → uyga vazifa → test. Testdan kamida 90% olsangiz keyingi dars ochiladi. Bosqich oxirida shu bosqichdagi barcha testlar qaytadan topshiriladi — undan o'tsangiz keyingi bosqich ochiladi.</p>
     <div class="tools">
       <input class="q" id="q" type="search" placeholder="Mavzuni qidiring: masalan, foiz, EKUB, uchburchak" aria-label="Mavzu qidirish">
       <div class="row">
@@ -83,8 +105,11 @@
     <div class="books" id="books"></div>
     <div class="note">7-sinf matematikaning 2-qismi hozircha yo'q, shuning uchun 7-sinf algebrasi asosan "Algebra 7" darsligidan olingan. Mashq va testlar uchun 6-sinf (1–2 qism) va 7-sinf (1-qism) mashq daftarlaridan foydalaniladi.</div>
   </div></section>
-  <footer><div class="wrap">Matematika 6–7-sinf kursi · Darslar tez orada qo'shiladi</div></footer>
+  </div>
+  <footer><div class="wrap">Matematika 6–7-sinf kursi</div></footer>
 </div>
+
+<div class="toast" id="toast" role="status" hidden></div>
 
 <!-- ============ ADMIN ============ -->
 <div id="admin" hidden>
@@ -115,6 +140,6 @@
   </div></section>
 </div>
 
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

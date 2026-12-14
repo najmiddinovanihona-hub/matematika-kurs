@@ -48,3 +48,9 @@ export const STAGES = RAW.map(([name, ls], i) => ({
   }),
 }));
 export const TOTAL = n;
+
+// Mazmuni tayyor darslar (lessons/LNN.js fayli bor)
+export const READY = new Set([1, 2, 3, 4, 5, 6]);
+
+// Testdan o'tish chegarasi (foiz)
+export const PASS = 90;
