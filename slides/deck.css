@@ -82,9 +82,42 @@ table.t th{background:var(--soft)}
 .slide.on .orbit{animation:orbit 10s linear infinite;transform-origin:var(--o,center)}
 /* SVG chiziq chizilishi: pathLength="1" qo'ying */
 .slide .draw{stroke-dasharray:1;stroke-dashoffset:1}
+/* Kirish + takrorlanuvchi animatsiya bitta elementda: ikkalasi ham ishlasin (aks holda element ko'rinmay qoladi) */
+.slide.on .a-up.float{animation:aUp .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-up.pulse{animation:aUp .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-up.wiggle{animation:aUp .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-up.orbit{animation:aUp .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-down.float{animation:aDown .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-down.pulse{animation:aDown .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-down.wiggle{animation:aDown .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-down.orbit{animation:aDown .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-left.float{animation:aLeft .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-left.pulse{animation:aLeft .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-left.wiggle{animation:aLeft .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-left.orbit{animation:aLeft .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-right.float{animation:aRight .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-right.pulse{animation:aRight .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-right.wiggle{animation:aRight .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-right.orbit{animation:aRight .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-pop.float{animation:aPop .6s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-pop.pulse{animation:aPop .6s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-pop.wiggle{animation:aPop .6s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-pop.orbit{animation:aPop .6s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-fade.float{animation:aFade .8s ease var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-fade.pulse{animation:aFade .8s ease var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-fade.wiggle{animation:aFade .8s ease var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-fade.orbit{animation:aFade .8s ease var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-zoom.float{animation:aZoom .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-zoom.pulse{animation:aZoom .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-zoom.wiggle{animation:aZoom .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-zoom.orbit{animation:aZoom .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-spin.float{animation:aSpin .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,float 4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-spin.pulse{animation:aSpin .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,pulse 1.8s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-spin.wiggle{animation:aSpin .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,wiggle 2.4s ease-in-out calc(var(--d,0s) + .8s) infinite}
+.slide.on .a-spin.orbit{animation:aSpin .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,orbit 10s linear calc(var(--d,0s) + .8s) infinite}
 .slide.on .draw{animation:draw 1.2s ease var(--d,0s) forwards}
 /* SVG elementlari uchun */
-.slide svg .a-pop,.slide svg .a-zoom,.slide svg .a-spin{transform-box:fill-box;transform-origin:center}
+.slide svg .a-pop,.slide svg .a-zoom,.slide svg .a-spin,.slide svg .pulse,.slide svg .wiggle{transform-box:fill-box;transform-origin:center}
 
 @keyframes aUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes aDown{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}

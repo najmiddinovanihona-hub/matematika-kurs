@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, TOTAL, READY, PASS } from "./data.js?v=7";
+import { STAGES, TOTAL, READY, PASS } from "./data.js?v=8";
 
-const VER = "12";
+const VER = "13";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));

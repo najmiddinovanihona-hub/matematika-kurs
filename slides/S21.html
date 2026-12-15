@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21-dars — Ratsional, irratsional va haqiqiy sonlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title">
+  <span class="kicker a-down">4-bosqich · 21-dars</span>
+  <h1 class="a-up" style="--d:0.2s">Ratsional, irratsional va haqiqiy sonlar</h1>
+  <p class="mut a-fade" style="--d:0.7s">Kasr bilan yozib bo'lmaydigan sonlar ham bormi? Ha — va ular juda ko'p!</p>
+  <div class="row" style="gap:14px;margin-top:10px">
+    <span class="chip a-pop" style="--d:1s">½</span><span class="chip g a-pop" style="--d:1.2s">0,(3)</span><span class="chip r a-pop" style="--d:1.4s">√2</span><span class="chip y a-pop" style="--d:1.6s">π</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Ratsional son — ikki butun sonning nisbati $\frac{a}{b}$</li>
+    <li class="step">Chekli va davriy o'nli kasrlar: $0{,}375$ va $0{,}(1)$</li>
+    <li class="step">O'nli kasrdan oddiy kasrga qaytish</li>
+    <li class="step">Irratsional sonlar: $\sqrt{2}$, $\pi$</li>
+    <li class="step">Haqiqiy sonlar: sonlar o'qi, taqqoslash, tartiblash</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq: kvadratning diagonali</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.3s">Kvadrat shaklidagi stolning tomoni — <mark>1 m</mark>.</p>
+      <p class="q a-up" style="--d:0.6s">Diagonali necha metr?</p>
+      <p class="step">1,4 m? 1,41 m? 1,414 m? ...</p>
+      <p class="step mut">Uni kasr bilan aniq yozib bo'ladimi?</p>
+      <p class="step hl">Javobni dars o'rtasida topamiz!</p>
+    </div>
+    <svg viewBox="0 0 400 340" class="a-fade" style="--d:0.1s;max-height:380px">
+      <rect x="80" y="60" width="220" height="220" rx="6" fill="var(--soft)" stroke="var(--sky)" stroke-width="5" pathLength="1" class="draw" style="--d:0.3s"/>
+      <line x1="80" y1="280" x2="300" y2="60" stroke="var(--red)" stroke-width="6" pathLength="1" class="draw" style="--d:1.4s"/>
+      <text x="190" y="318" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">1 m</text>
+      <text x="40" y="178" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">1 m</text>
+      <g class="a-pop" style="--d:2.4s"><text x="215" y="160" fill="var(--yel)" font-size="64" font-weight="900" text-anchor="middle" class="pulse">?</text></g>
+      <circle cx="80" cy="280" r="9" fill="var(--yel)" class="a-pop" style="--d:1.4s"/>
+      <circle cx="300" cy="60" r="9" fill="var(--yel)" class="a-pop" style="--d:2.4s"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2 class="a-left">Sonlar oilasi kengayib boradi</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.25fr">
+    <div>
+      <p class="step"><b>N</b> — natural: 1; 2; 3; ...</p>
+      <p class="step"><b class="rd">Z</b> — butun: + nol va manfiylar</p>
+      <p class="step"><b class="bl">Q</b> — ratsional: + kasrlar</p>
+      <p class="step"><b class="gr">R</b> — haqiqiy: + irratsionallar</p>
+      <p class="step hl">N ⊂ Z ⊂ Q ⊂ R</p>
+    </div>
+    <svg viewBox="0 0 560 360" style="max-height:400px">
+      <rect x="6" y="6" width="548" height="348" rx="28" fill="var(--soft)" stroke="var(--grn)" stroke-width="4" class="a-zoom" style="--d:1.8s"/>
+      <text x="30" y="42" fill="var(--grn)" font-size="24" font-weight="900" class="a-pop" style="--d:2s">R</text>
+      <ellipse cx="240" cy="200" rx="210" ry="140" fill="var(--bg2)" stroke="var(--sky)" stroke-width="4" class="a-zoom" style="--d:1.3s"/>
+      <text x="240" y="86" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.5s">Q</text>
+      <ellipse cx="240" cy="220" rx="140" ry="92" fill="var(--bg)" stroke="var(--red)" stroke-width="4" class="a-zoom" style="--d:0.8s"/>
+      <text x="240" y="152" fill="var(--red)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1s">Z</text>
+      <ellipse cx="240" cy="240" rx="72" ry="46" fill="var(--blue)" stroke="var(--ink)" stroke-width="3" class="a-zoom" style="--d:0.3s"/>
+      <text x="240" y="236" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.5s">N</text>
+      <text x="240" y="262" fill="var(--ink)" font-size="18" text-anchor="middle" class="a-pop" style="--d:0.6s">1; 2; 3</text>
+      <text x="128" y="230" fill="var(--ink)" font-size="20" font-weight="700" class="a-pop" style="--d:1.1s">0</text>
+      <text x="335" y="236" fill="var(--ink)" font-size="20" font-weight="700" class="a-pop" style="--d:1.15s">−5</text>
+      <text x="60" y="210" fill="var(--sky)" font-size="20" font-weight="700" class="a-pop" style="--d:1.6s">½</text>
+      <text x="390" y="200" fill="var(--sky)" font-size="20" font-weight="700" class="a-pop" style="--d:1.65s">−0,4</text>
+      <text x="200" y="330" fill="var(--sky)" font-size="20" font-weight="700" class="a-pop" style="--d:1.7s">0,(3)</text>
+      <g class="a-pop" style="--d:2.2s"><text x="480" y="110" fill="var(--yel)" font-size="28" font-weight="900" class="float">√2</text></g>
+      <g class="a-pop" style="--d:2.4s"><text x="490" y="220" fill="var(--yel)" font-size="30" font-weight="900" class="float" style="--d:0.8s">π</text></g>
+      <g class="a-pop" style="--d:2.6s"><text x="470" y="320" fill="var(--yel)" font-size="26" font-weight="900" class="float" style="--d:1.6s">√5</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2 class="a-left">Ratsional son — nisbat</h2>
+  <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>$\frac{a}{b}$ ko'rinishida yozish mumkin bo'lgan son — <b>ratsional son</b>. Bu yerda $a$, $b$ — butun sonlar, $b \ne 0$.</div>
+  <div class="cols" style="margin-top:6px">
+    <div>
+      <p class="step">Lotincha <i>ratio</i> — "nisbat"</p>
+      <p class="step">$-1 = \frac{-1}{1}$, $\ \frac{1}{2}$, $\ -\frac{3}{2}$, $\ \frac{7}{3}$ — hammasi ratsional</p>
+    </div>
+    <svg viewBox="0 0 520 170" class="a-fade" style="--d:0.3s;max-height:200px">
+      <line x1="20" y1="110" x2="505" y2="110" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:0.4s"/>
+      <polygon points="512,110 498,103 498,117" fill="var(--ink)"/>
+      <g fill="var(--mut)" font-size="18" text-anchor="middle">
+        <text x="40" y="140">−2</text><text x="130" y="140">−1</text><text x="220" y="140">0</text><text x="310" y="140">1</text><text x="400" y="140">2</text><text x="490" y="140">3</text>
+      </g>
+      <g stroke="var(--ink)" stroke-width="2"><line x1="40" y1="102" x2="40" y2="118"/><line x1="130" y1="102" x2="130" y2="118"/><line x1="220" y1="102" x2="220" y2="118"/><line x1="310" y1="102" x2="310" y2="118"/><line x1="400" y1="102" x2="400" y2="118"/><line x1="490" y1="102" x2="490" y2="118"/></g>
+      <path d="M85 110 Q107 60 130 110" fill="none" stroke="var(--yel)" stroke-width="3" stroke-dasharray="5 5" pathLength="1" class="draw" style="--d:1.2s"/>
+      <path d="M130 110 Q197 30 265 110" fill="none" stroke="var(--yel)" stroke-width="3" stroke-dasharray="5 5" pathLength="1" class="draw" style="--d:1.8s"/>
+      <path d="M265 110 Q347 20 430 110" fill="none" stroke="var(--yel)" stroke-width="3" stroke-dasharray="5 5" pathLength="1" class="draw" style="--d:2.4s"/>
+      <circle cx="85" cy="110" r="8" fill="var(--sky)" class="a-pop" style="--d:1s"/><text x="85" y="88" fill="var(--sky)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">−3/2</text>
+      <circle cx="130" cy="110" r="8" fill="var(--sky)" class="a-pop" style="--d:1.6s"/>
+      <circle cx="265" cy="110" r="8" fill="var(--sky)" class="a-pop" style="--d:2.2s"/><text x="265" y="88" fill="var(--sky)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.2s">1/2</text>
+      <circle cx="430" cy="110" r="8" fill="var(--sky)" class="a-pop" style="--d:2.9s"/><text x="430" y="88" fill="var(--sky)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.9s">7/3</text>
+      <g class="a-pop" style="--d:3s"><circle cx="430" cy="40" r="12" fill="var(--grn)" class="float"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2 class="a-left">Bir son — ko'p "kiyim"</h2>
+  <div class="cols">
+    <div>
+      <p class="step">$0 = \frac{0}{7}$, $\quad 2 = \frac{2}{1}$, $\quad -3 = \frac{-3}{1}$</p>
+      <p class="step">$5\frac{2}{7} = \frac{37}{7}$, $\quad 0{,}4 = \frac{2}{5}$</p>
+      <p class="step">$7{,}75 = 7\frac{3}{4} = \frac{31}{4}$</p>
+      <div class="card tip step"><b>Demak</b>Har qanday butun son, kasr, chekli o'nli kasr — ratsional.</div>
+    </div>
+    <svg viewBox="0 0 460 260" class="a-fade" style="--d:0.1s;max-height:340px">
+      <g class="a-zoom" style="--d:0.3s">
+        <circle cx="90" cy="100" r="70" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M90 30 A70 70 0 0 1 90 170 Z" fill="var(--yel)"/>
+        <line x1="90" y1="30" x2="90" y2="170" stroke="var(--ink)" stroke-width="3"/>
+      </g>
+      <text x="90" y="210" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.8s">1/2</text>
+      <text x="200" y="112" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.1s">=</text>
+      <g class="a-zoom" style="--d:1.3s">
+        <circle cx="310" cy="100" r="70" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M310 30 A70 70 0 0 1 380 100 L310 100 Z" fill="var(--grn)"/>
+        <path d="M380 100 A70 70 0 0 1 310 170 L310 100 Z" fill="var(--grn)"/>
+        <line x1="310" y1="30" x2="310" y2="170" stroke="var(--ink)" stroke-width="3"/>
+        <line x1="240" y1="100" x2="380" y2="100" stroke="var(--ink)" stroke-width="3"/>
+      </g>
+      <text x="310" y="210" fill="var(--grn)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.8s">2/4</text>
+      <g class="a-pop" style="--d:2.3s"><text x="210" y="252" fill="var(--sky)" font-size="30" font-weight="900" text-anchor="middle" class="pulse">= 0,5 = 50/100</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2 class="a-left">Kasrdan o'nli kasrga: $\frac{3}{8}$</h2>
+  <p class="a-up" style="--d:0.2s">$\frac{a}{b} = a : b$ — suratni maxrajga burchak usulida bo'lamiz.</p>
+  <svg viewBox="0 0 1000 170" class="a-fade" style="--d:0.2s;max-height:200px">
+    <g class="a-pop" style="--d:0.4s"><rect x="10" y="40" width="190" height="80" rx="14" fill="var(--soft)" stroke="var(--sky)" stroke-width="3"/><text x="105" y="92" fill="var(--ink)" font-size="28" font-weight="800" text-anchor="middle">30 : 8 = 3</text></g>
+    <text x="105" y="152" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:0.6s">qoldiq 6</text>
+    <line x1="205" y1="80" x2="255" y2="80" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:0.9s"/>
+    <g class="a-pop" style="--d:1.2s"><rect x="260" y="40" width="190" height="80" rx="14" fill="var(--soft)" stroke="var(--sky)" stroke-width="3"/><text x="355" y="92" fill="var(--ink)" font-size="28" font-weight="800" text-anchor="middle">60 : 8 = 7</text></g>
+    <text x="355" y="152" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:1.4s">qoldiq 4</text>
+    <line x1="455" y1="80" x2="505" y2="80" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:1.7s"/>
+    <g class="a-pop" style="--d:2s"><rect x="510" y="40" width="190" height="80" rx="14" fill="var(--soft)" stroke="var(--sky)" stroke-width="3"/><text x="605" y="92" fill="var(--ink)" font-size="28" font-weight="800" text-anchor="middle">40 : 8 = 5</text></g>
+    <text x="605" y="152" fill="var(--grn)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.2s">qoldiq 0 — tamom!</text>
+    <line x1="705" y1="80" x2="755" y2="80" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:2.5s"/>
+    <g class="a-pop" style="--d:2.8s"><text x="875" y="95" fill="var(--yel)" font-size="44" font-weight="900" text-anchor="middle" class="pulse">0,375</text></g>
+  </svg>
+  <div class="card def step"><b>Ta'rif</b>Raqamlari soni chekli bo'lgan o'nli kasr — <b>chekli o'nli kasr</b>: $\frac{3}{8} = 0{,}375$.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2 class="a-left">$\frac{1}{9}$: qoldiq qaytib kelaveradi</h2>
+  <div class="cols">
+    <svg viewBox="0 0 420 300" class="a-fade" style="--d:0.1s;max-height:360px">
+      <circle cx="210" cy="150" r="105" fill="none" stroke="var(--line)" stroke-width="10"/>
+      <circle cx="210" cy="150" r="105" fill="none" stroke="var(--sky)" stroke-width="4" stroke-dasharray="14 10" pathLength="1" class="draw" style="--d:0.3s"/>
+      <g class="a-pop" style="--d:0.6s"><rect x="120" y="118" width="180" height="64" rx="14" fill="var(--soft)" stroke="var(--sky)" stroke-width="3"/><text x="210" y="160" fill="var(--ink)" font-size="28" font-weight="800" text-anchor="middle">10 : 9 = 1</text></g>
+      <g class="orbit" style="--o:210px 150px"><circle cx="210" cy="45" r="22" fill="var(--red)"/><text x="210" y="53" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">1</text></g>
+      <text x="210" y="292" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:1s">qoldiq doim 1</text>
+    </svg>
+    <div>
+      <p class="a-up" style="--d:0.3s">$\frac{1}{9} = 0{,}1111\ldots = 0{,}(1)$</p>
+      <div class="card def step"><b>Ta'rif</b>Raqamlar guruhi cheksiz takrorlansa — <b>davriy o'nli kasr</b>. Takrorlanuvchi guruh — <b>davr</b>, qavsga olinadi.</div>
+      <p class="step" style="margin-top:14px">$\frac{53}{99} = 0{,}5353\ldots = 0{,}(53)$</p>
+      <p class="step">$\frac{47}{999} = 0{,}047047\ldots = 0{,}(047)$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2 class="a-left">Nega davr albatta paydo bo'ladi?</h2>
+  <div class="cols">
+    <svg viewBox="0 0 400 340" class="a-fade" style="--d:0.1s;max-height:380px">
+      <circle cx="200" cy="170" r="110" fill="none" stroke="var(--line)" stroke-width="4" pathLength="1" class="draw" style="--d:0.2s"/>
+      <g font-size="24" font-weight="900" text-anchor="middle">
+        <g class="a-pop" style="--d:0.5s"><circle cx="200" cy="60" r="26" fill="var(--blue)"/><text x="200" y="68" fill="var(--ink)">1</text></g>
+        <g class="a-pop" style="--d:0.8s"><circle cx="295.3" cy="115" r="26" fill="var(--soft)" stroke="var(--sky)" stroke-width="2"/><text x="295.3" y="123" fill="var(--ink)">3</text></g>
+        <g class="a-pop" style="--d:1.1s"><circle cx="295.3" cy="225" r="26" fill="var(--soft)" stroke="var(--sky)" stroke-width="2"/><text x="295.3" y="233" fill="var(--ink)">2</text></g>
+        <g class="a-pop" style="--d:1.4s"><circle cx="200" cy="280" r="26" fill="var(--soft)" stroke="var(--sky)" stroke-width="2"/><text x="200" y="288" fill="var(--ink)">6</text></g>
+        <g class="a-pop" style="--d:1.7s"><circle cx="104.7" cy="225" r="26" fill="var(--soft)" stroke="var(--sky)" stroke-width="2"/><text x="104.7" y="233" fill="var(--ink)">4</text></g>
+        <g class="a-pop" style="--d:2s"><circle cx="104.7" cy="115" r="26" fill="var(--soft)" stroke="var(--sky)" stroke-width="2"/><text x="104.7" y="123" fill="var(--ink)">5</text></g>
+      </g>
+      <g class="orbit" style="--o:200px 170px"><circle cx="200" cy="25" r="9" fill="var(--yel)"/></g>
+      <text x="200" y="164" fill="var(--mut)" font-size="20" text-anchor="middle">qoldiqlar</text>
+      <text x="200" y="190" fill="var(--mut)" font-size="20" text-anchor="middle">1 : 7</text>
+    </svg>
+    <div>
+      <p class="a-up" style="--d:0.3s">7 ga bo'lishda qoldiq faqat 1, 2, ..., 6.</p>
+      <p class="step">Ko'pi bilan 6 qadamda qoldiq takrorlanadi</p>
+      <p class="step">... va raqamlar ham takrorlana boshlaydi:</p>
+      <p class="step ans">$\frac{1}{7} = 0{,}(142857)$</p>
+      <div class="card rule step"><b>Qoida</b>Ratsional son = <b>chekli</b> yoki <b>davriy</b> o'nli kasr.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2 class="a-left">Chekli bo'ladimi? Maxrajga qarang!</h2>
+  <div class="card rule a-up" style="--d:0.2s"><b>Qoida</b>Qisqarmas kasr maxrajida <b>faqat 2 va 5</b> bo'lsa — chekli, boshqa tub ko'paytuvchi bo'lsa — davriy.</div>
+  <table class="t a-up" style="--d:0.5s;margin-top:18px">
+    <tr><th>Kasr</th><th>Maxraj</th><th>O'nli kasr</th></tr>
+    <tr class="step"><td>$\frac{9}{16}$</td><td>$2^4$</td><td class="gr">$0{,}5625$ — chekli</td></tr>
+    <tr class="step"><td>$\frac{1}{6}$</td><td>$2 \cdot 3$</td><td class="rd">$0{,}1(6)$ — davriy</td></tr>
+    <tr class="step"><td>$\frac{9}{11}$</td><td>$11$</td><td class="rd">$0{,}(81)$ — davriy</td></tr>
+    <tr class="step"><td>$\frac{3}{12} = \frac{1}{4}$</td><td>$2^2$</td><td class="gr">$0{,}25$ — chekli!</td></tr>
+  </table>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2 class="a-left">Sof va aralash davriy kasr</h2>
+  <svg viewBox="0 0 1000 300" class="a-fade" style="--d:0.1s;max-height:300px">
+    <text x="20" y="170" fill="var(--ink)" font-size="34" font-weight="800" class="a-left" style="--d:0.9s">1/6 =</text>
+    <text x="20" y="270" fill="var(--ink)" font-size="34" font-weight="800" class="a-left" style="--d:1.6s">7/22 =</text>
+    <text x="20" y="70" fill="var(--ink)" font-size="34" font-weight="800" class="a-left" style="--d:0.2s">53/99 =</text>
+    <g class="a-pop" style="--d:0.4s"><rect x="200" y="30" width="62" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <g class="a-pop" style="--d:0.55s"><rect x="266" y="30" width="62" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <g class="a-pop" style="--d:0.7s"><rect x="332" y="30" width="62" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <text x="150" y="70" fill="var(--ink)" font-size="36" font-weight="900">0,</text>
+    <text x="231" y="70" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">53</text>
+    <text x="297" y="70" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">53</text>
+    <text x="363" y="70" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">53</text>
+    <text x="400" y="70" fill="var(--ink)" font-size="36" font-weight="900">...</text>
+    <text x="540" y="70" fill="var(--yel)" font-size="36" font-weight="900" class="a-pop" style="--d:0.9s">= 0,(53)</text>
+    <text x="760" y="70" fill="var(--sky)" font-size="26" font-weight="800" class="a-fade" style="--d:1s">sof davriy</text>
+
+    <text x="150" y="170" fill="var(--ink)" font-size="36" font-weight="900">0,</text>
+    <g class="a-pop" style="--d:1.1s"><rect x="200" y="130" width="34" height="54" rx="10" fill="var(--red)" fill-opacity="0.6"/></g>
+    <g class="a-pop" style="--d:1.25s"><rect x="238" y="130" width="34" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <g class="a-pop" style="--d:1.35s"><rect x="276" y="130" width="34" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <g class="a-pop" style="--d:1.45s"><rect x="314" y="130" width="34" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <text x="217" y="170" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">1</text>
+    <text x="255" y="170" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">6</text>
+    <text x="293" y="170" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">6</text>
+    <text x="331" y="170" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">6</text>
+    <text x="356" y="170" fill="var(--ink)" font-size="36" font-weight="900">...</text>
+    <text x="540" y="170" fill="var(--yel)" font-size="36" font-weight="900" class="a-pop" style="--d:1.6s">= 0,1(6)</text>
+    <text x="760" y="170" fill="var(--red)" font-size="26" font-weight="800" class="a-fade" style="--d:1.7s">aralash davriy</text>
+
+    <text x="150" y="270" fill="var(--ink)" font-size="36" font-weight="900">0,</text>
+    <g class="a-pop" style="--d:1.8s"><rect x="200" y="230" width="34" height="54" rx="10" fill="var(--red)" fill-opacity="0.6"/></g>
+    <g class="a-pop" style="--d:1.95s"><rect x="238" y="230" width="62" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <g class="a-pop" style="--d:2.1s"><rect x="304" y="230" width="62" height="54" rx="10" fill="var(--blue)" fill-opacity="0.6"/></g>
+    <text x="217" y="270" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">3</text>
+    <text x="269" y="270" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">18</text>
+    <text x="335" y="270" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle">18</text>
+    <text x="372" y="270" fill="var(--ink)" font-size="36" font-weight="900">...</text>
+    <text x="540" y="270" fill="var(--yel)" font-size="36" font-weight="900" class="a-pop" style="--d:2.3s">= 0,3(18)</text>
+    <text x="760" y="270" fill="var(--red)" font-size="26" font-weight="800" class="a-fade" style="--d:2.4s">aralash davriy</text>
+  </svg>
+  <p class="step"><span class="rd">Qizil</span> — davrdan oldingi raqam, <span class="bl">ko'k</span> — davr. $\frac{1}{6} = 0{,}1(6)$, $0{,}(16)$ emas!</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2 class="a-left">Chekli o'nli kasr → oddiy kasr</h2>
+  <p class="a-up" style="--d:0.2s">Verguldan keyin nechta raqam — maxrajda shuncha nol. Keyin qisqartiramiz.</p>
+  <div class="cols3" style="margin-top:20px">
+    <div class="card step"><p class="q">$0{,}32$</p><p>$= \frac{32}{100}$</p><p class="ans">$= \frac{8}{25}$</p></div>
+    <div class="card step"><p class="q">$3{,}45$</p><p>$= \frac{345}{100}$</p><p class="ans">$= \frac{69}{20}$</p></div>
+    <div class="card step"><p class="q">$-8{,}25$</p><p>$= -\frac{825}{100}$</p><p class="ans">$= -\frac{33}{4}$</p></div>
+  </div>
+  <p class="step mut" style="margin-top:16px">Qisqartirish: 4 ga, 5 ga, 25 ga.</p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2 class="a-left">Davriy kasr → oddiy kasr: $0{,}(7)$</h2>
+  <div class="cols">
+    <svg viewBox="0 0 460 280" class="a-fade" style="--d:0.1s;max-height:360px">
+      <g font-size="34" font-weight="900">
+        <text x="20" y="60" fill="var(--sky)" class="a-left" style="--d:0.3s">10x =</text>
+        <text x="150" y="60" fill="var(--ink)" class="a-left" style="--d:0.3s">7,7777...</text>
+        <text x="20" y="130" fill="var(--sky)" class="a-left" style="--d:0.8s">x =</text>
+        <text x="150" y="130" fill="var(--ink)" class="a-left" style="--d:0.8s">0,7777...</text>
+        <text x="20" y="240" fill="var(--yel)" class="a-pop" style="--d:2.4s">9x = 7</text>
+      </g>
+      <line x1="185" y1="48" x2="330" y2="48" stroke="var(--red)" stroke-width="5" pathLength="1" class="draw" style="--d:1.4s"/>
+      <line x1="185" y1="118" x2="330" y2="118" stroke="var(--red)" stroke-width="5" pathLength="1" class="draw" style="--d:1.6s"/>
+      <text x="350" y="98" fill="var(--red)" font-size="22" font-weight="800" class="a-pop" style="--d:1.8s">"dum"</text>
+      <text x="350" y="122" fill="var(--red)" font-size="22" font-weight="800" class="a-pop" style="--d:1.9s">yo'qoladi</text>
+      <line x1="20" y1="170" x2="330" y2="170" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:2s"/>
+      <text x="0" y="104" fill="var(--mut)" font-size="34" font-weight="900" class="a-pop" style="--d:1.2s">−</text>
+      <g class="a-pop" style="--d:2.8s"><text x="250" y="240" fill="var(--grn)" font-size="38" font-weight="900" class="pulse">x = 7/9</text></g>
+    </svg>
+    <div>
+      <p class="step">1) $x = 0{,}777\ldots$, davrda 1 raqam → 10 ga ko'paytiramiz</p>
+      <p class="step">2) $10x - x = 7$, ya'ni $9x = 7$</p>
+      <p class="step ans">$0{,}(7) = \frac{7}{9}$</p>
+      <div class="card tip step"><b>Qisqa yo'l</b>$0{,}(53) = \frac{53}{99}$, $\ 0{,}(047) = \frac{47}{999}$</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 class="a-left">Irratsional son — kasrga sig'maydi</h2>
+  <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>$\frac{a}{b}$ ko'rinishida yozib bo'lmaydigan son — <b>irratsional son</b>. O'nli yozuvi <b>cheksiz va davriy emas</b>.</div>
+  <svg viewBox="0 0 1100 200" class="a-fade" style="--d:0.3s;max-height:220px;margin-top:12px">
+    <text x="10" y="70" fill="var(--red)" font-size="42" font-weight="900" class="a-left" style="--d:0.4s">√2 =</text>
+    <g font-size="42" font-weight="900" fill="var(--ink)" text-anchor="middle">
+      <text x="160" y="70" class="a-pop" style="--d:0.6s">1,</text><text x="205" y="70" class="a-pop" style="--d:0.75s">4</text><text x="240" y="70" class="a-pop" style="--d:0.9s">1</text><text x="275" y="70" class="a-pop" style="--d:1.05s">4</text><text x="310" y="70" class="a-pop" style="--d:1.2s">2</text><text x="345" y="70" class="a-pop" style="--d:1.35s">1</text><text x="380" y="70" class="a-pop" style="--d:1.5s">3</text><text x="415" y="70" class="a-pop" style="--d:1.65s">5</text><text x="450" y="70" class="a-pop" style="--d:1.8s">6</text><text x="485" y="70" class="a-pop" style="--d:1.95s">2</text><text x="520" y="70" class="a-pop" style="--d:2.1s">3</text><text x="555" y="70" class="a-pop" style="--d:2.25s">7</text><text x="590" y="70" class="a-pop" style="--d:2.4s">3</text><text x="625" y="70" class="a-pop" style="--d:2.55s">0</text><text x="660" y="70" class="a-pop" style="--d:2.7s">9</text><text x="695" y="70" class="a-pop" style="--d:2.85s">5</text><text x="730" y="70" class="a-pop" style="--d:3s">0</text>
+    </g>
+    <text x="10" y="160" fill="var(--yel)" font-size="42" font-weight="900" class="a-left" style="--d:0.5s">π =</text>
+    <g font-size="42" font-weight="900" fill="var(--ink)" text-anchor="middle">
+      <text x="160" y="160" class="a-pop" style="--d:0.7s">3,</text><text x="205" y="160" class="a-pop" style="--d:0.85s">1</text><text x="240" y="160" class="a-pop" style="--d:1s">4</text><text x="275" y="160" class="a-pop" style="--d:1.15s">1</text><text x="310" y="160" class="a-pop" style="--d:1.3s">5</text><text x="345" y="160" class="a-pop" style="--d:1.45s">9</text><text x="380" y="160" class="a-pop" style="--d:1.6s">2</text><text x="415" y="160" class="a-pop" style="--d:1.75s">6</text><text x="450" y="160" class="a-pop" style="--d:1.9s">5</text><text x="485" y="160" class="a-pop" style="--d:2.05s">3</text><text x="520" y="160" class="a-pop" style="--d:2.2s">5</text><text x="555" y="160" class="a-pop" style="--d:2.35s">8</text><text x="590" y="160" class="a-pop" style="--d:2.5s">9</text><text x="625" y="160" class="a-pop" style="--d:2.65s">7</text><text x="660" y="160" class="a-pop" style="--d:2.8s">9</text><text x="695" y="160" class="a-pop" style="--d:2.95s">3</text><text x="730" y="160" class="a-pop" style="--d:3.1s">2</text>
+    </g>
+    <g class="a-fade" style="--d:3.2s"><text x="770" y="115" fill="var(--mut)" font-size="42" font-weight="900" class="pulse">. . . ∞</text></g>
+    <g class="a-pop" style="--d:3.5s"><rect x="930" y="80" width="160" height="56" rx="14" fill="var(--red)"/><text x="1010" y="117" fill="var(--ink)" font-size="24" font-weight="900" text-anchor="middle">davr yo'q!</text></g>
+  </svg>
+  <p class="step">Yana: $\sqrt{3}$, $\sqrt{5}$, $\pi + 1$, $0{,}1010010001\ldots$</p>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2 class="a-left">$\sqrt{2}$ ni qidiramiz: lupa bilan</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.3fr">
+    <div>
+      <p class="step">$1^2 = 1 &lt; 2 &lt; 4 = 2^2$</p>
+      <p class="step">$1{,}4^2 = 1{,}96$; $\ 1{,}5^2 = 2{,}25$</p>
+      <p class="step">$1{,}41^2 = 1{,}9881$; $\ 1{,}42^2 = 2{,}0164$</p>
+      <p class="step hl">Raqamlar cheksiz — kasr bo'lmaydi!</p>
+    </div>
+    <svg viewBox="0 0 600 320" class="a-fade" style="--d:0.1s;max-height:380px">
+      <g stroke="var(--ink)" stroke-width="3">
+        <line x1="60" y1="70" x2="540" y2="70" pathLength="1" class="draw" style="--d:0.2s"/>
+        <line x1="60" y1="170" x2="540" y2="170" pathLength="1" class="draw" style="--d:1.2s"/>
+        <line x1="60" y1="270" x2="540" y2="270" pathLength="1" class="draw" style="--d:2.2s"/>
+      </g>
+      <g fill="var(--mut)" font-size="18" text-anchor="middle">
+        <text x="60" y="98">1</text><text x="540" y="98">2</text><text x="252" y="98">1,4</text><text x="300" y="56">1,5</text>
+        <text x="60" y="198" class="a-fade" style="--d:1.2s">1,4</text><text x="540" y="198" class="a-fade" style="--d:1.2s">1,5</text><text x="108" y="156" class="a-fade" style="--d:1.2s">1,41</text><text x="156" y="198" class="a-fade" style="--d:1.2s">1,42</text>
+        <text x="60" y="298" class="a-fade" style="--d:2.2s">1,41</text><text x="540" y="298" class="a-fade" style="--d:2.2s">1,42</text>
+      </g>
+      <g stroke="var(--line)" stroke-width="2"><line x1="252" y1="62" x2="252" y2="78"/><line x1="300" y1="62" x2="300" y2="78"/><line x1="108" y1="162" x2="108" y2="178"/><line x1="156" y1="162" x2="156" y2="178"/></g>
+      <g stroke="var(--yel)" stroke-width="2" stroke-dasharray="5 5">
+        <line x1="252" y1="70" x2="60" y2="170" pathLength="1" class="draw" style="--d:1s"/><line x1="300" y1="70" x2="540" y2="170" pathLength="1" class="draw" style="--d:1s"/>
+        <line x1="108" y1="170" x2="60" y2="270" pathLength="1" class="draw" style="--d:2s"/><line x1="156" y1="170" x2="540" y2="270" pathLength="1" class="draw" style="--d:2s"/>
+      </g>
+      <circle cx="258.8" cy="70" r="8" fill="var(--red)" class="a-pop" style="--d:0.6s"/>
+      <circle cx="128.2" cy="170" r="8" fill="var(--red)" class="a-pop" style="--d:1.6s"/>
+      <circle cx="262.3" cy="270" r="8" fill="var(--red)" class="a-pop" style="--d:2.6s"/>
+      <g class="a-pop" style="--d:2.8s"><text x="262" y="245" fill="var(--red)" font-size="22" font-weight="900" text-anchor="middle" class="pulse">√2</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq javobi: $\sqrt{2}$ sonlar o'qida</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <svg viewBox="0 0 600 320" class="a-fade" style="--d:0.1s;max-height:380px">
+      <line x1="10" y1="250" x2="580" y2="250" stroke="var(--ink)" stroke-width="3"/>
+      <polygon points="590,250 576,243 576,257" fill="var(--ink)"/>
+      <g stroke="var(--ink)" stroke-width="2"><line x1="120" y1="242" x2="120" y2="258"/><line x1="270" y1="242" x2="270" y2="258"/><line x1="420" y1="242" x2="420" y2="258"/></g>
+      <g fill="var(--mut)" font-size="22" text-anchor="middle"><text x="120" y="285">0</text><text x="270" y="285">1</text><text x="420" y="285">2</text></g>
+      <rect x="120" y="100" width="150" height="150" fill="var(--soft)" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:0.3s"/>
+      <line x1="120" y1="250" x2="270" y2="100" stroke="var(--red)" stroke-width="5" pathLength="1" class="draw" style="--d:1.2s"/>
+      <path d="M270 100 A212.13 212.13 0 0 1 332.13 250" fill="none" stroke="var(--yel)" stroke-width="4" stroke-dasharray="8 6" pathLength="1" class="draw" style="--d:2s"/>
+      <g class="a-pop" style="--d:3s"><circle cx="332.13" cy="250" r="10" fill="var(--red)" class="pulse"/></g>
+      <text x="345" y="225" fill="var(--red)" font-size="28" font-weight="900" class="a-pop" style="--d:3.1s">√2</text>
+      <text x="165" y="160" fill="var(--ink)" font-size="22" font-weight="800" class="a-pop" style="--d:1.8s">d</text>
+      <text x="195" y="240" fill="var(--mut)" font-size="18" text-anchor="middle" class="a-fade" style="--d:0.8s">1</text>
+    </svg>
+    <div>
+      <p class="step">Diagonal ustidagi kvadrat yuzi $= 2$</p>
+      <p class="step">$d^2 = 2$, demak $d = \sqrt{2}$</p>
+      <p class="step">Sirkul bilan o'qqa "yotqizamiz"</p>
+      <p class="step ans">Diagonal $= \sqrt{2} \approx 1{,}41$ m</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2 class="a-left">$\pi$ — g'ildirak yo'li</h2>
+  <svg viewBox="0 0 640 300" class="a-fade" style="--d:0.1s;max-height:340px">
+    <line x1="20" y1="240" x2="625" y2="240" stroke="var(--ink)" stroke-width="3"/>
+    <g stroke="var(--ink)" stroke-width="2"><line x1="60" y1="232" x2="60" y2="248"/><line x1="200" y1="232" x2="200" y2="248"/><line x1="340" y1="232" x2="340" y2="248"/><line x1="480" y1="232" x2="480" y2="248"/><line x1="620" y1="232" x2="620" y2="248"/></g>
+    <g fill="var(--mut)" font-size="20" text-anchor="middle"><text x="60" y="272">0</text><text x="200" y="272">1</text><text x="340" y="272">2</text><text x="480" y="272">3</text><text x="620" y="272">4</text></g>
+    <circle cx="60" cy="170" r="70" fill="var(--soft)" stroke="var(--sky)" stroke-width="4" class="a-zoom" style="--d:0.3s"/>
+    <line x1="60" y1="100" x2="60" y2="240" stroke="var(--sky)" stroke-width="2" stroke-dasharray="4 4" class="a-fade" style="--d:0.6s"/>
+    <text x="80" y="175" fill="var(--sky)" font-size="18" font-weight="800" class="a-fade" style="--d:0.6s">d = 1</text>
+    <path d="M60.0 240.0 L60.2 237.6 L61.7 230.6 L65.5 219.5 L72.7 205.0 L84.0 188.1 L100.0 170.0 L120.7 151.9 L146.0 135.0 L175.4 120.5 L208.3 109.4 L243.5 102.4 L279.9 100.0 L316.4 102.4 L351.6 109.4 L384.4 120.5 L413.8 135.0 L439.2 151.9 L459.9 170.0 L475.8 188.1 L487.1 205.0 L494.3 219.5 L498.2 230.6 L499.6 237.6 L499.8 240.0" fill="none" stroke="var(--yel)" stroke-width="3" stroke-dasharray="6 6" pathLength="1" class="draw" style="--d:1s"/>
+    <line x1="60" y1="240" x2="499.8" y2="240" stroke="var(--red)" stroke-width="7" pathLength="1" class="draw" style="--d:1s"/>
+    <circle cx="499.8" cy="170" r="70" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="8 6" class="a-fade" style="--d:2.2s"/>
+    <circle cx="60" cy="240" r="9" fill="var(--red)" class="a-pop" style="--d:0.5s"/>
+    <g class="a-pop" style="--d:2.4s"><circle cx="499.8" cy="240" r="10" fill="var(--red)" class="pulse"/></g>
+    <g class="a-pop" style="--d:2.6s"><text x="510" y="70" fill="var(--yel)" font-size="30" font-weight="900" class="float">π ≈ 3,14</text></g>
+  </svg>
+  <p class="step">Diametri 1 bo'lgan g'ildirak bir marta aylansa — aynan $\pi$ masofa yuradi.</p>
+  <p class="step mut">$3{,}14$ va $\frac{22}{7}$ — faqat taqribiy qiymatlar (ular ratsional!).</p>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2 class="a-left">Ildiz — har doim irratsionalmi?</h2>
+  <div class="card rule a-up" style="--d:0.2s"><b>Qoida</b>$\sqrt{n}$: $n$ to'liq kvadrat bo'lsa — ratsional, aks holda — irratsional.</div>
+  <div class="cols" style="margin-top:12px;align-items:start">
+    <div>
+      <p class="step">$\sqrt{49} = 7$ — <span class="gr">ratsional</span></p>
+      <p class="step">$\sqrt{15} = 3{,}87\ldots$ — <span class="rd">irratsional</span></p>
+      <p class="step">$\sqrt[3]{-3375} = -15$ — <span class="gr">ratsional</span></p>
+    </div>
+    <div>
+      <p class="step">$-\frac{8}{3}$ — <span class="gr">ratsional</span></p>
+      <p class="step">$\pi + 1$ — <span class="rd">irratsional</span></p>
+      <p class="step">$\frac{0{,}(034)}{2} = \frac{17}{999}$ — <span class="gr">ratsional</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2 class="a-left">Haqiqiy sonlar = ratsional + irratsional</h2>
+  <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>Ratsional va irratsional sonlar birgalikda <b>haqiqiy sonlar</b>ni tashkil etadi.</div>
+  <svg viewBox="0 0 1000 260" class="a-fade" style="--d:0.2s;max-height:280px;margin-top:10px">
+    <rect x="10" y="10" width="980" height="240" rx="26" fill="var(--soft)" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:0.3s"/>
+    <text x="500" y="46" fill="var(--grn)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.6s">Haqiqiy sonlar</text>
+    <g class="a-left" style="--d:0.9s">
+      <rect x="40" y="70" width="560" height="160" rx="20" fill="var(--bg2)" stroke="var(--sky)" stroke-width="3"/>
+      <text x="320" y="108" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle">Ratsional</text>
+      <text x="320" y="150" fill="var(--ink)" font-size="24" text-anchor="middle">−2,4;  −1/2;  5/11;  0,(3)</text>
+      <text x="320" y="195" fill="var(--mut)" font-size="22" text-anchor="middle">chekli yoki davriy</text>
+    </g>
+    <g class="a-right" style="--d:1.4s">
+      <rect x="630" y="70" width="330" height="160" rx="20" fill="var(--bg2)" stroke="var(--red)" stroke-width="3"/>
+      <text x="795" y="108" fill="var(--red)" font-size="26" font-weight="900" text-anchor="middle">Irratsional</text>
+      <text x="795" y="150" fill="var(--ink)" font-size="24" text-anchor="middle">√2;  π;  −√7</text>
+      <text x="795" y="195" fill="var(--mut)" font-size="22" text-anchor="middle">cheksiz, davrsiz</text>
+    </g>
+  </svg>
+  <p class="step">Har bir son <b>yo</b> ratsional, <b>yo</b> irratsional — ikkalasi bir vaqtda emas.</p>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2 class="a-left">Har bir haqiqiy son — o'qdagi nuqta</h2>
+  <svg viewBox="0 0 760 240" class="a-fade" style="--d:0.1s;max-height:330px">
+    <line x1="30" y1="130" x2="735" y2="130" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:0.2s"/>
+    <polygon points="745,130 731,123 731,137" fill="var(--ink)"/>
+    <g stroke="var(--ink)" stroke-width="2"><line x1="70" y1="122" x2="70" y2="138"/><line x1="160" y1="122" x2="160" y2="138"/><line x1="250" y1="122" x2="250" y2="138"/><line x1="340" y1="122" x2="340" y2="138"/><line x1="430" y1="122" x2="430" y2="138"/><line x1="520" y1="122" x2="520" y2="138"/><line x1="610" y1="122" x2="610" y2="138"/><line x1="700" y1="122" x2="700" y2="138"/></g>
+    <g fill="var(--mut)" font-size="17" text-anchor="middle"><text x="70" y="160">−3</text><text x="160" y="160">−2</text><text x="250" y="160">−1</text><text x="340" y="160">0</text><text x="430" y="160">1</text><text x="520" y="160">2</text><text x="610" y="160">3</text><text x="700" y="160">4</text></g>
+    <g fill="var(--sky)" font-size="19" font-weight="800" text-anchor="middle">
+      <g class="a-pop" style="--d:0.6s"><circle cx="124" cy="130" r="8"/><text x="124" y="100">−2,4</text></g>
+      <g class="a-pop" style="--d:0.9s"><circle cx="216.3" cy="130" r="8"/><text x="216.3" y="100">−1 3/8</text></g>
+      <g class="a-pop" style="--d:1.2s"><circle cx="380.9" cy="130" r="8"/><text x="380.9" y="100">5/11</text></g>
+      <g class="a-pop" style="--d:1.5s"><circle cx="556" cy="130" r="8"/><text x="556" y="100">2 2/5</text></g>
+    </g>
+    <g fill="var(--red)" font-size="22" font-weight="900" text-anchor="middle">
+      <g class="a-pop" style="--d:1.9s"><circle cx="467.3" cy="130" r="9"/><text x="467.3" y="200">√2</text></g>
+      <g class="a-pop" style="--d:2.2s"><circle cx="622.7" cy="130" r="9"/><text x="622.7" y="200">π</text></g>
+    </g>
+    <g class="a-pop" style="--d:2.5s"><circle cx="622.7" cy="60" r="12" fill="var(--yel)" class="float"/></g>
+  </svg>
+  <p class="step"><span class="bl">Ko'k</span> — ratsional, <span class="rd">qizil</span> — irratsional. O'ngroqdagi son — kattaroq.</p>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2 class="a-left">Taqqoslash: xonama-xona</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <svg viewBox="0 0 560 330" class="a-fade" style="--d:0.1s;max-height:320px">
+      <rect x="276" y="8" width="34" height="314" rx="8" fill="var(--yel)" fill-opacity="0.25" class="a-fade" style="--d:1s"/>
+      <rect x="346" y="8" width="34" height="314" rx="8" fill="var(--red)" fill-opacity="0.3" class="a-fade" style="--d:2s"/>
+      <g font-size="26" font-weight="800">
+        <g class="a-left" style="--d:0.2s"><text x="10" y="50" fill="var(--sky)">23/70</text><text x="190" y="50" fill="var(--ink)">0,</text><text x="258" y="50" fill="var(--ink)" text-anchor="middle">3</text><text x="293" y="50" fill="var(--ink)" text-anchor="middle">2</text><text x="328" y="50" fill="var(--ink)" text-anchor="middle">8</text><text x="363" y="50" fill="var(--ink)" text-anchor="middle">5</text><text x="398" y="50" fill="var(--ink)" text-anchor="middle">7</text><text x="433" y="50" fill="var(--mut)">...</text></g>
+        <g class="a-left" style="--d:0.35s"><text x="10" y="112" fill="var(--sky)">0,(302)</text><text x="190" y="112" fill="var(--ink)">0,</text><text x="258" y="112" fill="var(--ink)" text-anchor="middle">3</text><text x="293" y="112" fill="var(--ink)" text-anchor="middle">0</text><text x="328" y="112" fill="var(--ink)" text-anchor="middle">2</text><text x="363" y="112" fill="var(--ink)" text-anchor="middle">3</text><text x="398" y="112" fill="var(--ink)" text-anchor="middle">0</text><text x="433" y="112" fill="var(--mut)">...</text></g>
+        <g class="a-left" style="--d:0.5s"><text x="10" y="174" fill="var(--sky)">0,3(02)</text><text x="190" y="174" fill="var(--ink)">0,</text><text x="258" y="174" fill="var(--ink)" text-anchor="middle">3</text><text x="293" y="174" fill="var(--ink)" text-anchor="middle">0</text><text x="328" y="174" fill="var(--ink)" text-anchor="middle">2</text><text x="363" y="174" fill="var(--ink)" text-anchor="middle">0</text><text x="398" y="174" fill="var(--ink)" text-anchor="middle">2</text><text x="433" y="174" fill="var(--mut)">...</text></g>
+        <g class="a-left" style="--d:0.65s"><text x="10" y="236" fill="var(--sky)">0,30(2)</text><text x="190" y="236" fill="var(--ink)">0,</text><text x="258" y="236" fill="var(--ink)" text-anchor="middle">3</text><text x="293" y="236" fill="var(--ink)" text-anchor="middle">0</text><text x="328" y="236" fill="var(--ink)" text-anchor="middle">2</text><text x="363" y="236" fill="var(--ink)" text-anchor="middle">2</text><text x="398" y="236" fill="var(--ink)" text-anchor="middle">2</text><text x="433" y="236" fill="var(--mut)">...</text></g>
+        <g class="a-left" style="--d:0.8s"><text x="10" y="298" fill="var(--sky)">1/3</text><text x="190" y="298" fill="var(--ink)">0,</text><text x="258" y="298" fill="var(--ink)" text-anchor="middle">3</text><text x="293" y="298" fill="var(--ink)" text-anchor="middle">3</text><text x="328" y="298" fill="var(--ink)" text-anchor="middle">3</text><text x="363" y="298" fill="var(--ink)" text-anchor="middle">3</text><text x="398" y="298" fill="var(--ink)" text-anchor="middle">3</text><text x="433" y="298" fill="var(--mut)">...</text></g>
+      </g>
+    </svg>
+    <div>
+      <p class="step">2-xona: <span class="hl">3 &gt; 2 &gt; 0</span> → $\frac{1}{3}$ va $\frac{23}{70}$ eng katta</p>
+      <p class="step">4-xona: <span class="rd">0 &lt; 2 &lt; 3</span></p>
+    </div>
+  </div>
+  <p class="step ans">$0{,}3(02) &lt; 0{,}30(2) &lt; 0{,}(302) &lt; \frac{23}{70} &lt; \frac{1}{3}$</p>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <h2 class="a-left">Manfiy haqiqiy sonlarni tartiblash</h2>
+  <p class="q a-up" style="--d:0.2s">$-\sqrt[3]{1331}$; $\ -5{,}2(34)$; $\ -\pi$ — kamayish tartibida yozing.</p>
+  <svg viewBox="0 0 760 190" class="a-fade" style="--d:0.2s;max-height:240px">
+    <line x1="20" y1="110" x2="725" y2="110" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:0.3s"/>
+    <polygon points="735,110 721,103 721,117" fill="var(--ink)"/>
+    <g stroke="var(--ink)" stroke-width="2"><line x1="40" y1="103" x2="40" y2="117"/><line x1="95" y1="103" x2="95" y2="117"/><line x1="150" y1="103" x2="150" y2="117"/><line x1="205" y1="103" x2="205" y2="117"/><line x1="260" y1="103" x2="260" y2="117"/><line x1="315" y1="103" x2="315" y2="117"/><line x1="370" y1="103" x2="370" y2="117"/><line x1="425" y1="103" x2="425" y2="117"/><line x1="480" y1="103" x2="480" y2="117"/><line x1="535" y1="103" x2="535" y2="117"/><line x1="590" y1="103" x2="590" y2="117"/><line x1="645" y1="103" x2="645" y2="117"/><line x1="700" y1="103" x2="700" y2="117"/></g>
+    <g fill="var(--mut)" font-size="16" text-anchor="middle"><text x="40" y="140">−12</text><text x="95" y="140">−11</text><text x="150" y="140">−10</text><text x="205" y="140">−9</text><text x="260" y="140">−8</text><text x="315" y="140">−7</text><text x="370" y="140">−6</text><text x="425" y="140">−5</text><text x="480" y="140">−4</text><text x="535" y="140">−3</text><text x="590" y="140">−2</text><text x="645" y="140">−1</text><text x="700" y="140">0</text></g>
+    <g class="a-pop" style="--d:0.9s"><circle cx="95" cy="110" r="9" fill="var(--sky)"/><text x="95" y="78" fill="var(--sky)" font-size="20" font-weight="900" text-anchor="middle">−11</text></g>
+    <g class="a-pop" style="--d:1.3s"><circle cx="412.1" cy="110" r="9" fill="var(--sky)"/><text x="412.1" y="78" fill="var(--sky)" font-size="20" font-weight="900" text-anchor="middle">−5,2(34)</text></g>
+    <g class="a-pop" style="--d:1.7s"><circle cx="527.2" cy="110" r="9" fill="var(--red)"/><text x="527.2" y="78" fill="var(--red)" font-size="20" font-weight="900" text-anchor="middle">−π</text></g>
+    <path d="M95 165 L527 165" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:2.1s"/>
+    <polygon points="540,165 524,157 524,173" fill="var(--yel)" class="a-pop" style="--d:3s"/>
+    <text x="300" y="188" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.5s">o'ngga — kattaroq</text>
+  </svg>
+  <p class="step">$11^3 = 1331$, demak $-\sqrt[3]{1331} = -11$</p>
+  <p class="step ans">$-\pi &gt; -5{,}2(34) &gt; -11$</p>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xatolar</h2>
+  <div class="card rule a-up" style="--d:0.2s"><b>Diqqat</b>
+    <p class="step"><span class="rd">✗</span> $\pi = 3{,}14$ &nbsp; <span class="gr">✓</span> $\pi \approx 3{,}14$ — $3{,}14$ ratsional, $\pi$ irratsional</p>
+    <p class="step"><span class="rd">✗</span> "$0{,}(3)$ cheksiz — irratsional" &nbsp; <span class="gr">✓</span> $0{,}(3) = \frac{1}{3}$ — ratsional</p>
+    <p class="step"><span class="rd">✗</span> "Har qanday ildiz irratsional" &nbsp; <span class="gr">✓</span> $\sqrt{49} = 7$</p>
+    <p class="step"><span class="rd">✗</span> $\frac{1}{6} = 0{,}(16)$ &nbsp; <span class="gr">✓</span> $\frac{1}{6} = 0{,}1(6)$</p>
+    <p class="step"><span class="rd">✗</span> $0{,}(3) = 0{,}33$ &nbsp; <span class="gr">✓</span> $0{,}333\ldots &gt; 0{,}33$</p>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz: 1</h2>
+  <p class="q a-up" style="--d:0.2s">Ratsionalmi yoki irratsionalmi?<br>$\sqrt{9} - \frac{2}{3}$; $\ 0{,}6666\ldots$; $\ 9{,}(32)$; $\ \pi - 3$; $\ 3{,}1415926$; $\ \sqrt[3]{-216}$</p>
+  <div class="cols" style="margin-top:6px;align-items:start">
+    <div>
+      <p class="step">$3 - \frac{2}{3} = \frac{7}{3}$ — ratsional</p>
+      <p class="step">$0{,}(6) = \frac{2}{3}$ — ratsional</p>
+      <p class="step">$9{,}(32)$ — davriy, ratsional</p>
+    </div>
+    <div>
+      <p class="step">$\pi - 3 = 0{,}14159\ldots$ — <span class="rd">irratsional</span></p>
+      <p class="step">$3{,}1415926$ — chekli, ratsional</p>
+      <p class="step">$\sqrt[3]{-216} = -6$ — ratsional</p>
+    </div>
+  </div>
+  <p class="step ans">Faqat $\pi - 3$ irratsional!</p>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz: 2</h2>
+  <p class="q a-up" style="--d:0.2s">$0{,}(27)$ ni qisqarmas oddiy kasrga aylantiring.</p>
+  <div class="cols">
+    <div>
+      <p class="step">$x = 0{,}2727\ldots$ — davrda 2 ta raqam</p>
+      <p class="step">$100x = 27{,}2727\ldots$</p>
+      <p class="step">$100x - x = 27$, ya'ni $99x = 27$</p>
+      <p class="step ans">$x = \frac{27}{99} = \frac{3}{11}$</p>
+    </div>
+    <div class="card tip step"><b>Tekshiruv</b>$3 : 11 = 0{,}2727\ldots$ ✓<br>Qisqa yo'l: $0{,}(27) = \frac{27}{99}$, 9 ga qisqartiramiz.</div>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz: 3</h2>
+  <p class="q a-up" style="--d:0.2s">$\sqrt{20}$ qaysi ikki butun son orasida? O'ndan birgacha yaxlitlang.</p>
+  <p class="step">$16 &lt; 20 &lt; 25$, demak $4 &lt; \sqrt{20} &lt; 5$</p>
+  <p class="step">$4{,}4^2 = 19{,}36$; $\ 4{,}5^2 = 20{,}25$; $\ 4{,}45^2 = 19{,}8025 &lt; 20$</p>
+  <svg viewBox="0 0 520 110" class="step" style="max-height:120px">
+    <line x1="40" y1="60" x2="480" y2="60" stroke="var(--ink)" stroke-width="3"/>
+    <g stroke="var(--ink)" stroke-width="2"><line x1="60" y1="52" x2="60" y2="68"/><line x1="220" y1="52" x2="220" y2="68"/><line x1="240" y1="54" x2="240" y2="66"/><line x1="260" y1="52" x2="260" y2="68"/><line x1="460" y1="52" x2="460" y2="68"/></g>
+    <g fill="var(--mut)" font-size="16" text-anchor="middle"><text x="60" y="92">4</text><text x="214" y="92">4,4</text><text x="266" y="92">4,5</text><text x="460" y="92">5</text></g>
+    <circle cx="248.9" cy="60" r="8" fill="var(--red)" class="pulse"/>
+    <text x="248.9" y="34" fill="var(--red)" font-size="20" font-weight="900" text-anchor="middle">√20</text>
+  </svg>
+  <p class="step ans">$\sqrt{20} \approx 4{,}5$ (aniqrog'i $4{,}472\ldots$)</p>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob: 1</h2>
+  <div class="center">
+    <p class="q a-up" style="--d:0.2s">$\frac{5}{16}$ — chekli yoki davriy o'nli kasr?</p>
+    <p class="step">$16 = 2^4$ — maxrajda faqat 2</p>
+    <p class="step ans">Chekli: $\frac{5}{16} = 0{,}3125$</p>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob: 2</h2>
+  <div class="center">
+    <p class="q a-up" style="--d:0.2s">$\sqrt{81}$ va $\sqrt{80}$ — qaysi biri irratsional?</p>
+    <p class="step">$\sqrt{81} = 9$ — ratsional</p>
+    <p class="step ans">$\sqrt{80} = 8{,}94\ldots$ — irratsional</p>
+    <p class="q step" style="margin-top:20px">$0{,}(6)$ qaysi oddiy kasrga teng?</p>
+    <p class="step ans">$\frac{6}{9} = \frac{2}{3}$</p>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob: 3</h2>
+  <div class="center">
+    <p class="q a-up" style="--d:0.2s">Taqqoslang: $\sqrt{2}$ va $1{,}4$; $\ -\sqrt{2}$ va $-1{,}4$</p>
+    <p class="step">$1{,}4^2 = 1{,}96 &lt; 2$</p>
+    <p class="step ans">$\sqrt{2} &gt; 1{,}4$</p>
+    <p class="step ans">$-\sqrt{2} &lt; -1{,}4$</p>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step"><b>Ratsional</b>: $\frac{a}{b}$, $a$, $b$ butun, $b \ne 0$ — chekli yoki davriy</li>
+    <li class="step">Maxrajda faqat 2 va 5 → chekli; boshqasi → davriy</li>
+    <li class="step">$0{,}(7) = \frac{7}{9}$, $\ 0{,}(53) = \frac{53}{99}$</li>
+    <li class="step"><b>Irratsional</b>: cheksiz, davrsiz — $\sqrt{2}$, $\pi$</li>
+    <li class="step"><b>Haqiqiy</b> = ratsional + irratsional = o'qning barcha nuqtalari</li>
+  </ul>
+</section>
+
+<!-- 31 -->
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:0.2s"><b>Vazifa</b>Uyga vazifada <mark>44 ta masala</mark> — saytdagi "Uyga vazifa" bo'limida yoki PDF'da. 70% ini to'g'ri yechsangiz, test ochiladi.</div>
+  <div class="card fact a-up" style="--d:0.5s;margin-top:18px"><b>Test</b>Testdan <mark>90%</mark> dan o'tsangiz — keyingi dars ochiladi!</div>
+  <p class="mut a-fade" style="--d:0.9s;margin-top:18px">Javob formati: kasr — 3/4, manfiy — -6, belgi — &gt; yoki &lt;, so'z — ratsional / irratsional.</p>
+</section>
+
+<!-- 32 -->
+<section class="slide end">
+  <div class="big a-spin">ℝ</div>
+  <h2 class="a-up" style="--d:0.4s">Barakalla! Endi siz sonlar o'qining har bir nuqtasini taniysiz</h2>
+  <svg viewBox="0 0 620 150" style="width:620px">
+    <g class="a-pop" style="--d:0.5s"><g class="float"><text x="80" y="100" fill="var(--sky)" font-size="60" font-weight="900" text-anchor="middle">½</text></g></g>
+    <g class="a-pop" style="--d:0.7s"><g class="float" style="--d:0.5s"><text x="235" y="100" fill="var(--grn)" font-size="54" font-weight="900" text-anchor="middle">0,(3)</text></g></g>
+    <g class="a-pop" style="--d:0.9s"><g class="float" style="--d:1s"><text x="395" y="100" fill="var(--red)" font-size="60" font-weight="900" text-anchor="middle">√2</text></g></g>
+    <g class="a-pop" style="--d:1.1s"><g class="float" style="--d:1.5s"><text x="540" y="100" fill="var(--yel)" font-size="64" font-weight="900" text-anchor="middle">π</text></g></g>
+  </svg>
+  <p class="mut a-fade" style="--d:1.6s">Keyingi darsda: haqiqiy sonlar ustida amallar</p>
+</section>
+
+</main>
+</body>
+</html>
