@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41-dars — Konus, silindr, prizma, piramida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<style>
+.slide .spx{transform-box:view-box;transform-origin:var(--o)}
+.slide.on .spx{animation:spx 3.2s ease-in-out 1.4s infinite}
+@keyframes spx{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.slide .unroll{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.slide.on .unroll{animation:unroll 1.8s cubic-bezier(.5,0,.3,1) var(--d,0s) both}
+@keyframes unroll{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.slide .glow{opacity:.12}
+.slide.on .glow{animation:glow 2.4s ease-in-out var(--d,0s) infinite}
+@keyframes glow{0%,100%{opacity:.12}50%{opacity:.5}}
+</style>
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="cols">
+    <div>
+      <span class="kicker a-down">7-bosqich · 41-dars</span>
+      <h1 class="a-up" style="--d:.2s">Konus, silindr, prizma, piramida</h1>
+      <p class="mut a-fade" style="--d:.6s">Banka, qalpoq, qalam va Misr piramidasi —<br>hammasi matematik jismlar!</p>
+    </div>
+    <svg viewBox="0 0 520 440" style="max-height:400px">
+      <g class="a-pop float" style="--d:.5s">
+        <ellipse cx="120" cy="60" rx="70" ry="18" fill="var(--blue2)" stroke="var(--sky)" stroke-width="3"/>
+        <path d="M50,60 L50,170 A70,18 0 0 0 190,170 L190,60" fill="var(--soft)" stroke="var(--sky)" stroke-width="3"/>
+        <ellipse cx="120" cy="60" rx="70" ry="18" fill="var(--blue2)" stroke="var(--sky)" stroke-width="3"/>
+        <text x="120" y="210" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle">silindr</text>
+      </g>
+      <g class="a-pop float" style="--d:.8s">
+        <path d="M310,170 L380,30 L450,170 A70,18 0 0 1 310,170 Z" fill="var(--soft)" stroke="var(--yel)" stroke-width="3"/>
+        <circle cx="380" cy="30" r="6" fill="var(--red)"/>
+        <text x="380" y="215" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle">konus</text>
+      </g>
+      <g class="a-pop float" style="--d:1.1s">
+        <polygon points="40,390 150,390 90,300" fill="var(--blue2)" stroke="var(--grn)" stroke-width="3"/>
+        <polygon points="90,300 170,260 230,350 150,390" fill="var(--soft)" stroke="var(--grn)" stroke-width="3"/>
+        <text x="135" y="428" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle">prizma</text>
+      </g>
+      <g class="a-pop float" style="--d:1.4s">
+        <polygon points="310,390 420,390 380,250" fill="var(--soft)" stroke="var(--red)" stroke-width="3"/>
+        <polygon points="420,390 470,350 380,250" fill="var(--blue2)" stroke="var(--red)" stroke-width="3"/>
+        <text x="390" y="428" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle">piramida</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ol>
+    <li class="step">Silindr, konus, prizma va piramidani <mark>ajratish</mark></li>
+    <li class="step">Jismning <mark>yoq, qirra, uch</mark>larini ko'rsatish va sanash</li>
+    <li class="step">Prizma va piramidani <mark>asosiga qarab</mark> nomlash, formulalar</li>
+    <li class="step">Eyler formulasi: $U - Q + Y = 2$</li>
+    <li class="step">Hayotiy masalalar: sim karkas, banka yorlig'i</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq: qalam qanday jism?</h2>
+  <svg viewBox="0 0 560 260" class="a-zoom" style="--d:.2s;max-height:250px">
+    <polygon points="80,100 420,100 463.3,125 123.3,125" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="123.3,125 463.3,125 463.3,175 123.3,175" fill="var(--yel)" opacity=".75" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="123.3,175 463.3,175 420,200 80,200" fill="var(--yel)" opacity=".5" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="80,100 123.3,125 123.3,175 80,200 36.7,175 36.7,125" fill="var(--soft)" stroke="var(--ink)" stroke-width="3" class="a-pop pulse" style="--d:.9s"/>
+    <circle cx="80" cy="150" r="9" fill="var(--mut)"/>
+    <path d="M420,100 L463.3,125 L463.3,175 L420,200 L540,150 Z" fill="none" stroke="var(--ink)" stroke-width="2" class="a-fade" style="--d:.6s"/>
+    <path d="M440,112 L540,150 L440,188" fill="#e9c9a0" opacity=".85" class="a-fade" style="--d:.6s"/>
+    <path d="M510,139 L540,150 L510,161 Z" fill="var(--ink)" class="a-fade" style="--d:.6s"/>
+  </svg>
+  <p class="q a-up" style="--d:.5s">Qalamning (uchigacha bo'lgan qismi) nechta yog'i bor?<br>Charxlangan uchi qanday jism?</p>
+  <p class="ans step">Oltiburchakli prizma: 6 + 2 = 8 ta yoq. Uchi — konus!</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2 class="a-left">Yoq, qirra, uch</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Yassi yuzalar — <span class="bl">yoqlar</span> ($Y$),<br>ularning choklari — <span class="rd">qirralar</span> ($Q$),<br>burchak nuqtalari — <span class="hl">uchlar</span> ($U$).</div>
+      <p class="step" style="margin-top:16px">Kubda: <mark>6</mark> yoq, <mark>12</mark> qirra, <mark>8</mark> uch.</p>
+      <p class="step">Yoq — yuza, qirra — kesma, uch — nuqta.</p>
+    </div>
+    <svg viewBox="0 0 400 360" style="max-height:380px">
+      <rect x="80" y="140" width="160" height="160" fill="var(--sky)" class="glow" style="--d:1.6s"/>
+      <path d="M80,140 L240,140 L240,300 L80,300 Z" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.3s"/>
+      <path d="M80,140 L160,80 L320,80 L240,140" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.9s"/>
+      <path d="M320,80 L320,240 L240,300" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:1.2s"/>
+      <path d="M80,300 L160,240 L320,240 M160,240 L160,80" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 6" class="a-fade" style="--d:1.5s"/>
+      <line x1="240" y1="140" x2="320" y2="80" stroke="var(--red)" stroke-width="7" stroke-linecap="round" class="a-fade pulse" style="--d:2s"/>
+      <circle cx="320" cy="240" r="10" fill="var(--yel)" class="a-pop pulse" style="--d:2.4s"/>
+      <text x="160" y="228" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.8s">yoq</text>
+      <text x="300" y="100" fill="var(--red)" font-size="24" font-weight="800" text-anchor="end" class="a-pop" style="--d:2.1s">qirra</text>
+      <text x="336" y="262" fill="var(--yel)" font-size="24" font-weight="800" class="a-pop" style="--d:2.5s">uch</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2 class="a-left">Ko'pyoqlar va aylanish jismlari</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:.2s"><b class="bl">Ko'pyoqlar</b> — barcha yoqlari yassi:<br>kub, kuboid, prizma, piramida.</p>
+      <p class="a-up" style="--d:.5s"><b class="hl">Aylanish jismlari</b> — egri sirtli:<br>silindr, konus, shar.</p>
+      <p class="step">To'g'ri to'rtburchak tomoni atrofida aylansa — <mark>silindr</mark>.</p>
+      <p class="step">To'g'ri burchakli uchburchak aylansa — <mark>konus</mark>.</p>
+    </div>
+    <svg viewBox="0 0 520 340" style="max-height:380px">
+      <line x1="130" y1="30" x2="130" y2="310" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>
+      <line x1="390" y1="30" x2="390" y2="310" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>
+      <g class="a-fade" style="--d:1.2s">
+        <ellipse cx="130" cy="70" rx="60" ry="15" fill="none" stroke="var(--sky)" stroke-width="2" stroke-dasharray="5 5"/>
+        <ellipse cx="130" cy="270" rx="60" ry="15" fill="none" stroke="var(--sky)" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M70,70 L70,270 M190,70 L190,270" stroke="var(--sky)" stroke-width="2" stroke-dasharray="5 5"/>
+        <ellipse cx="390" cy="270" rx="60" ry="15" fill="none" stroke="var(--yel)" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M330,270 L390,70 L450,270" fill="none" stroke="var(--yel)" stroke-width="2" stroke-dasharray="5 5"/>
+      </g>
+      <rect x="130" y="70" width="60" height="200" fill="var(--blue2)" opacity=".7" stroke="var(--sky)" stroke-width="3" class="spx" style="--o:130px 170px"/>
+      <polygon points="390,70 390,270 450,270" fill="var(--red)" opacity=".7" stroke="var(--yel)" stroke-width="3" class="spx" style="--o:390px 170px"/>
+      <text x="130" y="330" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:.6s">silindr</text>
+      <text x="390" y="330" fill="var(--yel)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:.8s">konus</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2 class="a-left">Silindr</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Silindr — 2 ta teng doira asos<br>va egri yon sirtdan iborat jism.</div>
+      <p class="step" style="margin-top:14px">Radius $r$ — asos doirasining radiusi.</p>
+      <p class="step">Balandlik $h$ — asoslar orasidagi masofa.</p>
+      <p class="step">Uchi yo'q, yonboshlasa — <mark>dumalaydi</mark>.</p>
+    </div>
+    <svg viewBox="0 0 420 380" style="max-height:380px">
+      <ellipse cx="200" cy="70" rx="110" ry="28" fill="var(--soft)" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.3s"/>
+      <line x1="90" y1="70" x2="90" y2="300" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.9s"/>
+      <line x1="310" y1="70" x2="310" y2="300" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.9s"/>
+      <path d="M90,300 A110,28 0 0 0 310,300" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:1.4s"/>
+      <path d="M90,300 A110,28 0 0 1 310,300" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 6" class="a-fade" style="--d:1.6s"/>
+      <line x1="200" y1="300" x2="310" y2="300" stroke="var(--red)" stroke-width="4" class="a-fade" style="--d:2s"/>
+      <circle cx="200" cy="300" r="5" fill="var(--red)" class="a-pop" style="--d:2s"/>
+      <text x="255" y="292" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.1s">r</text>
+      <line x1="340" y1="70" x2="340" y2="300" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:2.3s"/>
+      <text x="356" y="192" fill="var(--sky)" font-size="24" font-weight="800" class="a-pop" style="--d:2.5s">h</text>
+      <text x="200" y="77" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.7s">asos</text>
+      <text x="200" y="190" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.9s">yon sirt</text>
+      <text x="200" y="356" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:3.1s">asos</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2 class="a-left">Silindrning yoyilmasi</h2>
+  <div class="cols">
+    <svg viewBox="0 0 560 345" style="max-height:380px">
+      <circle cx="280" cy="60" r="51" fill="var(--soft)" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:.3s"/>
+      <rect x="120" y="111" width="320" height="120" fill="var(--blue2)" opacity=".55" stroke="var(--ink)" stroke-width="3" class="unroll" style="--d:.8s"/>
+      <circle cx="280" cy="282" r="51" fill="var(--soft)" stroke="var(--sky)" stroke-width="3" class="a-pop" style="--d:.5s"/>
+      <line x1="280" y1="60" x2="331" y2="60" stroke="var(--red)" stroke-width="3" class="a-fade" style="--d:.6s"/>
+      <text x="305" y="52" fill="var(--red)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:.6s">r</text>
+      <text x="280" y="180" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.7s">2πr</text>
+      <text x="456" y="180" fill="var(--yel)" font-size="28" font-weight="900" class="a-pop" style="--d:2.9s">h</text>
+    </svg>
+    <div>
+      <p class="a-up" style="--d:.3s">Banka yorlig'ini ochsak —<br><mark>to'g'ri to'rtburchak</mark>!</p>
+      <p class="step">Uzunligi = asos aylanasi: $2\pi r$</p>
+      <p class="step">Eni = balandlik: $h$</p>
+      <div class="card rule step"><b>Qoida</b>$S_{\text{yon}} = 2\pi r \cdot h$</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2 class="a-left">1-misol: banka yorlig'i</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.2s">$r = 5$ sm, $h = 12$ sm.<br>Yorliq yuzi? ($\pi = 3{,}14$)</p>
+      <p class="step">Uzunligi: $2 \cdot 3{,}14 \cdot 5 = 31{,}4$ sm</p>
+      <p class="step">Eni: $h = 12$ sm</p>
+      <p class="step">$S = 31{,}4 \cdot 12$</p>
+      <p class="ans step">$S = 376{,}8$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 360 380" style="max-height:360px">
+      <path d="M70,60 L70,320 A110,26 0 0 0 290,320 L290,60" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/>
+      <ellipse cx="180" cy="60" rx="110" ry="26" fill="var(--bg2)" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M70,120 L70,260 A110,26 0 0 0 290,260 L290,120 A110,26 0 0 1 70,120 Z" fill="var(--red)" opacity=".8" class="a-zoom pulse" style="--d:.6s"/>
+      <text x="180" y="205" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">KONSERVA</text>
+      <line x1="180" y1="60" x2="290" y2="60" stroke="var(--yel)" stroke-width="3" class="a-fade" style="--d:1.4s"/>
+      <text x="235" y="52" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1.4s">5 sm</text>
+      <text x="300" y="200" fill="var(--yel)" font-size="20" font-weight="800" class="a-fade" style="--d:1.6s">12 sm</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2 class="a-left">Konus</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Konus — 1 ta doira asos, egri yon sirt<br>va 1 ta uchdan iborat jism.</div>
+      <p class="step" style="margin-top:14px">Muzqaymoq noni, bayram qalpog'i,<br>yo'l konusi, voronka.</p>
+      <p class="step">Qirrasi yo'q, asos chegarasi — aylana.</p>
+    </div>
+    <svg viewBox="0 0 420 380" style="max-height:380px">
+      <path d="M90,300 L210,50" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.3s"/>
+      <path d="M330,300 L210,50" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.3s"/>
+      <path d="M90,300 A120,30 0 0 0 330,300" fill="var(--soft)" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:1s"/>
+      <path d="M90,300 A120,30 0 0 1 330,300" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 6" class="a-fade" style="--d:1.3s"/>
+      <line x1="210" y1="50" x2="210" y2="300" stroke="var(--sky)" stroke-width="3" stroke-dasharray="6 6" class="a-fade" style="--d:1.7s"/>
+      <line x1="210" y1="300" x2="330" y2="300" stroke="var(--red)" stroke-width="4" class="a-fade" style="--d:2s"/>
+      <text x="270" y="292" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.1s">r</text>
+      <text x="196" y="200" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="end" class="a-pop" style="--d:1.9s">h</text>
+      <circle cx="210" cy="50" r="9" fill="var(--yel)" class="a-pop pulse" style="--d:2.3s"/>
+      <text x="230" y="44" fill="var(--yel)" font-size="22" font-weight="800" class="a-pop" style="--d:2.4s">uchi</text>
+      <text x="300" y="190" fill="var(--yel)" font-size="20" font-weight="800" class="a-pop" style="--d:2.6s">yon sirt</text>
+      <text x="210" y="360" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.8s">asos (doira)</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2 class="a-left">Konus doira bo'ylab dumalaydi</h2>
+  <div class="cols">
+    <svg viewBox="0 0 400 380" style="max-height:380px">
+      <circle cx="200" cy="190" r="160" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 8" class="a-fade" style="--d:.2s"/>
+      <g class="orbit" style="--o:200px 190px">
+        <path d="M200,190 L345,140 L345,240 Z" fill="var(--blue2)" opacity=".75" stroke="var(--sky)" stroke-width="3"/>
+        <ellipse cx="345" cy="190" rx="16" ry="50" fill="var(--soft)" stroke="var(--sky)" stroke-width="3"/>
+      </g>
+      <circle cx="200" cy="190" r="9" fill="var(--yel)" class="pulse"/>
+      <text x="200" y="225" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:.6s">uchi joyida</text>
+    </svg>
+    <div>
+      <p class="q a-up" style="--d:.3s">2-misol. Qalpoq asos radiusi 9 sm.<br>Chetiga necha sm tasma? ($\pi = 3{,}14$)</p>
+      <p class="step">Chet — asos aylanasi: $C = 2\pi r$</p>
+      <p class="step">$C = 2 \cdot 3{,}14 \cdot 9$</p>
+      <p class="ans step">$C = 56{,}52$ sm</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2 class="a-left">Prizma</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Prizma — 2 ta teng, parallel<br>ko'pburchak asos va yon yoqlardan<br>iborat jism.</div>
+      <p class="step" style="margin-top:14px">Yon yoqlari — <mark>to'g'ri to'rtburchaklar</mark>.</p>
+      <p class="step">Barcha yoqlari yassi.</p>
+    </div>
+    <svg viewBox="0 0 420 340" style="max-height:380px">
+      <polygon points="60,280 220,280 130,150" fill="var(--sky)" class="glow" style="--d:2.4s"/>
+      <polygon points="190,210 350,210 260,80" fill="var(--sky)" class="glow" style="--d:2.4s"/>
+      <path d="M60,280 L220,280 L130,150 Z" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.3s"/>
+      <path d="M130,150 L260,80 L350,210 L220,280" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:1s"/>
+      <path d="M60,280 L190,210 L350,210 M190,210 L260,80" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 6" class="a-fade" style="--d:1.8s"/>
+      <text x="137" y="252" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.2s">asos</text>
+      <text x="252" y="186" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.4s">yon yoq</text>
+      <text x="290" y="68" fill="var(--yel)" font-size="20" font-weight="800" class="a-pop" style="--d:2.6s">asos</text>
+      <circle cx="260" cy="80" r="8" fill="var(--red)" class="a-pop pulse" style="--d:2.8s"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2 class="a-left">Prizma asosiga qarab nomlanadi</h2>
+  <svg viewBox="0 0 900 250" style="max-height:250px">
+    <polygon points="150,30 219.3,150 80.7,150" fill="var(--blue2)" opacity=".7" stroke="var(--sky)" stroke-width="4" class="a-pop" style="--d:.3s"/>
+    <polygon points="503,57 503,163 397,163 397,57" fill="var(--grn)" opacity=".7" stroke="var(--grn)" stroke-width="4" class="a-pop" style="--d:.7s"/>
+    <polygon points="830,110 790,179.3 710,179.3 670,110 710,40.7 790,40.7" fill="var(--yel)" opacity=".7" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:1.1s"/>
+    <text x="150" y="215" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-up" style="--d:.5s">uchburchakli</text>
+    <text x="450" y="215" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-up" style="--d:.9s">to'rtburchakli</text>
+    <text x="750" y="215" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-up" style="--d:1.3s">oltiburchakli</text>
+    <text x="150" y="246" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:.6s">chodir, shokolad qutisi</text>
+    <text x="450" y="246" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:1s">kub, kuboid, g'isht</text>
+    <text x="750" y="246" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:1.4s">qalam, gayka, asalari uyasi</text>
+  </svg>
+  <div class="card tip step" style="margin-top:18px"><b>Eslab qoling</b>Kub va kuboid ham prizma: ikki qarama-qarshi yog'i — teng asoslar,<br>qolgan to'rttasi — to'g'ri to'rtburchaklar.</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2 class="a-left">Prizmani sanaymiz: asosi $n$-burchak</h2>
+  <div class="cols">
+    <svg viewBox="0 0 400 360" style="max-height:380px">
+      <path d="M320,90 L260,124.6 L140,124.6 L80,90 L140,55.4 L260,55.4 Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.2s"/>
+      <path d="M320,90 L320,290 M260,124.6 L260,324.6 M140,124.6 L140,324.6 M80,90 L80,290" fill="none" stroke="var(--ink)" stroke-width="3" class="a-fade" style="--d:.8s"/>
+      <path d="M320,290 L260,324.6 L140,324.6 L80,290" fill="none" stroke="var(--ink)" stroke-width="3" class="a-fade" style="--d:1s"/>
+      <path d="M80,290 L140,255.4 L260,255.4 L320,290 M140,55.4 L140,255.4 M260,55.4 L260,255.4" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 6" class="a-fade" style="--d:1.2s"/>
+      <g fill="var(--yel)">
+        <circle cx="320" cy="90" r="8" class="a-pop" style="--d:1.5s"/><circle cx="260" cy="124.6" r="8" class="a-pop" style="--d:1.6s"/><circle cx="140" cy="124.6" r="8" class="a-pop" style="--d:1.7s"/><circle cx="80" cy="90" r="8" class="a-pop" style="--d:1.8s"/><circle cx="140" cy="55.4" r="8" class="a-pop" style="--d:1.9s"/><circle cx="260" cy="55.4" r="8" class="a-pop" style="--d:2s"/>
+      </g>
+      <g fill="var(--red)">
+        <circle cx="320" cy="290" r="8" class="a-pop" style="--d:2.2s"/><circle cx="260" cy="324.6" r="8" class="a-pop" style="--d:2.3s"/><circle cx="140" cy="324.6" r="8" class="a-pop" style="--d:2.4s"/><circle cx="80" cy="290" r="8" class="a-pop" style="--d:2.5s"/><circle cx="140" cy="255.4" r="8" class="a-pop" style="--d:2.6s"/><circle cx="260" cy="255.4" r="8" class="a-pop" style="--d:2.7s"/>
+      </g>
+    </svg>
+    <div>
+      <div class="card rule a-up" style="--d:.3s"><b>Qoida</b>$Y = n + 2,\quad Q = 3n,\quad U = 2n$</div>
+      <p class="step" style="margin-top:14px">Qalam, $n = 6$: $Y = 8$, $Q = 18$, $U = 12$</p>
+      <p class="q step">Prizmada 21 ta qirra. Asosi?</p>
+      <p class="step">$3n = 21 \Rightarrow n = 7$</p>
+      <p class="ans step">Yettiburchak; $Y = 9$, $U = 14$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 class="a-left">Piramida</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Piramida — 1 ta ko'pburchak asos va<br>umumiy uchli uchburchak yon yoqlardan<br>iborat jism.</div>
+      <p class="step" style="margin-top:14px">Asosi istalgan ko'pburchak bo'ladi.</p>
+      <p class="step">Misr piramidalari, Luvr, chodir.</p>
+    </div>
+    <svg viewBox="0 0 420 360" style="max-height:380px">
+      <polygon points="210,40 60,300 260,300" fill="var(--sky)" class="glow" style="--d:2.2s"/>
+      <path d="M60,300 L260,300 L350,230" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.3s"/>
+      <path d="M210,40 L60,300 M210,40 L260,300 M210,40 L350,230" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:1s"/>
+      <path d="M350,230 L150,230 L60,300 M210,40 L150,230" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 6" class="a-fade" style="--d:1.6s"/>
+      <circle cx="210" cy="40" r="9" fill="var(--yel)" class="a-pop pulse" style="--d:2s"/>
+      <text x="230" y="34" fill="var(--yel)" font-size="22" font-weight="800" class="a-pop" style="--d:2.1s">uchi</text>
+      <text x="180" y="245" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.4s">yon yoq</text>
+      <text x="200" y="340" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.6s">asos — kvadrat</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2 class="a-left">Piramidani sanaymiz: asosi $n$-burchak</h2>
+  <svg viewBox="0 0 900 270" style="max-height:250px">
+    <g class="a-pop" style="--d:.3s">
+      <path d="M40,220 L200,220 M120,40 L40,220 M120,40 L200,220" fill="none" stroke="var(--sky)" stroke-width="3"/>
+      <path d="M40,220 L140,180 L200,220 M120,40 L140,180" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>
+    </g>
+    <g class="a-pop" style="--d:.7s">
+      <path d="M340,220 L480,220 L530,180 M430,40 L340,220 M430,40 L480,220 M430,40 L530,180" fill="none" stroke="var(--grn)" stroke-width="3"/>
+      <path d="M530,180 L390,180 L340,220 M430,40 L390,180" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>
+    </g>
+    <g class="a-pop" style="--d:1.1s">
+      <path d="M850,200 L800,226 L700,226 L650,200 M750,40 L850,200 M750,40 L800,226 M750,40 L700,226 M750,40 L650,200" fill="none" stroke="var(--yel)" stroke-width="3"/>
+      <path d="M650,200 L700,174 L800,174 L850,200 M750,40 L700,174 M750,40 L800,174" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6"/>
+    </g>
+    <text x="120" y="262" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle" class="a-up" style="--d:.5s">n = 3: 4 yoq</text>
+    <text x="430" y="262" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle" class="a-up" style="--d:.9s">n = 4: 5 yoq</text>
+    <text x="750" y="262" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle" class="a-up" style="--d:1.3s">n = 6: 7 yoq</text>
+  </svg>
+  <div class="card rule step" style="margin-top:14px"><b>Qoida</b>$Y = n + 1,\quad Q = 2n,\quad U = n + 1$ &nbsp;— piramidada $Y = U$ har doim!</div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2 class="a-left">Misollar: piramida</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.2s">Misr piramidasi (asosi kvadrat):</p>
+      <p class="step">$n = 4$: $Y = 5$, $Q = 8$, $U = 5$</p>
+      <p class="q step">Piramidada 10 ta yoq. Asosi? Qirralari?</p>
+      <p class="step">$n + 1 = 10 \Rightarrow n = 9$</p>
+      <p class="ans step">To'qqizburchak; $Q = 2 \cdot 9 = 18$</p>
+    </div>
+    <svg viewBox="0 0 420 340" style="max-height:360px">
+      <circle cx="340" cy="70" r="36" fill="var(--yel)" class="a-pop float" style="--d:.2s"/>
+      <line x1="10" y1="290" x2="410" y2="290" stroke="var(--mut)" stroke-width="3"/>
+      <path d="M40,290 L180,90 L320,290" fill="none" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:.4s"/>
+      <path d="M180,90 L250,270 L320,290" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.2s"/>
+      <polygon points="180,90 250,270 320,290" fill="var(--yel)" opacity=".35" class="a-fade" style="--d:1.8s"/>
+      <polygon points="180,90 40,290 250,270" fill="var(--yel)" opacity=".15" class="a-fade" style="--d:1.8s"/>
+      <text x="200" y="325" fill="var(--mut)" font-size="20" text-anchor="middle" class="a-fade" style="--d:2s">Xeops piramidasi, asos tomoni ≈ 230 m</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2 class="a-left">Solishtiramiz</h2>
+  <table class="t a-up" style="--d:.2s">
+    <tr><th>Jism</th><th>Yassi asos</th><th>Yon sirt</th><th>Uch</th><th>$Y$ / $Q$ / $U$</th></tr>
+    <tr class="step"><td>Silindr</td><td>2 doira</td><td>egri</td><td>yo'q</td><td>—</td></tr>
+    <tr class="step"><td>Konus</td><td>1 doira</td><td>egri</td><td>1 ta</td><td>—</td></tr>
+    <tr class="step"><td>Prizma</td><td>2 ko'pburchak</td><td>$n$ to'g'ri to'rtburchak</td><td>—</td><td>$n+2$ / $3n$ / $2n$</td></tr>
+    <tr class="step"><td>Piramida</td><td>1 ko'pburchak</td><td>$n$ uchburchak</td><td>1 umumiy</td><td>$n+1$ / $2n$ / $n+1$</td></tr>
+  </table>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2 class="a-left">Juftliklar: prizma ↔ silindr, piramida ↔ konus</h2>
+  <svg viewBox="0 0 900 200" style="max-height:200px">
+    <polygon points="100,45 160.6,150 39.4,150" fill="none" stroke="var(--sky)" stroke-width="4" class="a-pop" style="--d:.3s"/>
+    <polygon points="329.5,60.5 329.5,159.5 230.5,159.5 230.5,60.5" fill="none" stroke="var(--sky)" stroke-width="4" class="a-pop" style="--d:.7s"/>
+    <polygon points="460,40 520.6,75 520.6,145 460,180 399.4,145 399.4,75" fill="none" stroke="var(--sky)" stroke-width="4" class="a-pop" style="--d:1.1s"/>
+    <polygon points="640,40 675,49.4 700.6,75 710,110 700.6,145 675,170.6 640,180 605,170.6 579.4,145 570,110 579.4,75 605,49.4" fill="none" stroke="var(--sky)" stroke-width="4" class="a-pop" style="--d:1.5s"/>
+    <circle cx="820" cy="110" r="70" fill="var(--yel)" opacity=".25" stroke="var(--yel)" stroke-width="5" class="a-pop pulse" style="--d:1.9s"/>
+    <text x="820" y="120" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">doira</text>
+  </svg>
+  <p class="a-fade mut" style="--d:2.2s">Asos burchaklari ko'payib borsa, ko'pburchak doiraga yaqinlashadi.</p>
+  <div class="cols" style="gap:24px;flex:none">
+    <div class="card fact step"><b>2 asosli</b>prizma → silindr</div>
+    <div class="card fact step"><b>1 asos + uch</b>piramida → konus</div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xatolar</h2>
+  <div class="cols">
+    <svg viewBox="0 0 440 300" style="max-height:340px">
+      <polygon points="60,260 180,260 120,160" fill="var(--grn)" opacity=".45" class="a-fade pulse" style="--d:.8s"/>
+      <path d="M60,260 L180,260 L120,160 Z M120,160 L340,120 L400,220 L180,260" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.2s"/>
+      <path d="M60,260 L280,220 L400,220 M280,220 L340,120" fill="none" stroke="var(--grn)" stroke-width="3" stroke-dasharray="7 6" class="a-fade" style="--d:1s"/>
+      <line x1="20" y1="262" x2="420" y2="262" stroke="var(--mut)" stroke-width="3" class="a-fade" style="--d:.2s"/>
+      <text x="120" y="290" fill="var(--grn)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">asos</text>
+      <text x="350" y="100" fill="var(--grn)" font-size="20" font-weight="800" class="a-pop" style="--d:1.4s">asos</text>
+    </svg>
+    <div class="card rule a-up" style="--d:.3s"><b>Xato</b>
+      <p class="step"><span class="rd">✗</span> "Yotibdi — demak to'rtburchakli"</p>
+      <p class="step"><span class="gr">✓</span> Asoslari 2 ta teng uchburchak — <mark>uchburchakli</mark></p>
+      <p class="step"><span class="rd">✗</span> Kubda $6 \cdot 4 = 24$ qirra</p>
+      <p class="step"><span class="gr">✓</span> Har qirra 2 yoqqa tegishli: $24 : 2 = 12$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2 class="a-left">Eyler formulasi</h2>
+  <div class="cols">
+    <div>
+      <table class="t a-up" style="--d:.2s">
+        <tr><th>Jism</th><th>$U$</th><th>$Q$</th><th>$Y$</th></tr>
+        <tr><td>Kub</td><td>8</td><td>12</td><td>6</td></tr>
+        <tr><td>3-burchakli prizma</td><td>6</td><td>9</td><td>5</td></tr>
+        <tr><td>4-burchakli piramida</td><td>5</td><td>8</td><td>5</td></tr>
+      </table>
+      <div class="card rule step" style="margin-top:16px"><b>Qoida</b>$U - Q + Y = 2$</div>
+    </div>
+    <div>
+      <p class="q a-up" style="--d:.5s">12 ta uch, 18 ta qirra.<br>Yoqlar nechta?</p>
+      <p class="step">$12 - 18 + Y = 2$</p>
+      <p class="ans step">$Y = 8$</p>
+      <p class="mut step" style="font-size:22px">Leonard Eyler, XVIII asr</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2 class="a-left">Sim karkas = barcha qirralar</h2>
+  <div class="cols">
+    <svg viewBox="0 0 420 360" style="max-height:380px">
+      <line x1="60" y1="300" x2="260" y2="300" stroke="var(--sky)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:.3s"/>
+      <line x1="260" y1="300" x2="350" y2="230" stroke="var(--sky)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:.6s"/>
+      <line x1="350" y1="230" x2="150" y2="230" stroke="var(--sky)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:.9s"/>
+      <line x1="150" y1="230" x2="60" y2="300" stroke="var(--sky)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:1.2s"/>
+      <line x1="210" y1="40" x2="60" y2="300" stroke="var(--yel)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:1.6s"/>
+      <line x1="210" y1="40" x2="260" y2="300" stroke="var(--yel)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:1.9s"/>
+      <line x1="210" y1="40" x2="350" y2="230" stroke="var(--yel)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:2.2s"/>
+      <line x1="210" y1="40" x2="150" y2="230" stroke="var(--yel)" stroke-width="5" stroke-linecap="round" pathLength="1" class="draw" style="--d:2.5s"/>
+      <text x="160" y="332" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.4s">6 sm</text>
+      <text x="300" y="130" fill="var(--yel)" font-size="22" font-weight="800" class="a-pop" style="--d:2.7s">9 sm</text>
+    </svg>
+    <div>
+      <p class="q a-up" style="--d:.2s">Kvadrat asos 6 sm,<br>yon qirralar 9 sm. Sim?</p>
+      <p class="step">Asos: $4 \cdot 6 = 24$ sm</p>
+      <p class="step">Yon qirralar: $4 \cdot 9 = 36$ sm</p>
+      <p class="ans step">Jami: $60$ sm</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <h2 class="a-left">Beshburchakli prizma</h2>
+  <p class="q a-up" style="--d:.2s">Yoqlar, qirralar va uchlar sonini toping.</p>
+  <p class="step">$n = 5$</p>
+  <p class="step">$Y = 5 + 2 = 7$, &nbsp; $Q = 3 \cdot 5 = 15$, &nbsp; $U = 2 \cdot 5 = 10$</p>
+  <p class="step">Tekshiruv: $10 - 15 + 7 = 2$ ✓</p>
+  <p class="ans step">7 ta yoq, 15 ta qirra, 10 ta uch</p>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <h2 class="a-left">Qirralardan asosga</h2>
+  <p class="q a-up" style="--d:.2s">Piramidaning 16 ta qirrasi bor.<br>Asosi necha burchakli? Uchlari nechta?</p>
+  <p class="step">Piramidada $Q = 2n$: $2n = 16$</p>
+  <p class="step">$n = 8$ — sakkizburchak</p>
+  <p class="ans step">$U = 8 + 1 = 9$ ta uch</p>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <h2 class="a-left">Prizma va piramida bellashuvi</h2>
+  <p class="q a-up" style="--d:.2s">Ikkalasida 10 tadan uch bor.<br>Kimning qirralari ko'p va nechtaga?</p>
+  <p class="step">Prizma: $2n = 10$, $n = 5$, $Q = 15$</p>
+  <p class="step">Piramida: $n + 1 = 10$, $n = 9$, $Q = 18$</p>
+  <p class="ans step">Piramidaniki 3 taga ko'p</p>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 4</span>
+  <h2 class="a-left">Silindr yoyilmasi</h2>
+  <p class="q a-up" style="--d:.2s">$r = 3$ sm, $h = 8$ sm. Yon sirt yuzi? ($\pi = 3{,}14$)</p>
+  <p class="step">Uzunligi: $2 \cdot 3{,}14 \cdot 3 = 18{,}84$ sm</p>
+  <p class="step">Eni: 8 sm</p>
+  <p class="step">$S = 18{,}84 \cdot 8$</p>
+  <p class="ans step">$S = 150{,}72$ $\text{sm}^2$</p>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <div class="cols">
+    <div class="card a-left" style="--d:.2s">
+      <p class="q">Yettiburchakli prizmaning<br>nechta uchi bor?</p>
+      <p class="ans step">$2 \cdot 7 = 14$</p>
+    </div>
+    <div class="card a-right" style="--d:.4s">
+      <p class="q">To'qqizburchakli piramidaning<br>nechta qirrasi bor?</p>
+      <p class="ans step">$2 \cdot 9 = 18$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <div class="cols">
+    <div class="card a-left" style="--d:.2s">
+      <p class="q">Prizmaning 11 ta yog'i bor.<br>Asosi necha burchakli?</p>
+      <p class="ans step">$n + 2 = 11$, $n = 9$</p>
+    </div>
+    <div class="card a-right" style="--d:.4s">
+      <p class="q">Qirrasi 5 sm kub karkasi<br>uchun necha sm sim?</p>
+      <p class="ans step">$12 \cdot 5 = 60$ sm</p>
+    </div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <div class="cols">
+    <div class="card a-left" style="--d:.2s">
+      <p class="q">"Ikki doira asosim bor,<br>uchim yo'q." Men kimman?</p>
+      <p class="ans step">Silindr</p>
+    </div>
+    <div class="card a-right" style="--d:.4s">
+      <p class="q">Ko'pyoqda 6 ta uch, 8 ta yoq.<br>Qirralar nechta?</p>
+      <p class="ans step">$6 - Q + 8 = 2$, $Q = 12$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step"><b>Silindr</b>: 2 doira asos, egri sirt; yon sirt $= 2\pi r \cdot h$</li>
+    <li class="step"><b>Konus</b>: 1 doira asos, egri sirt, 1 uch</li>
+    <li class="step"><b>Prizma</b>: $Y = n+2$, $Q = 3n$, $U = 2n$</li>
+    <li class="step"><b>Piramida</b>: $Y = n+1$, $Q = 2n$, $U = n+1$</li>
+    <li class="step">Nom <mark>asosga qarab</mark>; Eyler: $U - Q + Y = 2$</li>
+  </ul>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:.2s"><b>Vazifa</b>Uyga vazifada <mark>42 ta masala</mark> — saytdagi "Uyga vazifa" bo'limida yoki PDF'da. 70% ini to'g'ri yechsangiz, test ochiladi.</div>
+  <div class="card fact a-up" style="--d:.5s;margin-top:18px"><b>Test</b>Testdan <mark>90%</mark> dan o'tsangiz — keyingi dars ochiladi!</div>
+  <p class="mut a-fade" style="--d:.9s;margin-top:18px">Nazariya → sinf ishi → uyga vazifa → test.<br>Jism nomini bitta so'z bilan, o'nli kasrni vergul bilan yozing: 31,4.</p>
+</section>
+
+<!-- 31 -->
+<section class="slide end">
+  <svg viewBox="0 0 600 220" style="max-height:220px">
+    <g class="a-pop float" style="--d:.2s">
+      <path d="M30,50 L30,170 A55,14 0 0 0 140,170 L140,50" fill="var(--soft)" stroke="var(--sky)" stroke-width="3"/>
+      <ellipse cx="85" cy="50" rx="55" ry="14" fill="var(--blue2)" stroke="var(--sky)" stroke-width="3"/>
+    </g>
+    <g class="a-pop float" style="--d:.5s">
+      <path d="M170,170 L225,40 L280,170 A55,14 0 0 1 170,170 Z" fill="var(--soft)" stroke="var(--yel)" stroke-width="3"/>
+    </g>
+    <g class="a-pop float" style="--d:.8s">
+      <polygon points="310,180 400,180 350,105" fill="var(--blue2)" stroke="var(--grn)" stroke-width="3"/>
+      <polygon points="350,105 410,75 460,150 400,180" fill="var(--soft)" stroke="var(--grn)" stroke-width="3"/>
+    </g>
+    <g class="a-pop float" style="--d:1.1s">
+      <polygon points="480,180 560,180 530,40" fill="var(--soft)" stroke="var(--red)" stroke-width="3"/>
+      <polygon points="560,180 590,150 530,40" fill="var(--blue2)" stroke="var(--red)" stroke-width="3"/>
+    </g>
+  </svg>
+  <h2 class="a-up" style="--d:1.3s">Barakalla! Endi jismlarni<br>yoq, qirra, uchi bilan taniysiz</h2>
+  <p class="mut a-fade" style="--d:1.7s">Keyingi dars: fazoviy jismlarni chizish va yoyilmalari</p>
+</section>
+
+</main>
+</body>
+</html>

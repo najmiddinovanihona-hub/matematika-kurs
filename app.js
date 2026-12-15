@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, TOTAL, READY, PASS } from "./data.js?v=10";
+import { STAGES, TOTAL, READY, PASS } from "./data.js?v=11";
 
-const VER = "15";
+const VER = "16";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -62,7 +62,7 @@ function cleanAns(raw) {
   let s = String(raw ?? "").toLowerCase().trim()
     .replace(/[ʻʼ‘’`´]/g, "'")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + [...m].map(c => SUP[c]).join(""))
-    .replace(/[·×∙⋅]/g, "*").replace(/[−–—]/g, "-").replace(/÷/g, ":")
+    .replace(/[·×∙⋅]/g, "*").replace(/[−–—]/g, "-").replace(/÷/g, ":").replace(/π|\\pi/g, "pi")
     .replace(/^(javob|j)\s*[:\-]\s*/, "")
     .replace(/^[a-z]\s*=\s*/, "")           // x = 5 → 5
     .replace(/[.;!]+$/, "").trim();
@@ -70,7 +70,7 @@ function cleanAns(raw) {
 }
 // Oddiy son ko'rinishlari: 12 | -3 | 2,5 | 3/4 | 2 3/4 | 25% | 12 sm (birlik tashlanadi). Natija: [surat, maxraj] yoki null
 function numVal(raw) {
-  let s = cleanAns(raw).replace(/\s*(sm|cm|mm|dm|km|m|kg|g|t|l|ml|so'm|som|sum|ta|kun|soat|daqiqa|minut|min|sekund|sek|s|h|uzel|yil|oy|marta|qism|qadam|bet|litr|metr|gramm|tonna|°|daraja|gradus|%)(\/[a-z']+)?$/i, "").trim();
+  let s = cleanAns(raw).replace(/\s*(sm|cm|mm|dm|km|m|kg|g|t|l|ml|so'm|som|sum|ta|kun|soat|daqiqa|minut|min|sekund|sek|s|h|uzel|yil|oy|marta|qism|qadam|bet|litr|metr|gramm|tonna|°|daraja|gradus|%)(\^?[23])?(\/[a-z']+)?$/i, "").trim();
   s = s.replace(/(\d)\s+(?=\d{3}(\D|$))/g, "$1");  // 1 000 → 1000
   let m;
   if ((m = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/))) { const d = +m[4]; if (!d) return null; return [(m[1] ? -1 : 1) * (+m[2] * d + +m[3]), d]; }

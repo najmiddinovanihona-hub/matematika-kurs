@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38-dars — Murakkab shakllarning yuzi va perimetri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<style>
+.slide.on .sepUp{animation:sepUp 4s ease-in-out 1.8s infinite}
+@keyframes sepUp{0%,15%{transform:none}35%,70%{transform:translateY(-30px)}90%,100%{transform:none}}
+.slide.on .peel{animation:peel 4.5s ease-in-out 1.6s infinite}
+@keyframes peel{0%,15%{transform:none}35%,70%{transform:translate(-28px,28px)}90%,100%{transform:none}}
+.slide.on .mq1{animation:mq1 2.4s ease-in-out 1.2s infinite alternate}
+.slide.on .mq2{animation:mq2 2.4s ease-in-out 1.2s infinite alternate}
+.slide.on .mq3{animation:mq3 2.4s ease-in-out 1.2s infinite alternate}
+.slide.on .mq4{animation:mq4 2.4s ease-in-out 1.2s infinite alternate}
+@keyframes mq1{from{transform:none}to{transform:translate(14px,-14px)}}
+@keyframes mq2{from{transform:none}to{transform:translate(-14px,-14px)}}
+@keyframes mq3{from{transform:none}to{transform:translate(-14px,14px)}}
+@keyframes mq4{from{transform:none}to{transform:translate(14px,14px)}}
+.slide.on .qTL{animation:qTL 6s ease-in-out 1.4s infinite}
+.slide.on .qTR{animation:qTR 6s ease-in-out 1.4s infinite}
+.slide.on .qBR{animation:qBR 6s ease-in-out 1.4s infinite}
+.slide.on .qBL{animation:qBL 6s ease-in-out 1.4s infinite}
+@keyframes qTL{0%,12%{transform:none}35%,70%{transform:translate(105px,105px)}92%,100%{transform:none}}
+@keyframes qTR{0%,12%{transform:none}35%,70%{transform:translate(-105px,105px)}92%,100%{transform:none}}
+@keyframes qBR{0%,12%{transform:none}35%,70%{transform:translate(-105px,-105px)}92%,100%{transform:none}}
+@keyframes qBL{0%,12%{transform:none}35%,70%{transform:translate(105px,-105px)}92%,100%{transform:none}}
+.slide .flipN{transform-box:view-box;transform-origin:226px 67px}
+.slide.on .flipN{animation:flipN 5s ease-in-out 1.6s infinite}
+@keyframes flipN{0%,15%{transform:none}40%,70%{transform:rotate(180deg)}95%,100%{transform:none}}
+.slide.on .capL{animation:capL 6s ease-in-out 1.4s infinite}
+.slide.on .capR{animation:capR 6s ease-in-out 1.4s infinite}
+@keyframes capL{0%,12%{transform:none}35%,70%{transform:translateX(150px)}92%,100%{transform:none}}
+@keyframes capR{0%,12%{transform:none}35%,70%{transform:translateX(-150px)}92%,100%{transform:none}}
+.slide .spinR{transform-box:view-box;transform-origin:150px 150px}
+.slide.on .spinR{animation:spinR 9s linear 1.2s infinite}
+@keyframes spinR{to{transform:rotate(360deg)}}
+.slide.on .glow{animation:glow 2.2s ease-in-out 1.5s infinite}
+@keyframes glow{0%,100%{fill-opacity:.25}50%{fill-opacity:.65}}
+@media print{.slide .sepUp,.slide .peel,.slide .qTL,.slide .qTR,.slide .qBR,.slide .qBL,.slide .capL,.slide .capR,.slide .flipN,.slide .spinR{transform:none!important}}
+</style>
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="cols" style="grid-template-columns:1.35fr 1fr">
+    <div>
+      <span class="kicker a-down">7-bosqich · 38-dars</span>
+      <h1 class="a-up" style="--d:.2s">Murakkab shakllarning yuzi va perimetri</h1>
+      <p class="mut a-fade" style="--d:.7s">Katta shaklni bo'laklarga ajrat — va hisob osonlashadi!</p>
+      <div class="row" style="gap:14px;margin-top:10px">
+        <span class="chip a-pop" style="--d:1s">+</span><span class="chip r a-pop" style="--d:1.2s">−</span><span class="chip y a-pop" style="--d:1.4s">π</span>
+      </div>
+    </div>
+    <svg viewBox="0 0 400 360" style="max-height:420px">
+      <path d="M110,140 A90 90 0 0 1 290,140 Z" fill="var(--red)" fill-opacity=".35" class="a-fade" style="--d:1.3s"/>
+      <rect x="110" y="140" width="180" height="200" fill="var(--blue2)" fill-opacity=".35" class="a-fade" style="--d:1.3s"/>
+      <path d="M110,340 L110,140 A90 90 0 0 1 290,140 L290,340 Z" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" pathLength="1" class="draw" style="--d:.3s"/>
+      <line x1="110" y1="140" x2="290" y2="140" stroke="var(--yel)" stroke-width="4" stroke-dasharray="10 8" class="a-fade" style="--d:1.6s"/>
+      <text x="200" y="115" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.9s">I</text>
+      <text x="200" y="255" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">II</text>
+      <circle cx="350" cy="60" r="12" fill="var(--yel)" class="float"/>
+      <circle cx="40" cy="300" r="9" fill="var(--grn)" class="float" style="--d:1s"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Murakkab shaklni oddiy bo'laklarga ajratish</li>
+    <li class="step">Yuz: bo'laklarni <mark>qo'shish</mark> yoki kesilganini <mark>ayirish</mark></li>
+    <li class="step">Perimetr: faqat tashqi chegara — kesmalar va yoylar</li>
+    <li class="step">$\pi \approx 3{,}14$, $\pi \approx \frac{22}{7}$ yoki javobni $\pi$ orqali yozish</li>
+    <li class="step">Deraza, stadion, gulzor, yo'lka masalalari</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2 class="a-left">Usta qancha shisha kesadi?</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <p class="a-up" style="--d:.2s">Deraza: pasti to'g'ri to'rtburchak,<br>tepasi yarim doira.</p>
+      <p class="a-up" style="--d:.5s">Bu na kvadrat, na doira.<br>Yuzini qanday topamiz?</p>
+      <p class="step hl">Sir: shaklni <b>ikki bo'lakka</b> ajratamiz!</p>
+      <p class="step mut">Javobni 8-slaydda hisoblaymiz.</p>
+    </div>
+    <svg viewBox="0 0 360 370" style="max-height:380px">
+      <path d="M90,330 L90,150 A90 90 0 0 1 270,150 L270,330 Z" fill="var(--sky)" fill-opacity=".15" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round" pathLength="1" class="draw" style="--d:.2s"/>
+      <line x1="180" y1="60" x2="180" y2="330" stroke="var(--ink)" stroke-width="3" class="a-fade" style="--d:1.2s"/>
+      <line x1="90" y1="240" x2="270" y2="240" stroke="var(--ink)" stroke-width="3" class="a-fade" style="--d:1.2s"/>
+      <text x="180" y="358" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.4s">60 sm</text>
+      <text x="80" y="245" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="end" class="a-pop" style="--d:1.6s">80 sm</text>
+      <text x="305" y="120" fill="var(--yel)" font-size="60" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:1.9s">?</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2 class="a-left">Eslaymiz: "detallar" formulalari</h2>
+  <table class="t a-up" style="--d:.2s">
+    <tr><th>Shakl</th><th>Yuzi</th><th>Chegara</th></tr>
+    <tr><td>Kvadrat</td><td>$a^2$</td><td>$4a$</td></tr>
+    <tr><td>To'g'ri to'rtburchak</td><td>$a \cdot b$</td><td>$2(a + b)$</td></tr>
+    <tr><td>Uchburchak</td><td>$\frac{1}{2} a h$</td><td>tomonlar yig'indisi</td></tr>
+    <tr><td>Doira</td><td>$\pi r^2$</td><td>$2\pi r = \pi d$</td></tr>
+    <tr><td>Yarim doira</td><td>$\frac{1}{2}\pi r^2$</td><td>yoy $\pi r$ + diametr $2r$</td></tr>
+    <tr><td>Chorak doira</td><td>$\frac{1}{4}\pi r^2$</td><td>yoy $\frac{1}{2}\pi r$ + $2r$</td></tr>
+  </table>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2 class="a-left">Yarim va chorak doira</h2>
+  <div class="cols">
+    <svg viewBox="0 0 360 320" class="a-zoom" style="max-height:380px;--d:.2s">
+      <g class="mq1"><path d="M180,160 L300,160 A120 120 0 0 0 180,40 Z" fill="var(--yel)" fill-opacity=".55" stroke="var(--ink)" stroke-width="3"/><text x="228" y="122" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle">¼</text></g>
+      <g class="mq2"><path d="M180,160 L180,40 A120 120 0 0 0 60,160 Z" fill="var(--blue2)" fill-opacity=".45" stroke="var(--ink)" stroke-width="3"/></g>
+      <g class="mq3"><path d="M180,160 L60,160 A120 120 0 0 0 180,280 Z" fill="var(--blue2)" fill-opacity=".45" stroke="var(--ink)" stroke-width="3"/></g>
+      <g class="mq4"><path d="M180,160 L180,280 A120 120 0 0 0 300,160 Z" fill="var(--blue2)" fill-opacity=".45" stroke="var(--ink)" stroke-width="3"/></g>
+      <circle cx="180" cy="160" r="5" fill="var(--ink)"/>
+    </svg>
+    <div>
+      <div class="card def a-up" style="--d:.4s"><b>Yarim doira</b>$S = \frac{1}{2}\pi r^2$, yoy $= \pi r$</div>
+      <div class="card tip a-up" style="--d:.7s;margin-top:14px"><b>Chorak doira</b>$S = \frac{1}{4}\pi r^2$, yoy $= \frac{1}{2}\pi r$</div>
+      <p class="step" style="margin-top:14px">2 yarim = 1 doira, 4 chorak = 1 doira</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2 class="a-left">Murakkab shakl nima?</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>Oddiy shakllarni <b>yopishtirish</b> yoki <b>kesib olish</b> natijasida hosil bo'lgan shakl.</div>
+      <p class="step" style="margin-top:16px">"Uycha": kvadrat $36$ + uchburchak $12$</p>
+      <p class="step ans">$S = 36 + 12 = 48$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 360 350" style="max-height:380px">
+      <rect x="90" y="150" width="180" height="180" fill="var(--blue2)" fill-opacity=".4" stroke="var(--ink)" stroke-width="4" class="a-up" style="--d:.3s"/>
+      <polygon points="90,150 270,150 180,30" fill="var(--red)" fill-opacity=".45" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" class="a-down" style="--d:.8s"/>
+      <line x1="180" y1="30" x2="180" y2="150" stroke="var(--yel)" stroke-width="3" stroke-dasharray="7 6" class="a-fade" style="--d:1.4s"/>
+      <text x="192" y="100" fill="var(--yel)" font-size="22" font-weight="800" class="a-pop" style="--d:1.6s">4</text>
+      <text x="180" y="350" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.6s">6 sm</text>
+      <text x="180" y="250" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.9s">36</text>
+      <text x="180" y="136" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">12</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2 class="a-left">1-usul: bo'laklarni qo'shamiz</h2>
+  <div class="cols">
+    <div>
+      <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>$S = S_1 + S_2 + \ldots$<br>(bo'laklar bir-birini bosmasa)</div>
+      <p class="step" style="margin-top:16px">1) Chegaralar bo'yicha ajrat</p>
+      <p class="step">2) Har bo'lak yuzini top</p>
+      <p class="step">3) Qo'sh</p>
+    </div>
+    <svg viewBox="0 0 400 380" style="max-height:380px">
+      <g class="sepUp"><path d="M110,160 A90 90 0 0 1 290,160 Z" fill="var(--red)" fill-opacity=".45" stroke="var(--ink)" stroke-width="4" class="a-down" style="--d:.4s"/><text x="200" y="138" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">I</text></g>
+      <rect x="110" y="160" width="180" height="200" fill="var(--blue2)" fill-opacity=".45" stroke="var(--ink)" stroke-width="4" class="a-up" style="--d:.6s"/>
+      <text x="200" y="270" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1s">II</text>
+      <line x1="110" y1="160" x2="290" y2="160" stroke="var(--yel)" stroke-width="4" stroke-dasharray="10 8" class="a-fade" style="--d:1.2s"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2 class="a-left">1-misol: deraza oynasi</h2>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">60 sm × 80 sm + yarim doira ($d = 60$).<br>$\pi \approx 3{,}14$</p>
+      <p class="step">To'g'ri to'rtburchak: $60 \cdot 80 = 4800$</p>
+      <p class="step">$r = 30$; yarim doira: $\frac{1}{2} \cdot 3{,}14 \cdot 900 = 1413$</p>
+      <p class="step">$S = 4800 + 1413$</p>
+      <p class="step ans">$S = 6213$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 300 360" style="max-height:380px">
+      <path d="M60,140 A90 90 0 0 1 240,140 Z" fill="var(--red)" fill-opacity=".35" class="a-fade" style="--d:.6s"/>
+      <rect x="60" y="140" width="180" height="200" fill="var(--blue2)" fill-opacity=".35" class="a-fade" style="--d:.6s"/>
+      <path d="M60,340 L60,140 A90 90 0 0 1 240,140 L240,340 Z" fill="none" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.2s"/>
+      <line x1="60" y1="140" x2="240" y2="140" stroke="var(--yel)" stroke-width="3" stroke-dasharray="8 6" class="a-fade" style="--d:1s"/>
+      <line x1="150" y1="140" x2="240" y2="140" stroke="var(--red)" stroke-width="4" pathLength="1" class="draw" style="--d:1.3s"/>
+      <text x="195" y="128" fill="var(--red)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.6s">r = 30</text>
+      <text x="150" y="250" fill="var(--ink)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.6s">60 × 80</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2 class="a-left">2-usul: kesilganini ayiramiz</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>$S = S_{\text{katta}} - S_{\text{kesilgan}}$</div>
+      <p class="step" style="margin-top:14px">Kvadrat: $7 \cdot 7 = 49$</p>
+      <p class="step">Chorak: $\frac{1}{4} \cdot \frac{22}{7} \cdot 7 \cdot 7 = 38{,}5$</p>
+      <p class="step ans">$49 - 38{,}5 = 10{,}5$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 320 300" style="max-height:380px">
+      <path d="M260,250 L260,40 L50,40 A210 210 0 0 1 260,250 Z" fill="var(--blue2)" fill-opacity=".5" class="a-fade" style="--d:.8s"/>
+      <rect x="50" y="40" width="210" height="210" fill="none" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.2s"/>
+      <g class="peel"><path d="M50,250 L260,250 A210 210 0 0 0 50,40 Z" fill="var(--red)" fill-opacity=".4" stroke="var(--ink)" stroke-width="3" class="a-fade" style="--d:.6s"/></g>
+      <text x="155" y="280" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">7 sm</text>
+      <text x="275" y="150" fill="var(--sky)" font-size="20" font-weight="800" class="a-pop" style="--d:1.2s">7</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2 class="a-left">Chorak doira − uchburchak</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">$r = 7$ sm, $\pi \approx \frac{22}{7}$. Sariq qism yuzi?</p>
+      <p class="step">Chorak doira: $\frac{77}{2}$</p>
+      <p class="step">Uchburchak: $\frac{1}{2} \cdot 7 \cdot 7 = \frac{49}{2}$</p>
+      <p class="step">$\frac{77}{2} - \frac{49}{2} = \frac{28}{2}$</p>
+      <p class="step ans">$14$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 300 280" style="max-height:380px">
+      <path d="M40,250 L250,250 A210 210 0 0 0 40,40 Z" fill="var(--blue2)" fill-opacity=".3" stroke="var(--ink)" stroke-width="4" class="a-zoom" style="--d:.2s"/>
+      <polygon points="40,250 250,250 40,40" fill="var(--red)" fill-opacity=".4" stroke="var(--ink)" stroke-width="3" class="a-pop" style="--d:.9s"/>
+      <g class="a-fade" style="--d:1.3s"><path d="M250,250 L40,40 A210 210 0 0 1 250,250 Z" fill="var(--yel)" fill-opacity=".45" class="glow"/></g>
+      <text x="140" y="272" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.1s">7</text>
+      <text x="25" y="150" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.1s">7</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2 class="a-left">4 ta chorak = 1 ta doira</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.2fr">
+    <svg viewBox="0 0 330 280" style="max-height:380px">
+      <path d="M165,30 A105 105 0 0 0 270,135 A105 105 0 0 0 165,240 A105 105 0 0 0 60,135 A105 105 0 0 0 165,30 Z" fill="var(--blue2)" fill-opacity=".5" class="a-fade" style="--d:.6s"/>
+      <rect x="60" y="30" width="210" height="210" fill="none" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.2s"/>
+      <g class="qTL"><path d="M60,30 L165,30 A105 105 0 0 1 60,135 Z" fill="var(--red)" fill-opacity=".5" stroke="var(--ink)" stroke-width="2"/></g>
+      <g class="qTR"><path d="M270,30 L270,135 A105 105 0 0 1 165,30 Z" fill="var(--red)" fill-opacity=".5" stroke="var(--ink)" stroke-width="2"/></g>
+      <g class="qBR"><path d="M270,240 L165,240 A105 105 0 0 1 270,135 Z" fill="var(--red)" fill-opacity=".5" stroke="var(--ink)" stroke-width="2"/></g>
+      <g class="qBL"><path d="M60,240 L60,135 A105 105 0 0 1 165,240 Z" fill="var(--red)" fill-opacity=".5" stroke="var(--ink)" stroke-width="2"/></g>
+      <text x="165" y="268" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">14 sm</text>
+    </svg>
+    <div>
+      <p class="q a-up" style="--d:.2s">Kvadrat 14 sm, uchlarida $r = 7$.<br>Ko'k qism? ($\pi \approx \frac{22}{7}$)</p>
+      <p class="step">Kvadrat: $14 \cdot 14 = 196$</p>
+      <p class="step">4 chorak = doira: $\frac{22}{7} \cdot 49 = 154$</p>
+      <p class="step ans">$196 - 154 = 42$ $\text{sm}^2$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2 class="a-left">Perimetr — faqat tashqi chegara</h2>
+  <div class="cols">
+    <div>
+      <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>Chetdagi kesmalar va yoylarni qo'shamiz. Ichki chiziqlar kirmaydi!</div>
+      <p class="step" style="margin-top:14px">Yarim yoy $= \pi r$</p>
+      <p class="step">Chorak yoy $= \frac{1}{2}\pi r$</p>
+    </div>
+    <svg viewBox="0 0 360 300" style="max-height:380px">
+      <path d="M240,60 L60,60 L60,240 L240,240 A90 90 0 0 0 240,60 Z" fill="var(--blue2)" fill-opacity=".3" class="a-fade" style="--d:.2s"/>
+      <path d="M240,60 L60,60 L60,240 L240,240 A90 90 0 0 0 240,60" fill="none" stroke="var(--yel)" stroke-width="7" stroke-linejoin="round" pathLength="1" class="draw" style="--d:.5s"/>
+      <line x1="240" y1="60" x2="240" y2="240" stroke="var(--red)" stroke-width="4" stroke-dasharray="10 8" class="a-fade" style="--d:1.8s"/>
+      <text x="215" y="160" fill="var(--red)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:2s">✗</text>
+      <circle cx="240" cy="60" r="9" fill="var(--grn)" class="a-pop pulse" style="--d:.4s"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xato</h2>
+  <div class="card rule a-up" style="--d:.2s"><b>Deraza (60 × 80 + yarim doira) perimetri</b>
+    <p class="rd" style="margin:6px 0">✗ $2(60 + 80) + 94{,}2 = 374{,}2$ — ichki chiziq ham qo'shildi</p>
+    <p class="gr" style="margin:0">✓ $80 + 60 + 80 + 94{,}2 = 314{,}2$ sm</p>
+  </div>
+  <div class="card rule a-up" style="--d:.6s;margin-top:18px"><b>Radius yoki diametr?</b>
+    <p class="rd step" style="margin:6px 0">✗ Tomoni 10 li kvadratdagi yarim doira: $\frac{1}{2} \cdot 3{,}14 \cdot 10^2 = 157$</p>
+    <p class="gr step" style="margin:0">✓ $r = 5$: $\frac{1}{2} \cdot 3{,}14 \cdot 5^2 = 39{,}25$</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 class="a-left">Perimetrni bo'laklab yig'amiz</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">Kvadrat − chorak doira ($7$ sm), $\pi \approx \frac{22}{7}$</p>
+      <p class="step"><span class="bl">Ikki tomon:</span> $7 + 7 = 14$</p>
+      <p class="step"><span class="hl">Chorak yoy:</span> $\frac{1}{4} \cdot 2 \cdot \frac{22}{7} \cdot 7 = 11$</p>
+      <p class="step ans">$P = 14 + 11 = 25$ sm</p>
+    </div>
+    <svg viewBox="0 0 320 300" style="max-height:380px">
+      <path d="M260,250 L260,40 L50,40 A210 210 0 0 1 260,250 Z" fill="var(--blue2)" fill-opacity=".3" class="a-fade" style="--d:.2s"/>
+      <rect x="50" y="40" width="210" height="210" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+      <line x1="50" y1="40" x2="260" y2="40" stroke="var(--sky)" stroke-width="7" stroke-linecap="round" pathLength="1" class="draw" style="--d:.5s"/>
+      <line x1="260" y1="40" x2="260" y2="250" stroke="var(--sky)" stroke-width="7" stroke-linecap="round" pathLength="1" class="draw" style="--d:1.1s"/>
+      <path d="M260,250 A210 210 0 0 0 50,40" fill="none" stroke="var(--yel)" stroke-width="7" stroke-linecap="round" pathLength="1" class="draw" style="--d:1.7s"/>
+      <text x="155" y="28" fill="var(--sky)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1s">7</text>
+      <text x="278" y="150" fill="var(--sky)" font-size="22" font-weight="900" class="a-pop" style="--d:1.5s">7</text>
+      <text x="150" y="160" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">11</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2 class="a-left">Javobni $\pi$ orqali yozamiz</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">Chorak doira ($r = 8$) dan<br>yarim doira ($d = 8$) kesilgan</p>
+      <p class="step"><span class="hl">Katta chorak yoy:</span> $\frac{1}{4} \cdot 2\pi \cdot 8 = 4\pi$</p>
+      <p class="step"><span class="gr">Kichik yarim yoy:</span> $\frac{1}{2} \cdot \pi \cdot 8 = 4\pi$</p>
+      <p class="step"><span class="bl">Kesma:</span> $8$</p>
+      <p class="step ans">$P = 8\pi + 8$ sm $\approx 33{,}12$ sm</p>
+    </div>
+    <svg viewBox="0 0 300 270" style="max-height:380px">
+      <path d="M40,230 L240,230 A200 200 0 0 0 40,30 A100 100 0 0 1 40,230 Z" fill="var(--blue2)" fill-opacity=".3" class="a-fade" style="--d:.2s"/>
+      <line x1="40" y1="30" x2="40" y2="230" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M240,230 A200 200 0 0 0 40,30" fill="none" stroke="var(--yel)" stroke-width="7" stroke-linecap="round" pathLength="1" class="draw" style="--d:.5s"/>
+      <path d="M40,30 A100 100 0 0 1 40,230" fill="none" stroke="var(--grn)" stroke-width="7" stroke-linecap="round" pathLength="1" class="draw" style="--d:1.3s"/>
+      <line x1="40" y1="230" x2="240" y2="230" stroke="var(--sky)" stroke-width="7" stroke-linecap="round" pathLength="1" class="draw" style="--d:2s"/>
+      <text x="205" y="95" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.1s">4π</text>
+      <text x="112" y="138" fill="var(--grn)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.9s">4π</text>
+      <text x="140" y="258" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">8</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2 class="a-left">L shakl: ikki yo'l, bitta javob</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <div>
+      <p class="step">Ayirish: $10 \cdot 8 - 4 \cdot 3 = 80 - 12 = 68$</p>
+      <p class="step">Qo'shish: $6 \cdot 8 + 4 \cdot 5 = 48 + 20 = 68$</p>
+      <p class="step ans">$S = 68$ $\text{m}^2$</p>
+      <p class="step">Perimetr: $2(10 + 8) = 36$ m — <span class="hl">o'zgarmadi!</span></p>
+    </div>
+    <svg viewBox="0 0 330 250" style="max-height:380px">
+      <path d="M50,210 L270,210 L270,100 L182,100 L182,34 L50,34 Z" fill="var(--blue2)" fill-opacity=".35" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" class="a-zoom" style="--d:.2s"/>
+      <rect x="182" y="34" width="88" height="66" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5" class="a-fade" style="--d:.8s"/>
+      <line x1="182" y1="100" x2="182" y2="210" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5" class="a-fade" style="--d:.8s"/>
+      <g class="flipN"><polyline points="182,34 182,100 270,100" fill="none" stroke="var(--yel)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>
+      <text x="160" y="238" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">10</text>
+      <text x="35" y="128" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">8</text>
+      <text x="226" y="26" fill="var(--red)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">4</text>
+      <text x="290" y="72" fill="var(--red)" font-size="20" font-weight="800" class="a-pop" style="--d:1.2s">3</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2 class="a-left">Stadion: 2 yarim doira = 1 doira</h2>
+  <svg viewBox="0 0 560 250" style="max-height:330px">
+    <rect x="130" y="50" width="300" height="144" fill="var(--grn)" fill-opacity=".3" stroke="var(--ink)" stroke-width="4" class="a-zoom" style="--d:.2s"/>
+    <g class="capL"><path d="M130,50 A72 72 0 0 0 130,194 Z" fill="var(--red)" fill-opacity=".5" stroke="var(--ink)" stroke-width="4" class="a-right" style="--d:.6s"/></g>
+    <g class="capR"><path d="M430,50 A72 72 0 0 1 430,194 Z" fill="var(--red)" fill-opacity=".5" stroke="var(--ink)" stroke-width="4" class="a-left" style="--d:.6s"/></g>
+    <text x="280" y="232" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">100 m</text>
+    <text x="280" y="40" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.1s">eni 48 m</text>
+  </svg>
+  <div class="card tip a-up" style="--d:.9s"><b>Eslab qoling</b>Stadion yuzi $= a \cdot d + \pi r^2$, chegarasi $= 2a + \pi d$</div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2 class="a-left">Yugurish yo'lagi (kengligi 2 m)</h2>
+  <div class="cols" style="grid-template-columns:1.35fr 1fr">
+    <div>
+      <p class="step">To'g'ri qismlar: $2 \cdot 100 \cdot 2 = 400$</p>
+      <p class="step">$R = 26$, $r = 24$ ($\pi \approx 3{,}14$)</p>
+      <p class="step">Yoylar: $2122{,}64 - 1808{,}64 = 314$</p>
+      <p class="step ans">$400 + 314 = 714$ $\text{m}^2$</p>
+    </div>
+    <svg viewBox="0 0 560 250" style="max-height:300px">
+      <g class="a-fade" style="--d:.8s"><path d="M130,42 L430,42 A78 78 0 0 1 430,198 L130,198 A78 78 0 0 1 130,42 Z M130,48 L430,48 A72 72 0 0 1 430,192 L130,192 A72 72 0 0 1 130,48 Z" fill="var(--red)" fill-opacity=".6" fill-rule="evenodd" class="glow"/></g>
+      <path d="M130,42 L430,42 A78 78 0 0 1 430,198 L130,198 A78 78 0 0 1 130,42 Z" fill="none" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.2s"/>
+      <path d="M130,48 L430,48 A72 72 0 0 1 430,192 L130,192 A72 72 0 0 1 130,48 Z" fill="var(--grn)" fill-opacity=".2" stroke="var(--ink)" stroke-width="2" class="a-fade" style="--d:.5s"/>
+      <text x="280" y="128" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">100 × 48</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2 class="a-left">Halqa yuzi</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>$S = \pi R^2 - \pi r^2 = \pi (R^2 - r^2)$</div>
+      <p class="step" style="margin-top:14px">Favvora $r = 3$ m, yo'lka 1 m: $R = 4$</p>
+      <p class="step">$16 - 9 = 7$; $3{,}14 \cdot 7$</p>
+      <p class="step ans">$21{,}98$ $\text{m}^2$</p>
+    </div>
+    <svg viewBox="0 0 300 300" style="max-height:360px">
+      <path d="M150,30 A120 120 0 1 1 149.99,30 Z M150,60 A90 90 0 1 0 150.01,60 Z" fill="var(--blue2)" fill-opacity=".5" fill-rule="evenodd" class="a-zoom" style="--d:.3s"/>
+      <circle cx="150" cy="150" r="120" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="150" cy="150" r="90" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <g class="spinR"><line x1="150" y1="150" x2="270" y2="150" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><line x1="150" y1="150" x2="150" y2="60" stroke="var(--yel)" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="150" cy="150" r="6" fill="var(--ink)"/>
+      <text x="150" y="292" fill="var(--red)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1s">R = 4</text>
+      <text x="150" y="190" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">r = 3</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2 class="a-left">Gippokrat oychalari</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr">
+    <svg viewBox="0 0 370 250" style="max-height:360px">
+      <g class="a-fade" style="--d:1.6s"><path d="M60,220 A100 100 0 0 1 220,100 A125 125 0 0 0 60,220 Z" fill="var(--yel)" fill-opacity=".45" class="glow"/></g>
+      <g class="a-fade" style="--d:1.6s"><path d="M220,100 A75 75 0 0 1 310,220 A125 125 0 0 0 220,100 Z" fill="var(--yel)" fill-opacity=".45" class="glow"/></g>
+      <path d="M60,220 A125 125 0 0 1 310,220" fill="none" stroke="var(--sky)" stroke-width="3" stroke-dasharray="8 6" class="a-fade" style="--d:1.2s"/>
+      <path d="M60,220 A100 100 0 0 1 220,100 A75 75 0 0 1 310,220" fill="none" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.5s"/>
+      <polygon points="60,220 310,220 220,100" fill="var(--red)" fill-opacity=".4" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" class="a-pop" style="--d:.2s"/>
+      <text x="128" y="172" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.8s">8</text>
+      <text x="278" y="172" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.8s">6</text>
+      <text x="185" y="244" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.8s">10</text>
+    </svg>
+    <div>
+      <p class="step">Yarim doiralar: $14{,}13$; $25{,}12$; $39{,}25$</p>
+      <p class="step">$14{,}13 + 25{,}12 = 39{,}25$ — teng!</p>
+      <p class="step">Oychalar: $14{,}13 + 25{,}12 + 24 - 39{,}25$</p>
+      <p class="step ans">$= 24$ — uchburchak yuzi!</p>
+      <div class="card fact step"><b>Tarixdan</b>Xiosli Gippokrat, mil. avv. V asr</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2 class="a-left">Yechish tartibi</h2>
+  <ol>
+    <li class="step">Shakl qanday bo'laklardan tuzilgan?</li>
+    <li class="step">O'lchamlar: tomon, radius yoki diametr?</li>
+    <li class="step">Yuz: qo'shish yoki ayirish</li>
+    <li class="step">Perimetr: faqat chetdagi kesma va yoylar</li>
+    <li class="step">Shartdagi $\pi$ bilan hisobla, oxirida yaxlitla</li>
+    <li class="step">Birlik: yuz — $\text{sm}^2$, perimetr — sm</li>
+  </ol>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <h2 class="a-left" style="--d:.1s">Kvadrat + yarim doira</h2>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">Kvadrat tomoni 10 sm, yarim doira tashqarida.<br>$S$ va $P$? ($\pi \approx 3{,}14$)</p>
+      <p class="step">$S = 100 + \frac{1}{2} \cdot 3{,}14 \cdot 25 = 100 + 39{,}25$</p>
+      <p class="step ans">$S = 139{,}25$ $\text{sm}^2$</p>
+      <p class="step">$P = 3 \cdot 10 + \frac{1}{2} \cdot 3{,}14 \cdot 10 = 30 + 15{,}7$</p>
+      <p class="step ans">$P = 45{,}7$ sm</p>
+    </div>
+    <svg viewBox="0 0 360 300" style="max-height:340px">
+      <rect x="60" y="60" width="180" height="180" fill="var(--blue2)" fill-opacity=".4" class="a-fade" style="--d:.3s"/>
+      <path d="M240,60 A90 90 0 0 1 240,240 Z" fill="var(--red)" fill-opacity=".45" class="a-right" style="--d:.7s"/>
+      <path d="M240,60 L60,60 L60,240 L240,240 A90 90 0 0 0 240,60" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" pathLength="1" class="draw" style="--d:.3s"/>
+      <text x="150" y="275" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">10 sm</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <h2 class="a-left" style="--d:.1s">Yarim doira − uchburchak</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">$d = 20$ sm, uchburchak uchi — yoy tepasida.<br>Ko'k qism? ($\pi \approx 3{,}14$)</p>
+      <p class="step">Yarim doira: $\frac{1}{2} \cdot 3{,}14 \cdot 100 = 157$</p>
+      <p class="step">Uchburchak: $h = r = 10$; $\frac{1}{2} \cdot 20 \cdot 10 = 100$</p>
+      <p class="step ans">$157 - 100 = 57$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 340 200" style="max-height:300px">
+      <path d="M20,170 A150 150 0 0 1 320,170 Z" fill="var(--blue2)" fill-opacity=".5" stroke="var(--ink)" stroke-width="4" class="a-zoom" style="--d:.2s"/>
+      <polygon points="20,170 320,170 170,20" fill="var(--red)" fill-opacity=".55" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" class="a-pop" style="--d:.8s"/>
+      <line x1="170" y1="20" x2="170" y2="170" stroke="var(--yel)" stroke-width="3" stroke-dasharray="7 6" class="a-fade" style="--d:1.2s"/>
+      <text x="182" y="110" fill="var(--yel)" font-size="20" font-weight="800" class="a-pop" style="--d:1.4s">10</text>
+      <text x="170" y="195" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.4s">20 sm</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <h2 class="a-left" style="--d:.1s">Futbol maydoni + yarim doiralar</h2>
+  <div class="cols" style="grid-template-columns:1.35fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">90 m × 60 m, uchlarida $d = 60$ yarim doiralar.<br>$\pi \approx 3{,}14$</p>
+      <p class="step">$S = 90 \cdot 60 + 3{,}14 \cdot 30^2 = 5400 + 2826$</p>
+      <p class="step ans">$S = 8226$ $\text{m}^2$</p>
+      <p class="step">$P = 2 \cdot 90 + 3{,}14 \cdot 60 = 180 + 188{,}4$</p>
+      <p class="step ans">$P = 368{,}4$ m</p>
+    </div>
+    <svg viewBox="0 0 400 220" style="max-height:260px">
+      <rect x="110" y="40" width="180" height="120" fill="var(--grn)" fill-opacity=".35" class="a-fade" style="--d:.3s"/>
+      <path d="M110,40 A60 60 0 0 0 110,160 Z" fill="var(--red)" fill-opacity=".45" class="a-right" style="--d:.6s"/>
+      <path d="M290,40 A60 60 0 0 1 290,160 Z" fill="var(--red)" fill-opacity=".45" class="a-left" style="--d:.6s"/>
+      <path d="M110,40 L290,40 A60 60 0 0 1 290,160 L110,160 A60 60 0 0 1 110,40 Z" fill="none" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.2s"/>
+      <line x1="200" y1="40" x2="200" y2="160" stroke="var(--ink)" stroke-width="2" class="a-fade" style="--d:1s"/>
+      <circle cx="200" cy="100" r="20" fill="none" stroke="var(--ink)" stroke-width="2" class="a-fade" style="--d:1s"/>
+      <text x="200" y="195" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">90 m</text>
+      <text x="25" y="106" fill="var(--sky)" font-size="20" font-weight="800" class="a-pop" style="--d:1.3s">60</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 4</span>
+  <h2 class="a-left" style="--d:.1s">Ro'molcha</h2>
+  <div class="cols" style="grid-template-columns:1.35fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">Kvadrat 14 sm, har tomonda 2 ta yarim doira ($d = 7$).<br>$\pi \approx \frac{22}{7}$</p>
+      <p class="step">Kvadrat: $14 \cdot 14 = 196$</p>
+      <p class="step">8 yarim doira = 4 doira, $r = 3{,}5$</p>
+      <p class="step">$4 \cdot \frac{22}{7} \cdot 3{,}5^2 = 4 \cdot 38{,}5 = 154$</p>
+      <p class="step ans">$196 + 154 = 350$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 320 320" style="max-height:340px">
+      <path d="M62,62 A49 49 0 0 1 160,62 A49 49 0 0 1 258,62 A49 49 0 0 1 258,160 A49 49 0 0 1 258,258 A49 49 0 0 1 160,258 A49 49 0 0 1 62,258 A49 49 0 0 1 62,160 A49 49 0 0 1 62,62 Z" fill="var(--red)" fill-opacity=".35" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.3s"/>
+      <rect x="62" y="62" width="196" height="196" fill="var(--blue2)" fill-opacity=".35" stroke="var(--yel)" stroke-width="3" stroke-dasharray="8 6" class="a-fade" style="--d:1.3s"/>
+      <text x="160" y="170" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.6s">14 sm</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">Tomoni 6 sm kvadratga tashqaridan<br>yarim doira ($d = 6$) yopishtirildi.<br>Perimetr? ($\pi \approx 3{,}14$)</p>
+      <p class="step">$3 \cdot 6 + \frac{1}{2} \cdot 3{,}14 \cdot 6 = 18 + 9{,}42$</p>
+      <p class="step ans">$27{,}42$ sm</p>
+    </div>
+    <svg viewBox="0 0 360 300" style="max-height:320px">
+      <path d="M240,60 L60,60 L60,240 L240,240 A90 90 0 0 0 240,60" fill="var(--blue2)" fill-opacity=".3" stroke="var(--yel)" stroke-width="6" stroke-linejoin="round" pathLength="1" class="draw" style="--d:.4s"/>
+      <text x="150" y="160" fill="var(--yel)" font-size="60" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:1.4s">?</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">Radiusi 10 sm doiradan chorak<br>qismi kesib olindi. Qolgan qism yuzi?<br>($\pi \approx 3{,}14$)</p>
+      <p class="step">Doira: $3{,}14 \cdot 100 = 314$</p>
+      <p class="step">Qolgani $\frac{3}{4}$: $314 \cdot 3 : 4$</p>
+      <p class="step ans">$235{,}5$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 300 300" style="max-height:320px">
+      <path d="M150,150 L270,150 A120 120 0 1 1 150,30 Z" fill="var(--blue2)" fill-opacity=".5" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" class="a-spin" style="--d:.3s"/>
+      <path d="M150,150 L150,30 A120 120 0 0 1 270,150 Z" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="8 6" class="a-fade wiggle" style="--d:1s"/>
+      <circle cx="150" cy="150" r="5" fill="var(--ink)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">Halqa: $R = 4$ sm, $r = 2$ sm.<br>Yuzi? ($\pi \approx 3{,}14$)</p>
+      <p class="step">$R^2 - r^2 = 16 - 4 = 12$</p>
+      <p class="step ans">$3{,}14 \cdot 12 = 37{,}68$ $\text{sm}^2$</p>
+      <p class="step mut">$\pi (4 - 2)^2 = 12{,}56$ emas!</p>
+    </div>
+    <svg viewBox="0 0 300 300" style="max-height:320px">
+      <path d="M150,30 A120 120 0 1 1 149.99,30 Z M150,90 A60 60 0 1 0 150.01,90 Z" fill="var(--grn)" fill-opacity=".5" fill-rule="evenodd" stroke="var(--ink)" stroke-width="3" class="a-zoom pulse" style="--d:.3s"/>
+      <circle cx="150" cy="150" r="5" fill="var(--ink)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 4</span>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">To'g'ri to'rtburchak 10 × 4 sm.<br>Ikki pastki burchagidan $r = 4$<br>chorak doiralar kesildi. Qolgani?</p>
+      <p class="step">$40 - 2 \cdot \frac{1}{4} \cdot 3{,}14 \cdot 16 = 40 - 25{,}12$</p>
+      <p class="step ans">$14{,}88$ $\text{sm}^2$</p>
+    </div>
+    <svg viewBox="0 0 400 200" style="max-height:240px">
+      <rect x="50" y="40" width="300" height="120" fill="var(--blue2)" fill-opacity=".45" stroke="var(--ink)" stroke-width="4" class="a-zoom" style="--d:.2s"/>
+      <path d="M50,160 L170,160 A120 120 0 0 0 50,40 Z" fill="var(--red)" fill-opacity=".55" stroke="var(--ink)" stroke-width="3" class="a-right" style="--d:.7s"/>
+      <path d="M350,160 L350,40 A120 120 0 0 0 230,160 Z" fill="var(--red)" fill-opacity=".55" stroke="var(--ink)" stroke-width="3" class="a-left" style="--d:.9s"/>
+      <text x="200" y="190" fill="var(--sky)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">10 sm</text>
+      <text x="368" y="106" fill="var(--sky)" font-size="20" font-weight="800" class="a-pop" style="--d:1.2s">4</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">Yuz: bo'laklarni <mark>qo'shamiz</mark> yoki kesilganini <mark>ayiramiz</mark></li>
+    <li class="step">2 yarim doira = 1 doira; 4 chorak = 1 doira</li>
+    <li class="step">Perimetr — faqat tashqi chegara</li>
+    <li class="step">Yarim yoy $\pi r$, chorak yoy $\frac{1}{2}\pi r$</li>
+    <li class="step">Halqa: $\pi (R^2 - r^2)$</li>
+    <li class="step">$\pi$ shartda beriladi: $3{,}14$, $\frac{22}{7}$ yoki harf</li>
+  </ul>
+</section>
+
+<!-- 31 -->
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:.2s"><b>Vazifa</b>Uyga vazifada <mark>40 ta masala</mark> — saytdagi "Uyga vazifa" bo'limida yoki PDF'da. 70% ini to'g'ri yechsangiz, test ochiladi.</div>
+  <div class="card fact a-up" style="--d:.5s;margin-top:18px"><b>Test</b>Testdan <mark>90%</mark> olsangiz — keyingi dars ochiladi!</div>
+  <p class="mut a-fade" style="--d:.9s;margin-top:18px">Nazariya → sinf ishi → uyga vazifa → test.<br>O'nli kasrni vergul bilan: 21,5. $\pi$ shartda aytilgan qiymatda.</p>
+</section>
+
+<!-- 32 -->
+<section class="slide end">
+  <svg viewBox="0 0 300 300" style="max-height:240px">
+    <path d="M150,150 L270,150 A120 120 0 0 0 150,30 Z" fill="var(--yel)" fill-opacity=".5" class="a-pop" style="--d:.9s"/>
+    <path d="M150,150 L150,30 A120 120 0 0 0 30,150 Z" fill="var(--red)" fill-opacity=".45" class="a-pop" style="--d:1.1s"/>
+    <path d="M150,150 L30,150 A120 120 0 0 0 150,270 Z" fill="var(--grn)" fill-opacity=".45" class="a-pop" style="--d:1.3s"/>
+    <path d="M150,150 L150,270 A120 120 0 0 0 270,150 Z" fill="var(--blue2)" fill-opacity=".5" class="a-pop" style="--d:1.5s"/>
+    <circle cx="150" cy="150" r="120" fill="none" stroke="var(--ink)" stroke-width="5" pathLength="1" class="draw" style="--d:.2s"/>
+    <circle cx="150" cy="150" r="7" fill="var(--ink)" class="pulse"/>
+  </svg>
+  <h2 class="a-up" style="--d:1.6s">Barakalla! Bo'laklab hisoblashni o'rgandingiz</h2>
+  <p class="mut a-fade" style="--d:2s">Keyingi dars: kuboid va kubning qirrasini topish</p>
+</section>
+
+</main>
+</body>
+</html>
