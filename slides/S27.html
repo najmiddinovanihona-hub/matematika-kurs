@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27-dars — Doiraviy diagramma tuzish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<style>
+.slide .sec{opacity:0;transform-box:view-box}
+.slide.on .sec{animation:secIn .8s cubic-bezier(.3,1.35,.5,1) var(--d,0s) both}
+@keyframes secIn{from{opacity:0;transform:scale(.15) rotate(-30deg)}to{opacity:1;transform:none}}
+.slide .sweep{stroke-dasharray:100 100;stroke-dashoffset:100}
+.slide.on .sweep{animation:sweep 3s linear var(--d,0s) forwards}
+@keyframes sweep{to{stroke-dashoffset:0}}
+.slide .arm{transform-box:view-box}
+.slide.on .arm360{animation:arm360 3s linear var(--d,0s) both}
+@keyframes arm360{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.slide.on .arm135{animation:arm135 2.2s ease-in-out var(--d,0s) both}
+@keyframes arm135{from{transform:rotate(0deg)}to{transform:rotate(135deg)}}
+.slide.on .arm270{animation:arm270 2.2s ease-in-out var(--d,0s) both}
+@keyframes arm270{from{transform:rotate(135deg)}to{transform:rotate(270deg)}}
+.slide.on .tick{animation:arm360 6s linear var(--d,0s) infinite}
+.slide.on .tickfast{animation:arm360 1.5s linear var(--d,0s) infinite}
+.slide .grow{transform-box:fill-box;transform-origin:50% 100%}
+.slide.on .grow{animation:growY .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+@keyframes growY{from{transform:scaleY(0)}to{transform:none}}
+.slide.on .blink{animation:blink 1.2s ease-in-out var(--d,0s) infinite}
+@keyframes blink{0%,100%{opacity:.15}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.slide .sweep{stroke-dashoffset:0}}
+@media print{.slide .sec,.slide .sweep{opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <div>
+      <span class="kicker a-down">5-bosqich · 27-dars</span>
+      <h1 class="a-up" style="--d:0.2s">Doiraviy diagramma tuzish</h1>
+      <p class="mut a-fade" style="--d:0.7s">Butunni bo'laklarga ajratamiz: son → ulush → foiz → gradus.</p>
+      <div class="row" style="gap:14px;margin-top:10px">
+        <span class="chip a-pop" style="--d:1s">1</span><span class="chip g a-pop" style="--d:1.2s">100%</span><span class="chip r a-pop" style="--d:1.4s">360°</span>
+      </div>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:420px">
+<path d="M200 200 L200 30 A170 170 0 0 1 320.21 320.21 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L320.21 320.21 A170 170 0 0 1 79.79 320.21 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.7s"/>
+<path d="M200 200 L79.79 320.21 A170 170 0 0 1 48.53 122.82 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1s"/>
+<path d="M200 200 L48.53 122.82 A170 170 0 0 1 200 30 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.3s"/>
+<text x="294.24" y="170.07" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.7s">37,5%</text>
+<text x="200" y="311.1" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.85s">25%</text>
+<text x="99.26" y="225.06" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2s">20%</text>
+<text x="146.71" y="120.03" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.15s">17,5%</text>
+
+      <g class="a-pop" style="--d:2.4s"><circle cx="200" cy="200" r="10" fill="var(--ink)" class="pulse"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Doiraviy diagramma va sektor nima</li>
+    <li class="step">Butun doira: $1 = 100\% = 360^\circ$</li>
+    <li class="step">Sondan ulush, foiz va burchakka o'tish</li>
+    <li class="step">Transportir bilan diagramma chizish</li>
+    <li class="step">Tekshirish, yaxlitlash va diagramma tanlash</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq: sutkangiz bitta rasmda</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.3s">Sutkada <mark>24 soat</mark> bor.</p>
+      <p class="q a-up" style="--d:0.6s">Uyqu, maktab, o'yinni<br>bitta doirada qanday ko'rsatamiz?</p>
+      <p class="step">Har bir ish — doiraning bir bo'lagi.</p>
+      <p class="step mut">Lekin 9 soatlik uyqu bo'lagi<br>necha gradus bo'ladi?</p>
+      <p class="step hl">Javobni dars davomida topamiz!</p>
+    </div>
+    <svg viewBox="0 0 400 400" class="a-zoom" style="--d:0.2s;max-height:400px">
+      <circle cx="200" cy="200" r="160" fill="var(--bg2)" stroke="var(--sky)" stroke-width="5"/>
+      <line x1="200" y1="44" x2="200" y2="66" stroke="var(--mut)" stroke-width="4"/><line x1="240.38" y1="49.32" x2="237.79" y2="58.97" stroke="var(--mut)" stroke-width="2"/><line x1="278" y1="64.9" x2="273" y2="73.56" stroke="var(--mut)" stroke-width="2"/><line x1="310.31" y1="89.69" x2="303.24" y2="96.76" stroke="var(--mut)" stroke-width="2"/><line x1="335.1" y1="122" x2="326.44" y2="127" stroke="var(--mut)" stroke-width="2"/><line x1="350.68" y1="159.62" x2="341.03" y2="162.21" stroke="var(--mut)" stroke-width="2"/><line x1="356" y1="200" x2="334" y2="200" stroke="var(--mut)" stroke-width="4"/><line x1="350.68" y1="240.38" x2="341.03" y2="237.79" stroke="var(--mut)" stroke-width="2"/><line x1="335.1" y1="278" x2="326.44" y2="273" stroke="var(--mut)" stroke-width="2"/><line x1="310.31" y1="310.31" x2="303.24" y2="303.24" stroke="var(--mut)" stroke-width="2"/><line x1="278" y1="335.1" x2="273" y2="326.44" stroke="var(--mut)" stroke-width="2"/><line x1="240.38" y1="350.68" x2="237.79" y2="341.03" stroke="var(--mut)" stroke-width="2"/><line x1="200" y1="356" x2="200" y2="334" stroke="var(--mut)" stroke-width="4"/><line x1="159.62" y1="350.68" x2="162.21" y2="341.03" stroke="var(--mut)" stroke-width="2"/><line x1="122" y1="335.1" x2="127" y2="326.44" stroke="var(--mut)" stroke-width="2"/><line x1="89.69" y1="310.31" x2="96.76" y2="303.24" stroke="var(--mut)" stroke-width="2"/><line x1="64.9" y1="278" x2="73.56" y2="273" stroke="var(--mut)" stroke-width="2"/><line x1="49.32" y1="240.38" x2="58.97" y2="237.79" stroke="var(--mut)" stroke-width="2"/><line x1="44" y1="200" x2="66" y2="200" stroke="var(--mut)" stroke-width="4"/><line x1="49.32" y1="159.62" x2="58.97" y2="162.21" stroke="var(--mut)" stroke-width="2"/><line x1="64.9" y1="122" x2="73.56" y2="127" stroke="var(--mut)" stroke-width="2"/><line x1="89.69" y1="89.69" x2="96.76" y2="96.76" stroke="var(--mut)" stroke-width="2"/><line x1="122" y1="64.9" x2="127" y2="73.56" stroke="var(--mut)" stroke-width="2"/><line x1="159.62" y1="49.32" x2="162.21" y2="58.97" stroke="var(--mut)" stroke-width="2"/>
+      <text x="200" y="97" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle">0</text><text x="312" y="209" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle">6</text><text x="200" y="321" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle">12</text><text x="88" y="209" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle">18</text>
+      <line x1="200" y1="200" x2="200" y2="80" stroke="var(--yel)" stroke-width="6" stroke-linecap="round" class="arm tick" style="transform-origin:200px 200px"/>
+      <line x1="200" y1="200" x2="200" y2="115" stroke="var(--red)" stroke-width="8" stroke-linecap="round" class="arm tickfast" style="transform-origin:200px 200px"/>
+      <circle cx="200" cy="200" r="10" fill="var(--ink)"/>
+      <g class="a-pop" style="--d:1s"><text x="350" y="40" fill="var(--yel)" font-size="44" font-weight="900" text-anchor="middle" class="pulse">?</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2 class="a-left">Eslang: ustunli diagramma</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.2fr">
+    <div>
+      <p class="a-up" style="--d:0.2s">Mahmud akaning oylik daromadi<br><span class="mut">(ming so'mda)</span></p>
+      <p class="step">Ustun — <b>"nechta? qancha?"</b> degan savolga javob</p>
+      <p class="step">Jami: $710 + 1420 + 500 + 3870 = 6500$ ming</p>
+      <p class="step hl">"Tufli butunning qancha qismi?" —<br>buni doira yaxshiroq ko'rsatadi!</p>
+    </div>
+    <svg viewBox="0 0 560 350" style="max-height:380px">
+      <line x1="50" y1="300" x2="540" y2="300" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:0.2s"/>
+      <line x1="50" y1="300" x2="50" y2="20" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:0.2s"/>
+      <rect x="70" y="253.85" width="70" height="46.15" rx="6" fill="var(--blue2)" class="grow" style="--d:0.5s"/><text x="105" y="243.85" fill="var(--ink)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">710</text><text x="105" y="330" fill="var(--mut)" font-size="19" text-anchor="middle">Shippak</text><rect x="190" y="207.7" width="70" height="92.3" rx="6" fill="var(--red)" class="grow" style="--d:0.8s"/><text x="225" y="197.7" fill="var(--ink)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.3s">1420</text><text x="225" y="330" fill="var(--mut)" font-size="19" text-anchor="middle">Krossovka</text><rect x="310" y="267.5" width="70" height="32.5" rx="6" fill="var(--yel)" class="grow" style="--d:1.1s"/><text x="345" y="257.5" fill="var(--ink)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.6s">500</text><text x="345" y="330" fill="var(--mut)" font-size="19" text-anchor="middle">Butsa</text><rect x="430" y="48.45" width="70" height="251.55" rx="6" fill="var(--grn)" class="grow" style="--d:1.4s"/><text x="465" y="38.45" fill="var(--ink)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.9s">3870</text><text x="465" y="330" fill="var(--mut)" font-size="19" text-anchor="middle">Tufli</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2 class="a-left">Doiraviy diagramma nima?</h2>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>Doira — <b>butun</b>, uning <b>sektorlari</b> — qismlar. Sektor — ikki radius va yoy bilan chegaralangan "pirog bo'lagi".</div>
+      <p class="step" style="margin-top:14px">40 o'quvchi: sariq 15, yashil 15, ko'k 10</p>
+      <p class="step">Sariq va yashil — <b>teng</b> sektorlar</p>
+      <p class="step">Ko'k — doiraning <mark>choragi</mark></p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+<path d="M200 200 L200 30 A170 170 0 0 1 320.21 320.21 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.5s"/>
+<path d="M200 200 L320.21 320.21 A170 170 0 0 1 30 200 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.95s"/>
+<path d="M200 200 L30 200 A170 170 0 0 1 200 30 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.4s"/>
+<text x="294.24" y="156.37" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.95s">Sariq<tspan x="294.24" dy="26">15</tspan></text>
+<text x="160.97" y="289.64" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.1s">Yashil<tspan x="160.97" dy="26">15</tspan></text>
+<text x="127.88" y="123.28" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.25s">Ko'k<tspan x="127.88" dy="26">10</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2 class="a-left">Butun doira: $1 = 100\% = 360^\circ$</h2>
+  <div class="cols">
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+      <circle cx="200" cy="200" r="165" fill="none" stroke="var(--line)" stroke-width="4"/>
+      <circle cx="200" cy="200" r="82.5" fill="none" stroke="var(--blue2)" stroke-width="165" pathLength="100" class="sweep" transform="rotate(-90 200 200)" style="--d:0.4s"/>
+      <line x1="200" y1="200" x2="200" y2="35" stroke="var(--yel)" stroke-width="6" stroke-linecap="round" class="arm arm360" style="transform-origin:200px 200px;--d:0.4s"/>
+      <circle cx="200" cy="200" r="9" fill="var(--ink)"/>
+      <text x="290" y="130" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.15s">90°</text>
+      <text x="290" y="290" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.9s">180°</text>
+      <text x="110" y="290" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.65s">270°</text>
+      <text x="110" y="130" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3.4s">360°</text>
+    </svg>
+    <div>
+      <p class="step">Yarim doira: $\frac{1}{2} = 50\% = 180^\circ$</p>
+      <p class="step">Chorak: $\frac{1}{4} = 25\% = 90^\circ$</p>
+      <div class="card rule step"><b>Qoida</b>burchak = ulush $\cdot\ 360^\circ$<br>$1\% = 360^\circ : 100 = 3{,}6^\circ$</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2 class="a-left">Yod oling: ulush — foiz — burchak</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <table class="t a-up" style="--d:0.2s">
+      <tr><th>Ulush</th><th>Foiz</th><th>Burchak</th></tr>
+      <tr class="step"><td>$\frac{1}{2}$</td><td>$50\%$</td><td>$180^\circ$</td></tr>
+      <tr class="step"><td>$\frac{1}{3}$</td><td>$\approx 33{,}3\%$</td><td>$120^\circ$</td></tr>
+      <tr class="step"><td>$\frac{1}{4}$</td><td>$25\%$</td><td>$90^\circ$</td></tr>
+      <tr class="step"><td>$\frac{1}{5}$</td><td>$20\%$</td><td>$72^\circ$</td></tr>
+      <tr class="step"><td>$\frac{1}{8}$</td><td>$12{,}5\%$</td><td>$45^\circ$</td></tr>
+      <tr class="step"><td>$\frac{1}{10}$</td><td>$10\%$</td><td>$36^\circ$</td></tr>
+    </table>
+    <div class="card fact a-up" style="--d:0.5s"><b>Qiziq</b>360 ning <mark>24 ta</mark> bo'luvchisi bor: 2, 3, 4, 5, 6, 8, 9, 10, 12, ...<br>Shuning uchun burchaklar ko'pincha butun chiqadi.</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2 class="a-left">1-misol: ulushlar bilan</h2>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">Tortlar: $\frac{1}{4}$ qulupnayli, $\frac{1}{4}$ shokoladli,<br>$\frac{1}{2}$ ananasli. Burchaklar?</p>
+      <p class="step">Tekshiruv: $\frac{1}{4} + \frac{1}{4} + \frac{1}{2} = 1$ ✓</p>
+      <p class="step">$\frac{1}{4} \cdot 360^\circ = 90^\circ$ (ikkitasi)</p>
+      <p class="step">$\frac{1}{2} \cdot 360^\circ = 180^\circ$</p>
+      <p class="ans step">$90^\circ + 90^\circ + 180^\circ = 360^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+<path d="M200 200 L200 30 A170 170 0 0 1 370 200 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L370 200 A170 170 0 0 1 200 370 Z" fill="var(--mut)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.9s"/>
+<path d="M200 200 L200 370 A170 170 0 0 1 200 30 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.4s"/>
+<text x="272.12" y="123.58" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2s">Qulupnay<tspan x="272.12" dy="24">1/4</tspan></text>
+<text x="272.12" y="267.82" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.15s">Shokolad<tspan x="272.12" dy="24">1/4</tspan></text>
+<text x="98" y="195.1" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.3s">Ananas<tspan x="98" dy="28">1/2</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2 class="a-left">2-misol: "qolgan qism"</h2>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">Tugmalar: $\frac{1}{3}$ qizil, $\frac{1}{6}$ yashil,<br>qolgani oq. Oq sektor necha gradus?</p>
+      <p class="step">Oq: $1 - \frac{1}{3} - \frac{1}{6} = \frac{6 - 2 - 1}{6} = \frac{1}{2}$</p>
+      <p class="step">$\frac{1}{2} \cdot 360^\circ = 180^\circ$</p>
+      <p class="step">Qizil $120^\circ$, yashil $60^\circ$</p>
+      <p class="ans step">Javob: $180^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+<path d="M200 200 L200 30 A170 170 0 0 1 347.22 285 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L347.22 285 A170 170 0 0 1 200 370 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.9s"/>
+<path d="M200 200 L200 370 A170 170 0 0 1 200 30 Z" fill="var(--sky)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.4s"/>
+<text x="288.33" y="144.4" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2s">Qizil<tspan x="288.33" dy="26">120°</tspan></text>
+<text x="251" y="284.33" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.15s">Yashil<tspan x="251" dy="22">60°</tspan></text>
+<text x="98" y="195.4" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.3s">Oq<tspan x="98" dy="26">180°</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2 class="a-left">To'rt qadamli reja</h2>
+  <svg viewBox="0 0 1140 170" style="max-height:170px"><g class="a-pop" style="--d:0.3s"><rect x="20" y="30" width="230" height="120" rx="20" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><text x="135" y="78" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">Jami</text><text x="135" y="122" fill="var(--ink)" font-size="26" font-weight="700" text-anchor="middle">40</text></g><line x1="256" y1="90" x2="296" y2="90" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:0.6s"/><polygon points="300,90 286,82 286,98" fill="var(--yel)" class="a-pop" style="--d:0.9s"/><g class="a-pop" style="--d:0.9s"><rect x="305" y="30" width="230" height="120" rx="20" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2"/><text x="420" y="78" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">Ulush</text><text x="420" y="122" fill="var(--ink)" font-size="26" font-weight="700" text-anchor="middle">15/40 = 3/8</text></g><line x1="541" y1="90" x2="581" y2="90" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:1.2s"/><polygon points="585,90 571,82 571,98" fill="var(--yel)" class="a-pop" style="--d:1.5s"/><g class="a-pop" style="--d:1.5s"><rect x="590" y="30" width="230" height="120" rx="20" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><text x="705" y="78" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">Foiz</text><text x="705" y="122" fill="var(--ink)" font-size="26" font-weight="700" text-anchor="middle">37,5%</text></g><line x1="826" y1="90" x2="866" y2="90" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:1.8s"/><polygon points="870,90 856,82 856,98" fill="var(--yel)" class="a-pop" style="--d:2.1s"/><g class="a-pop" style="--d:2.1s"><rect x="875" y="30" width="230" height="120" rx="20" fill="var(--grn)" stroke="var(--ink)" stroke-width="2"/><text x="990" y="78" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">Burchak</text><text x="990" y="122" fill="var(--ink)" font-size="26" font-weight="700" text-anchor="middle">135°</text></g></svg>
+  <ol style="margin-top:10px">
+    <li class="step">Jamini toping</li>
+    <li class="step">Ulush $= \dfrac{\text{guruh soni}}{\text{jami}}$, foiz $=$ ulush $\cdot\ 100\%$</li>
+    <li class="step">Burchak $=$ ulush $\cdot\ 360^\circ$</li>
+    <li class="step">Yig'indi $360^\circ$ mi? Keyin chizing va nomlang</li>
+  </ol>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2 class="a-left">3-misol: konsert zali</h2>
+  <p class="q a-up" style="--d:0.2s">60 katta yoshli, 40 o'g'il bola, 60 qiz. Jami $160$.</p>
+  <table class="t a-up" style="--d:0.4s;margin-top:8px">
+    <tr><th></th><th>Kattalar</th><th>O'g'il bolalar</th><th>Qizlar</th><th>Jami</th></tr>
+    <tr><td>Soni</td><td>60</td><td>40</td><td>60</td><td>160</td></tr>
+    <tr class="step"><td>Ulush</td><td>$\frac{60}{160} = \frac{3}{8}$</td><td>$\frac{40}{160} = \frac{1}{4}$</td><td>$\frac{3}{8}$</td><td>1</td></tr>
+    <tr class="step"><td>Foiz</td><td>$37{,}5\%$</td><td>$25\%$</td><td>$37{,}5\%$</td><td>$100\%$</td></tr>
+    <tr class="step"><td>Burchak</td><td>$135^\circ$</td><td>$90^\circ$</td><td>$135^\circ$</td><td>$360^\circ$</td></tr>
+  </table>
+  <p class="step mut" style="margin-top:12px">"Jami" ustuni — o'zingizni tekshirish uchun!</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2 class="a-left">Bitta ma'lumot — uch xil yozuv</h2>
+  <svg viewBox="0 0 1140 380" style="max-height:400px">
+<path d="M180 175 L180 25 A150 150 0 0 1 286.07 281.07 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:180px 175px;--d:0.3s"/>
+<path d="M180 175 L286.07 281.07 A150 150 0 0 1 73.93 281.07 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:180px 175px;--d:0.55s"/>
+<path d="M180 175 L73.93 281.07 A150 150 0 0 1 180 25 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:180px 175px;--d:0.8s"/>
+<text x="263.15" y="150.36" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.15s">60</text>
+<text x="180" y="274.8" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.3s">40</text>
+<text x="96.85" y="150.36" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.45s">60</text>
+
+<path d="M570 175 L570 25 A150 150 0 0 1 676.07 281.07 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:570px 175px;--d:1.3s"/>
+<path d="M570 175 L676.07 281.07 A150 150 0 0 1 463.93 281.07 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:570px 175px;--d:1.55s"/>
+<path d="M570 175 L463.93 281.07 A150 150 0 0 1 570 25 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:570px 175px;--d:1.8s"/>
+<text x="653.15" y="150.36" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.15s">3/8</text>
+<text x="570" y="274.8" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.3s">1/4</text>
+<text x="486.85" y="150.36" font-size="28" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.45s">3/8</text>
+
+<path d="M960 175 L960 25 A150 150 0 0 1 1066.07 281.07 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:960px 175px;--d:2.3s"/>
+<path d="M960 175 L1066.07 281.07 A150 150 0 0 1 853.93 281.07 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:960px 175px;--d:2.55s"/>
+<path d="M960 175 L853.93 281.07 A150 150 0 0 1 960 25 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:960px 175px;--d:2.8s"/>
+<text x="1043.15" y="149.66" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3.15s">37,5%</text>
+<text x="960" y="274.1" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3.3s">25%</text>
+<text x="876.85" y="149.66" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3.45s">37,5%</text>
+
+    <text x="180" y="365" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.8s">sonlar</text>
+    <text x="570" y="365" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle" class="a-up" style="--d:1.8s">kasrlar</text>
+    <text x="960" y="365" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle" class="a-up" style="--d:2.8s">foizlar</text>
+  </svg>
+  <p class="step center" style="flex:0">Ko'k — kattalar, qizil — o'g'il bolalar, yashil — qizlar. Sektorlar bir xil!</p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xato</h2>
+  <div class="cols">
+    <div>
+      <div class="card rule a-up" style="--d:0.2s"><b>Xato</b><span class="rd">✗</span> "60 kishi — demak $60^\circ$"<br>$60^\circ + 40^\circ + 60^\circ = 160^\circ$ — doira to'lmadi!</div>
+      <div class="card fact step" style="margin-top:16px"><b>To'g'ri</b><span class="gr">✓</span> $\frac{60}{160} \cdot 360^\circ = 135^\circ$<br>Avval ulush, keyin $\cdot\ 360^\circ$</div>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+      <circle cx="200" cy="200" r="170" fill="none" stroke="var(--red)" stroke-width="4" stroke-dasharray="12 10" class="blink" style="--d:2s"/>
+<path d="M200 200 L200 30 A170 170 0 0 1 347.22 115 Z" fill="var(--blue2)" stroke="none" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L347.22 115 A170 170 0 0 1 367.42 229.52 Z" fill="var(--red)" stroke="none" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.8s"/>
+<path d="M200 200 L367.42 229.52 A170 170 0 0 1 258.14 359.75 Z" fill="var(--grn)" stroke="none" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.2s"/>
+<path d="M200 200 L258.14 359.75 A170 170 0 1 1 200 30 Z" fill="none" stroke="none" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.6s"/>
+<text x="251" y="119.37" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.1s">60°</text>
+<text x="300.45" y="189.29" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.25s">40°</text>
+<text x="278.14" y="273.26" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.4s">60°</text>
+
+      <text x="140" y="270" fill="var(--red)" font-size="64" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">?</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 class="a-left">Foizdan gradusga: $\cdot\ 3{,}6^\circ$</h2>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">Kamola: 40% — ovqat, 20% — transport,<br>qolgani ishlatilmadi.</p>
+      <p class="step">Qolgan: $100\% - 40\% - 20\% = 40\%$</p>
+      <p class="step">$40 \cdot 3{,}6^\circ = 144^\circ$</p>
+      <p class="step">$20 \cdot 3{,}6^\circ = 72^\circ$</p>
+      <p class="ans step">$144^\circ + 72^\circ + 144^\circ = 360^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+<path d="M200 200 L200 30 A170 170 0 0 1 299.92 337.53 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L299.92 337.53 A170 170 0 0 1 100.08 337.53 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.9s"/>
+<path d="M200 200 L100.08 337.53 A170 170 0 0 1 200 30 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.4s"/>
+<text x="297.01" y="163.88" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2s">Ovqat<tspan x="297.01" dy="26">40%</tspan></text>
+<text x="200" y="298" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.15s">Transport<tspan x="200" dy="22">20%</tspan></text>
+<text x="102.99" y="163.88" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.3s">Qolgan<tspan x="102.99" dy="26">40%</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2 class="a-left">Transportir bilan chizamiz</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.05fr">
+    <ol>
+      <li class="step">Doira va markaz O</li>
+      <li class="step">Tepaga radius OA</li>
+      <li class="step">Transportir: markazi O da, noli OA da</li>
+      <li class="step">$135^\circ$ ni belgilab, radius o'tkazing</li>
+      <li class="step">Keyingi sektor — <b>yangi radiusdan</b></li>
+    </ol>
+    <svg viewBox="0 0 420 430" style="max-height:410px">
+      <circle cx="200" cy="210" r="140" fill="var(--bg2)" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:0.2s"/>
+      <g class="a-right" style="--d:1.2s"><path d="M200 40 A170 170 0 0 1 200 380" fill="var(--sky)" fill-opacity="0.12" stroke="var(--sky)" stroke-width="2"/><line x1="200" y1="40" x2="200" y2="58" stroke="var(--sky)" stroke-width="2"/><text x="200" y="30" fill="var(--sky)" font-size="16" font-weight="700" text-anchor="middle">0</text><line x1="229.52" y1="42.58" x2="227.78" y2="52.43" stroke="var(--sky)" stroke-width="2"/><line x1="258.14" y1="50.25" x2="254.72" y2="59.65" stroke="var(--sky)" stroke-width="2"/><line x1="285" y1="62.78" x2="276" y2="78.36" stroke="var(--sky)" stroke-width="2"/><text x="293" y="54.92" fill="var(--sky)" font-size="16" font-weight="700" text-anchor="middle">30</text><line x1="309.27" y1="79.77" x2="302.85" y2="87.43" stroke="var(--sky)" stroke-width="2"/><line x1="330.23" y1="100.73" x2="322.57" y2="107.15" stroke="var(--sky)" stroke-width="2"/><line x1="347.22" y1="125" x2="331.64" y2="134" stroke="var(--sky)" stroke-width="2"/><text x="361.08" y="123" fill="var(--sky)" font-size="16" font-weight="700" text-anchor="middle">60</text><line x1="359.75" y1="151.86" x2="350.35" y2="155.28" stroke="var(--sky)" stroke-width="2"/><line x1="367.42" y1="180.48" x2="357.57" y2="182.22" stroke="var(--sky)" stroke-width="2"/><line x1="370" y1="210" x2="352" y2="210" stroke="var(--sky)" stroke-width="2"/><text x="386" y="216" fill="var(--sky)" font-size="16" font-weight="700" text-anchor="middle">90</text><line x1="367.42" y1="239.52" x2="357.57" y2="237.78" stroke="var(--sky)" stroke-width="2"/><line x1="359.75" y1="268.14" x2="350.35" y2="264.72" stroke="var(--sky)" stroke-width="2"/><line x1="347.22" y1="295" x2="331.64" y2="286" stroke="var(--sky)" stroke-width="2"/><text x="361.08" y="309" fill="var(--sky)" font-size="16" font-weight="700" text-anchor="middle">120</text><line x1="330.23" y1="319.27" x2="322.57" y2="312.85" stroke="var(--sky)" stroke-width="2"/><line x1="309.27" y1="340.23" x2="302.85" y2="332.57" stroke="var(--sky)" stroke-width="2"/><line x1="285" y1="357.22" x2="276" y2="341.64" stroke="var(--sky)" stroke-width="2"/><text x="293" y="377.08" fill="var(--sky)" font-size="16" font-weight="700" text-anchor="middle">150</text><line x1="258.14" y1="369.75" x2="254.72" y2="360.35" stroke="var(--sky)" stroke-width="2"/><line x1="229.52" y1="377.42" x2="227.78" y2="367.57" stroke="var(--sky)" stroke-width="2"/><line x1="200" y1="380" x2="200" y2="362" stroke="var(--sky)" stroke-width="2"/><text x="200" y="402" fill="var(--sky)" font-size="16" font-weight="700" text-anchor="middle">180</text></g>
+      <path d="M200 210 L200 70 A140 140 0 0 1 298.99 308.99 Z" fill="var(--yel)" fill-opacity="0.85" class="a-fade" style="--d:4.2s"/>
+      <line x1="200" y1="210" x2="200" y2="70" stroke="var(--ink)" stroke-width="5"/>
+      <line x1="200" y1="210" x2="200" y2="70" stroke="var(--red)" stroke-width="5" stroke-linecap="round" class="arm arm135" style="transform-origin:200px 210px;--d:2s"/>
+      <path d="M200 170 A40 40 0 0 1 228.28 238.28" fill="none" stroke="var(--red)" stroke-width="4" pathLength="1" class="draw" style="--d:2s"/>
+      <text x="248.04" y="198.1" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:4.4s">135°</text>
+      <circle cx="200" cy="210" r="7" fill="var(--ink)"/>
+      <text x="174" y="218" fill="var(--ink)" font-size="22" font-weight="900">O</text>
+      <text x="174" y="74" fill="var(--ink)" font-size="22" font-weight="900">A</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2 class="a-left">Sektorlar ketma-ket quriladi</h2>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <p class="a-up" style="--d:0.2s">Futbolkalar: $135^\circ$, $135^\circ$, $90^\circ$</p>
+      <p class="step">Sariq: OA dan $135^\circ$</p>
+      <p class="step">Yashil: <b>yangi radiusdan</b> yana $135^\circ$</p>
+      <p class="step">Ko'k: qolgan qism — o'lchab tekshiring: $90^\circ$ ✓</p>
+      <div class="card tip step"><b>Maslahat</b>$180^\circ$ dan katta burchak: $216^\circ = 180^\circ + 36^\circ$</div>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+      <circle cx="200" cy="200" r="160" fill="var(--bg2)" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M200 200 L200 40 A160 160 0 0 1 313.14 313.14 Z" fill="var(--yel)" class="a-fade" style="--d:2.2s"/>
+      <path d="M200 200 L313.14 313.14 A160 160 0 0 1 40 200 Z" fill="var(--grn)" class="a-fade" style="--d:4.6s"/>
+      <path d="M200 200 L40 200 A160 160 0 0 1 200 40 Z" fill="var(--blue2)" class="a-fade" style="--d:5.4s"/>
+      <line x1="200" y1="200" x2="200" y2="40" stroke="var(--ink)" stroke-width="4"/>
+      <line x1="200" y1="200" x2="200" y2="40" stroke="var(--red)" stroke-width="5" stroke-linecap="round" class="arm arm135" style="transform-origin:200px 200px;--d:0.3s"/>
+      <g class="a-fade" style="--d:2.4s"><line x1="200" y1="200" x2="200" y2="40" stroke="var(--red)" stroke-width="5" stroke-linecap="round" class="arm arm270" style="transform-origin:200px 200px;--d:2.6s"/></g>
+      <text x="288.69" y="172.26" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.4s">135°</text><text x="163.26" y="297.69" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:4.8s">135°</text><text x="132.12" y="141.12" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:5.6s">90°</text>
+      <circle cx="200" cy="200" r="7" fill="var(--ink)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2 class="a-left">Qaysi diagramma to'g'ri?</h2>
+  <p class="a-up" style="--d:0.1s">40 o'quvchi: olma 10, banan 8, apelsin 14, nok 8. Bir o'quvchi $= 9^\circ$.</p>
+  <svg viewBox="0 0 1140 330" style="max-height:330px">
+<path d="M190 160 L190 40 A120 120 0 0 1 310 160 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:190px 160px;--d:0.3s"/>
+<path d="M190 160 L310 160 A120 120 0 0 1 190 280 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:190px 160px;--d:0.5s"/>
+<path d="M190 160 L190 280 A120 120 0 0 1 70 160 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:190px 160px;--d:0.7s"/>
+<path d="M190 160 L70 160 A120 120 0 0 1 190 40 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:190px 160px;--d:0.9s"/>
+<text x="240.91" y="115.39" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.2s">Olma</text>
+<text x="240.91" y="217.21" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.35s">Banan</text>
+<text x="139.09" y="217.21" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.5s">Apelsin</text>
+<text x="139.09" y="115.39" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.65s">Nok</text>
+
+<path d="M570 160 L570 40 A120 120 0 0 1 690 160 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:570px 160px;--d:1.2s"/>
+<path d="M570 160 L690 160 A120 120 0 0 1 607.08 274.13 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:570px 160px;--d:1.4s"/>
+<path d="M570 160 L607.08 274.13 A120 120 0 0 1 455.87 122.92 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:570px 160px;--d:1.6s"/>
+<path d="M570 160 L455.87 122.92 A120 120 0 0 1 570 40 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:570px 160px;--d:1.8s"/>
+<text x="620.91" y="115.39" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.1s">Olma</text>
+<text x="628.25" y="208.62" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.25s">Banan</text>
+<text x="519.09" y="217.21" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.4s">Apelsin</text>
+<text x="527.68" y="108.05" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.55s">Nok</text>
+
+<path d="M950 160 L950 40 A120 120 0 0 1 1047.08 230.53 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:950px 160px;--d:2.1s"/>
+<path d="M950 160 L1047.08 230.53 A120 120 0 0 1 912.92 274.13 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:950px 160px;--d:2.3s"/>
+<path d="M950 160 L912.92 274.13 A120 120 0 0 1 835.87 122.92 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:950px 160px;--d:2.5s"/>
+<path d="M950 160 L835.87 122.92 A120 120 0 0 1 950 40 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:950px 160px;--d:2.7s"/>
+<text x="1014.15" y="133.61" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3s">Olma</text>
+<text x="972.25" y="234.78" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3.15s">Banan</text>
+<text x="885.85" y="198.99" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3.3s">Apelsin</text>
+<text x="907.68" y="108.05" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:3.45s">Nok</text>
+
+    <text x="190" y="318" fill="var(--sky)" font-size="28" font-weight="900" text-anchor="middle">A</text>
+    <text x="570" y="318" fill="var(--sky)" font-size="28" font-weight="900" text-anchor="middle">B</text>
+    <text x="950" y="318" fill="var(--sky)" font-size="28" font-weight="900" text-anchor="middle">C</text>
+    <g class="step"><circle cx="680" cy="50" r="30" fill="var(--grn)"/><text x="680" y="62" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">✓</text></g>
+  </svg>
+  <p class="step">B: $90^\circ, 72^\circ, 126^\circ, 72^\circ$ ✓ &nbsp; <span class="mut">A — hammasi teng ✗; C — olma va apelsin almashgan ✗</span></p>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2 class="a-left">Burchak butun chiqmasa — yaxlitlang</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">70 kishi: avtobus 30, metro 25, piyoda 15</p>
+      <p class="step">$\frac{30}{70} \cdot 360^\circ \approx 154{,}29^\circ \approx 154^\circ$</p>
+      <p class="step">$\frac{25}{70} \cdot 360^\circ \approx 128{,}57^\circ \approx 129^\circ$</p>
+      <p class="step">$\frac{15}{70} \cdot 360^\circ \approx 77{,}14^\circ \approx 77^\circ$</p>
+      <p class="ans step">$154 + 129 + 77 = 360$ ✓</p>
+      <p class="step mut">359° yoki 361° chiqsa — farqni eng katta sektorga bering.</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+<path d="M200 200 L200 30 A170 170 0 0 1 273.76 353.16 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L273.76 353.16 A170 170 0 0 1 34.26 162.17 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.9s"/>
+<path d="M200 200 L34.26 162.17 A170 170 0 0 1 200 30 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.4s"/>
+<text x="299.44" y="172.85" font-size="23" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2s">Avtobus<tspan x="299.44" dy="25">154°</tspan></text>
+<text x="136.4" y="275.3" font-size="23" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.15s">Metro<tspan x="136.4" dy="25">129°</tspan></text>
+<text x="136.4" y="115.8" font-size="23" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.3s">Piyoda<tspan x="136.4" dy="25">77°</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq javobi: sutka diagrammasi</h2>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <p class="a-up" style="--d:0.2s">1 soat $= 360^\circ : 24 = $ <mark>$15^\circ$</mark></p>
+      <p class="step">Uyqu 9 soat: $9 \cdot 15^\circ = 135^\circ$</p>
+      <p class="step">Maktab 6 soat: $90^\circ$; vazifa 2 soat: $30^\circ$</p>
+      <p class="step">O'yin 3 soat: $45^\circ$; boshqa 4 soat: $60^\circ$</p>
+      <p class="ans step">$135 + 90 + 30 + 45 + 60 = 360$ ✓</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+<path d="M200 200 L200 30 A170 170 0 0 1 320.21 320.21 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L320.21 320.21 A170 170 0 0 1 79.79 320.21 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.75s"/>
+<path d="M200 200 L79.79 320.21 A170 170 0 0 1 35.79 244 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.1s"/>
+<path d="M200 200 L35.79 244 A170 170 0 0 1 52.78 115 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.45s"/>
+<path d="M200 200 L52.78 115 A170 170 0 0 1 200 30 Z" fill="var(--sky)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.8s"/>
+<text x="294.24" y="156.52" font-size="23" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.25s">Uyqu<tspan x="294.24" dy="25">135°</tspan></text>
+<text x="200" y="297.55" font-size="23" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.4s">Maktab<tspan x="200" dy="25">90°</tspan></text>
+<text x="85.17" y="272.6" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.55s">30°</text>
+<text x="75.28" y="190.58" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.7s">45°</text>
+<text x="149" y="107.97" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.85s">Boshqa<tspan x="149" dy="20">60°</tspan></text>
+
+      <line x1="200" y1="200" x2="200" y2="60" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" class="arm tick" style="transform-origin:200px 200px;--d:2.5s"/>
+      <circle cx="200" cy="200" r="8" fill="var(--ink)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2 class="a-left">Hayotda: oilaviy byudjet</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">Daromad 4 000 000 so'm: ovqat 1 600 000,<br>kommunal 800 000, transport 600 000, qolgani — jamg'arma.</p>
+      <p class="step">Jamg'arma: $1\,000\,000$ so'm</p>
+      <p class="step">Foizlar: $40\%$, $20\%$, $15\%$, $25\%$</p>
+      <p class="step">Burchaklar: $144^\circ$, $72^\circ$, $54^\circ$, $90^\circ$</p>
+      <p class="ans step">Jami: $100\%$ va $360^\circ$ ✓</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:400px">
+<path d="M200 200 L200 30 A170 170 0 0 1 299.92 337.53 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L299.92 337.53 A170 170 0 0 1 100.08 337.53 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.8s"/>
+<path d="M200 200 L100.08 337.53 A170 170 0 0 1 30 200 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.2s"/>
+<path d="M200 200 L30 200 A170 170 0 0 1 200 30 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.6s"/>
+<text x="297.01" y="164.03" font-size="23" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.1s">Ovqat<tspan x="297.01" dy="25">40%</tspan></text>
+<text x="200" y="298.15" font-size="19" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.25s">Kommunal<tspan x="200" dy="21">20%</tspan></text>
+<text x="97" y="248.78" font-size="18" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.4s">Transp.<tspan x="97" dy="20">15%</tspan></text>
+<text x="127.88" y="123.88" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.55s">Jamg'arma<tspan x="127.88" dy="22">25%</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2 class="a-left">Doiraviy yoki ustunli?</h2>
+  <svg viewBox="0 0 1140 350" style="max-height:340px">
+    <line x1="40" y1="300" x2="360" y2="300" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="60" y="60" width="65" height="240" rx="6" fill="var(--blue2)" class="grow" style="--d:0.4s"/><text x="92.5" y="50" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1s">60</text><text x="92.5" y="330" fill="var(--mut)" font-size="18" text-anchor="middle">Kattalar</text><rect x="155" y="140" width="65" height="160" rx="6" fill="var(--red)" class="grow" style="--d:0.65s"/><text x="187.5" y="130" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.25s">40</text><text x="187.5" y="330" fill="var(--mut)" font-size="18" text-anchor="middle">O'g'il</text><rect x="250" y="60" width="65" height="240" rx="6" fill="var(--grn)" class="grow" style="--d:0.9s"/><text x="282.5" y="50" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.5s">60</text><text x="282.5" y="330" fill="var(--mut)" font-size="18" text-anchor="middle">Qizlar</text>
+    <text x="200" y="30" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle">"Nechta?"</text>
+<path d="M620 170 L620 25 A145 145 0 0 1 722.53 272.53 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:620px 170px;--d:1.5s"/>
+<path d="M620 170 L722.53 272.53 A145 145 0 0 1 517.47 272.53 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:620px 170px;--d:1.8s"/>
+<path d="M620 170 L517.47 272.53 A145 145 0 0 1 620 25 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:620px 170px;--d:2.1s"/>
+<text x="700.38" y="145.11" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.5s">37,5%</text>
+<text x="620" y="265.4" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.65s">25%</text>
+<text x="539.62" y="145.11" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.8s">37,5%</text>
+
+    <text x="620" y="345" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle">"Qancha qismi?"</text>
+    <g class="a-pop" style="--d:2.8s"><text x="960" y="120" fill="var(--grn)" font-size="22" font-weight="800" text-anchor="middle">Doiraviy: ulush,</text><text x="960" y="150" fill="var(--grn)" font-size="22" font-weight="800" text-anchor="middle">2–6 guruh, bir butun</text></g>
+    <g class="a-pop" style="--d:3.2s"><text x="960" y="220" fill="var(--yel)" font-size="22" font-weight="800" text-anchor="middle">Ustunli: aniq sonlar,</text><text x="960" y="250" fill="var(--yel)" font-size="22" font-weight="800" text-anchor="middle">ko'p guruh, vaqt</text></g>
+  </svg>
+  <p class="step"><span class="rd">✗</span> 90%, 77%, 63% (bir kishi bir necha javob) — bitta doiraga sig'maydi!</p>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <h2 class="a-left">Tarixdan</h2>
+  <div class="cols" style="grid-template-columns:1.5fr 1fr">
+    <div>
+      <div class="card fact a-up" style="--d:0.2s"><b>1801-yil</b>Uilyam Pleyfer "Statistical Breviary" kitobida birinchi doiraviy diagrammani chizgan.</div>
+      <div class="card fact step" style="margin-top:16px"><b>1850-yillar</b>Florens Naytingeyl diagrammalar bilan kasalxonalarda tozalik muhimligini isbotlagan.</div>
+    </div>
+    <svg viewBox="0 0 300 300" style="max-height:320px">
+      <g class="a-zoom" style="--d:0.5s"><g class="float">
+<path d="M150 150 L150 30 A120 120 0 1 1 108.96 262.76 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:150px 150px;--d:0.6s"/>
+<path d="M150 150 L108.96 262.76 A120 120 0 0 1 46.08 90 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:150px 150px;--d:0.9s"/>
+<path d="M150 150 L46.08 90 A120 120 0 0 1 150 30 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:150px 150px;--d:1.2s"/>
+
+      </g></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <h2 class="a-left">Sport to'garaklari</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">20 o'quvchi: futbol 8, basketbol 5,<br>voleybol 7. Burchaklarni toping.</p>
+      <p class="step">1 o'quvchi: $360^\circ : 20 = 18^\circ$</p>
+      <p class="step">$8 \cdot 18^\circ = 144^\circ$, $\ 5 \cdot 18^\circ = 90^\circ$</p>
+      <p class="step">$7 \cdot 18^\circ = 126^\circ$</p>
+      <p class="ans step">$144 + 90 + 126 = 360$ ✓</p>
+    </div>
+    <svg viewBox="0 0 400 400" class="step" style="max-height:390px">
+<path d="M200 200 L200 30 A170 170 0 0 1 299.92 337.53 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<path d="M200 200 L299.92 337.53 A170 170 0 0 1 62.47 299.92 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<path d="M200 200 L62.47 299.92 A170 170 0 0 1 200 30 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<text x="297.01" y="164.18" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.1s">Futbol<tspan x="297.01" dy="24">144°</tspan></text>
+<text x="184.04" y="296.74" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.25s">Basketbol<tspan x="184.04" dy="22">90°</tspan></text>
+<text x="109.12" y="149.39" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.4s">Voleybol<tspan x="109.12" dy="24">126°</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <h2 class="a-left">Bog'dagi daraxtlar</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">$\frac{1}{3}$ olma, $\frac{1}{4}$ o'rik, qolgani gilos.<br>Gilos sektori necha gradus?</p>
+      <p class="step">Gilos: $1 - \frac{1}{3} - \frac{1}{4} = \frac{12 - 4 - 3}{12} = \frac{5}{12}$</p>
+      <p class="step">$\frac{5}{12} \cdot 360^\circ = 5 \cdot 30^\circ$</p>
+      <p class="ans step">Javob: $150^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:390px">
+<path d="M200 200 L200 30 A170 170 0 0 1 347.22 285 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L347.22 285 A170 170 0 0 1 115 347.22 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.8s"/>
+<path d="M200 200 L115 347.22 A170 170 0 0 1 200 30 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.2s"/>
+<text x="288.33" y="144.4" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.7s">Olma<tspan x="288.33" dy="26">120°</tspan></text>
+<text x="226.4" y="293.92" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.85s">O'rik<tspan x="226.4" dy="26">90°</tspan></text>
+<text x="101.48" y="169" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2s">Gilos<tspan x="101.48" dy="26">?</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <h2 class="a-left">Nodiraning sutkasi</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">Uyqu 8 soat, maktab 7 soat, vazifa 3 soat,<br>qolgani — dam olish. Burchaklar?</p>
+      <p class="step">Dam olish: $24 - 8 - 7 - 3 = 6$ soat</p>
+      <p class="step">1 soat $= 15^\circ$</p>
+      <p class="step">$120^\circ$, $105^\circ$, $45^\circ$, $90^\circ$</p>
+      <p class="ans step">Yig'indi: $360^\circ$ ✓</p>
+    </div>
+    <svg viewBox="0 0 400 400" class="step" style="max-height:390px">
+<path d="M200 200 L200 30 A170 170 0 0 1 347.22 285 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<path d="M200 200 L347.22 285 A170 170 0 0 1 79.79 320.21 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<path d="M200 200 L79.79 320.21 A170 170 0 0 1 30 200 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<path d="M200 200 L30 200 A170 170 0 0 1 200 30 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<text x="288.33" y="144.7" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.1s">Uyqu<tspan x="288.33" dy="24">120°</tspan></text>
+<text x="213.31" y="296.83" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.25s">Maktab<tspan x="213.31" dy="24">105°</tspan></text>
+<text x="86.92" y="253.84" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.4s">45°</text>
+<text x="127.88" y="123.58" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.55s">Dam<tspan x="127.88" dy="24">90°</tspan></text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 4</span>
+  <h2 class="a-left">Nisbat bilan berilgan sektorlar</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <p class="q a-up" style="--d:0.2s">Sektorlar $2 : 3 : 4$ nisbatda.<br>Har birini toping.</p>
+      <p class="step">Bo'laklar: $2 + 3 + 4 = 9$</p>
+      <p class="step">Bir bo'lak: $360^\circ : 9 = 40^\circ$</p>
+      <p class="ans step">$80^\circ$, $120^\circ$, $160^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" class="step" style="max-height:390px">
+<path d="M200 200 L200 30 A170 170 0 0 1 367.42 170.48 Z" fill="var(--sky)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<path d="M200 200 L367.42 170.48 A170 170 0 0 1 141.86 359.75 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<path d="M200 200 L141.86 359.75 A170 170 0 0 1 200 30 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0s"/>
+<text x="265.56" y="130.96" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.1s">80°</text>
+<text x="265.56" y="287.24" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.25s">120°</text>
+<text x="99.55" y="191.39" font-size="26" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:0.4s">160°</text>
+
+      <g stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"><line x1="200" y1="200" x2="200" y2="30"/><line x1="200" y1="200" x2="309.27" y2="69.77"/><line x1="200" y1="200" x2="367.42" y2="170.48"/><line x1="200" y1="200" x2="347.22" y2="285"/><line x1="200" y1="200" x2="258.14" y2="359.75"/><line x1="200" y1="200" x2="141.86" y2="359.75"/><line x1="200" y1="200" x2="52.78" y2="285"/><line x1="200" y1="200" x2="32.58" y2="170.48"/><line x1="200" y1="200" x2="90.73" y2="69.77"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:0.2s">1) Doiraning $\frac{1}{9}$ qismi — necha gradus?</p>
+      <p class="ans step">$360^\circ : 9 = 40^\circ$</p>
+      <p class="q a-up" style="--d:0.4s;margin-top:20px">2) $35\%$ — necha gradus?</p>
+      <p class="ans step">$35 \cdot 3{,}6^\circ = 126^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:360px">
+<path d="M200 200 L200 40 A160 160 0 0 1 302.85 77.43 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.4s"/>
+<path d="M200 200 L302.85 77.43 A160 160 0 1 1 200 40 Z" fill="var(--line)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.7s"/>
+<text x="241.04" y="94.24" font-size="20" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.1s">40°</text>
+
+      <g class="a-pop" style="--d:1.4s"><text x="200" y="270" fill="var(--sky)" font-size="64" font-weight="900" text-anchor="middle" class="pulse">?</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:0.2s">3) 45 o'quvchidan 18 tasi rasm chizishni<br>yaxshi ko'radi. Sektor necha gradus?</p>
+      <p class="ans step">$\frac{18}{45} = \frac{2}{5}$; $\ \frac{2}{5} \cdot 360^\circ = 144^\circ$</p>
+      <p class="q a-up" style="--d:0.4s;margin-top:20px">4) Sektorlar $100^\circ$, $130^\circ$ va $x$. $x = ?$</p>
+      <p class="ans step">$360^\circ - 100^\circ - 130^\circ = 130^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:360px">
+<path d="M200 200 L200 40 A160 160 0 0 1 357.57 227.78 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.5s"/>
+<path d="M200 200 L357.57 227.78 A160 160 0 0 1 77.43 302.85 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.9s"/>
+<path d="M200 200 L77.43 302.85 A160 160 0 0 1 200 40 Z" fill="var(--mut)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.3s"/>
+<text x="273.54" y="146.69" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.8s">100°</text>
+<text x="224.85" y="301.13" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.95s">130°</text>
+<text x="112.99" y="171.33" font-size="34" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.1s">x</text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:0.2s">5) Sektorlar $1 : 2 : 3$ nisbatda.<br>Eng katta sektor?</p>
+      <p class="ans step">$360^\circ : 6 = 60^\circ$; $\ 3 \cdot 60^\circ = 180^\circ$</p>
+      <p class="q a-up" style="--d:0.4s;margin-top:20px">6) Sutkada 6 soat maktabda. Sektor?</p>
+      <p class="ans step">$6 \cdot 15^\circ = 90^\circ$</p>
+    </div>
+    <svg viewBox="0 0 400 400" style="max-height:360px">
+<path d="M200 200 L200 40 A160 160 0 0 1 338.56 120 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.5s"/>
+<path d="M200 200 L338.56 120 A160 160 0 0 1 200 360 Z" fill="var(--sky)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:0.9s"/>
+<path d="M200 200 L200 360 A160 160 0 0 1 200 40 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:200px 200px;--d:1.3s"/>
+<text x="248" y="124.56" font-size="22" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.8s">60°</text>
+<text x="283.14" y="256.4" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:1.95s">120°</text>
+<text x="104" y="208.4" font-size="24" fill="var(--ink)" paint-order="stroke" stroke="var(--line)" stroke-width="6" stroke-linejoin="round" text-anchor="middle" font-weight="900" class="a-pop" style="--d:2.1s">180°</text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">Doira — butun, sektorlar — qismlar</li>
+    <li class="step">$1 = 100\% = 360^\circ$, $\ 1\% = 3{,}6^\circ$</li>
+    <li class="step">Burchak $= \dfrac{\text{son}}{\text{jami}} \cdot 360^\circ$</li>
+    <li class="step">"Qolgan qism" ham sektor; yig'indi $360^\circ$</li>
+    <li class="step">Transportir: har sektor yangi radiusdan; hammasini nomlang</li>
+  </ul>
+</section>
+
+<!-- 31 -->
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:0.2s"><b>Vazifa</b>Uyga vazifada <mark>40 ta masala</mark> — saytdagi "Uyga vazifa" bo'limida yoki PDF'da. 70% ini to'g'ri yechsangiz, test ochiladi.</div>
+  <div class="card fact a-up" style="--d:0.5s;margin-top:18px"><b>Test</b>Testdan <mark>90%</mark> dan o'tsangiz — keyingi dars ochiladi!</div>
+  <p class="mut a-fade" style="--d:0.9s;margin-top:18px">Nazariya → sinf ishi → uyga vazifa → test.<br>Burchakni faqat son bilan yozing: 135 (yoki 135°); o'nli kasrni vergul bilan: 86,4.</p>
+</section>
+
+<!-- 32 -->
+<section class="slide end">
+  <svg viewBox="0 0 300 300" style="max-height:260px">
+    <g class="orbit" style="--o:150px 150px">
+<path d="M150 150 L150 30 A120 120 0 0 1 270 150 Z" fill="var(--blue2)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:150px 150px;--d:0.2s"/>
+<path d="M150 150 L270 150 A120 120 0 0 1 150 270 Z" fill="var(--red)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:150px 150px;--d:0.45s"/>
+<path d="M150 150 L150 270 A120 120 0 0 1 30 150 Z" fill="var(--yel)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:150px 150px;--d:0.7s"/>
+<path d="M150 150 L30 150 A120 120 0 0 1 150 30 Z" fill="var(--grn)" stroke="var(--bg)" stroke-width="3" class="sec" style="transform-origin:150px 150px;--d:0.95s"/>
+
+    </g>
+  </svg>
+  <h2 class="a-up" style="--d:1.4s">Barakalla! Endi siz doiraviy<br>diagramma tuza olasiz</h2>
+  <p class="mut a-fade" style="--d:1.8s">Keyingi dars: diagrammani o'qish va talqin qilish</p>
+</section>
+
+</main>
+</body>
+</html>

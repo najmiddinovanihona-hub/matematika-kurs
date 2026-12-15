@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, TOTAL, READY, PASS } from "./data.js?v=8";
+import { STAGES, TOTAL, READY, PASS } from "./data.js?v=9";
 
-const VER = "13";
+const VER = "14";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -70,7 +70,7 @@ function cleanAns(raw) {
 }
 // Oddiy son ko'rinishlari: 12 | -3 | 2,5 | 3/4 | 2 3/4 | 25% | 12 sm (birlik tashlanadi). Natija: [surat, maxraj] yoki null
 function numVal(raw) {
-  let s = cleanAns(raw).replace(/\s*(sm|mm|dm|km|m|kg|g|t|l|ml|so'm|som|sum|ta|kun|soat|daqiqa|minut|sekund|yil|oy|marta|qism|qadam|bet|litr|metr|gramm|tonna|°|daraja|%)(\/[a-z']+)?$/i, "").trim();
+  let s = cleanAns(raw).replace(/\s*(sm|cm|mm|dm|km|m|kg|g|t|l|ml|so'm|som|sum|ta|kun|soat|daqiqa|minut|min|sekund|sek|s|h|uzel|yil|oy|marta|qism|qadam|bet|litr|metr|gramm|tonna|°|daraja|gradus|%)(\/[a-z']+)?$/i, "").trim();
   s = s.replace(/(\d)\s+(?=\d{3}(\D|$))/g, "$1");  // 1 000 → 1000
   let m;
   if ((m = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/))) { const d = +m[4]; if (!d) return null; return [(m[1] ? -1 : 1) * (+m[2] * d + +m[3]), d]; }
@@ -98,6 +98,9 @@ function ratio(raw) {
   return v.every(x => x && x[0] > 0) ? v.map(x => x[0] / x[1]) : null;
 }
 function oneMatch(given, exp) {
+  // Soat vaqti (11:40): nisbat emas — soat va minut aynan mos kelishi kerak (11.40, 11 40 ham)
+  const te = TIMEQ && cleanAns(exp).match(/^(\d{1,2}):(\d{2})$/);
+  if (te) { const tg = cleanAns(given).match(/^(\d{1,2})\s*[:.\s]\s*(\d{2})$/); return !!tg && +tg[1] === +te[1] && +tg[2] === +te[2]; }
   const re = ratio(exp);
   if (re) { const rg = ratio(given); if (rg && rg.length === re.length && rg.every((x, i) => Math.abs(x * re[0] - re[i] * rg[0]) < 1e-9 * Math.max(1, x * re[0]))) return true; }
   const e = numVal(exp);
@@ -120,7 +123,9 @@ function oneMatch(given, exp) {
   if (NO.has(pe) || NO.has(cleanAns(exp))) return NO.has(pg) || NO.has(cleanAns(given));
   return pg === pe || pg.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "") === pe.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "");
 }
-function checkAns(given, accepted) {
+let TIMEQ = false;   // savol soat vaqtini so'rasa (nisbat emas)
+function checkAns(given, accepted, q = "") {
+  TIMEQ = /soat|vaqt/i.test(q) && !/nisbat/i.test(q);
   if (!String(given ?? "").trim()) return false;
   for (const exp of accepted) {
     if (oneMatch(given, exp)) return true;
@@ -560,7 +565,7 @@ ${h.hint ? `<details class="hint"><summary>Yordam</summary><div>${h.hint}</div><
       if (show) { card.classList.remove("ok", "bad"); card.querySelector(".mk").textContent = ""; }
       if (!v.trim()) { if (show && only === i) card.querySelector(".mk").textContent = "Avval javobni yozing."; return; }
       filled++; answers[i] = v.trim();
-      const right = checkAns(v, h.a);
+      const right = checkAns(v, h.a, h.q);
       if (right) ok++;
       if (!show) return;
       card.classList.add(right ? "ok" : "bad");

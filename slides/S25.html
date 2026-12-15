@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25-dars — O'rtacha tezlik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<style>
+.slide svg .mv{transform-box:fill-box;transform-origin:center}
+.slide svg .gx{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+@keyframes mvT{0%{transform:translateX(0px)}21.429%{transform:translateX(300px)}50%{transform:translateX(420px)}64.286%{transform:translateX(420px)}78.571%{transform:translateX(760px)}100%{transform:translateX(760px)}}
+.slide.on .mvT{animation:mvT 7s linear 1.2s infinite both}
+@keyframes mv3{0%{transform:translateX(0px)}30.769%{transform:translateX(330px)}30.923%{transform:translateX(330px) scaleX(-1)}76.923%{transform:translateX(0px) scaleX(-1)}100%{transform:translateX(0px) scaleX(-1)}}
+.slide.on .mv3{animation:mv3 6.5s linear 1.2s infinite both}
+@keyframes hd3{0%{transform:rotate(0deg)}30.769%{transform:rotate(60deg)}76.923%{transform:rotate(150deg)}100%{transform:rotate(150deg)}}
+.slide.on .hd3{animation:hd3 6.5s linear 1.2s infinite both}
+@keyframes nd4{0%{transform:rotate(-120deg)}12.632%{transform:rotate(-20deg)}25.263%{transform:rotate(60deg)}33.684%{transform:rotate(20deg)}42.105%{transform:rotate(-120deg)}52.632%{transform:rotate(-120deg)}65.263%{transform:rotate(80deg)}77.895%{transform:rotate(0deg)}89.474%{transform:rotate(-120deg)}100%{transform:rotate(-120deg)}}
+.slide.on .nd4{animation:nd4 9.5s linear 1s infinite both}
+@keyframes mv6{0%{transform:translateX(0px)}23.529%{transform:translateX(240px)}58.824%{transform:translateX(660px)}82.353%{transform:translateX(840px)}100%{transform:translateX(840px)}}
+.slide.on .mv6{animation:mv6 8.5s linear 1.5s infinite both}
+@keyframes hd6{0%{transform:rotate(0deg)}82.353%{transform:rotate(210deg)}100%{transform:rotate(210deg)}}
+.slide.on .hd6{animation:hd6 8.5s linear 1.5s infinite both}
+@keyframes mv7a{0%{transform:translateX(0px)}23.529%{transform:translateX(240px)}58.824%{transform:translateX(660px)}82.353%{transform:translateX(840px)}100%{transform:translateX(840px)}}
+.slide.on .mv7a{animation:mv7a 8.5s linear 1.2s infinite both}
+@keyframes mv7b{0%{transform:translateX(0px)}82.353%{transform:translateX(840px)}100%{transform:translateX(840px)}}
+.slide.on .mv7b{animation:mv7b 8.5s linear 1.2s infinite both}
+@keyframes mv10{0%{transform:translateX(0px)}30.769%{transform:translateX(367.5px)}76.923%{transform:translateX(840px)}100%{transform:translateX(840px)}}
+.slide.on .mv10{animation:mv10 6.5s linear 1.2s infinite both}
+@keyframes hd10{0%{transform:rotate(0deg)}76.923%{transform:rotate(150deg)}100%{transform:rotate(150deg)}}
+.slide.on .hd10{animation:hd10 6.5s linear 1.2s infinite both}
+@keyframes mv13{0%{transform:translateX(0px)}18.182%{transform:translateX(240px)}72.727%{transform:translateX(780px)}100%{transform:translateX(780px)}}
+.slide.on .mv13{animation:mv13 5.5s linear 1.2s infinite both}
+@keyframes hd13{0%{transform:rotate(0deg)}72.727%{transform:rotate(120deg)}100%{transform:rotate(120deg)}}
+.slide.on .hd13{animation:hd13 5.5s linear 1.2s infinite both}
+@keyframes mv14{0%{transform:translateX(0px)}30.769%{transform:translateX(700px)}30.923%{transform:translateX(700px) scaleX(-1)}76.923%{transform:translateX(0px) scaleX(-1)}100%{transform:translateX(0px) scaleX(-1)}}
+.slide.on .mv14{animation:mv14 6.5s linear 1.2s infinite both}
+@keyframes tb14a{0%{transform:scaleX(0)}30.769%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.slide.on .tb14a{animation:tb14a 6.5s linear 1.2s infinite both}
+@keyframes tb14b{0%{transform:scaleX(0)}30.769%{transform:scaleX(0)}76.923%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.slide.on .tb14b{animation:tb14b 6.5s linear 1.2s infinite both}
+@keyframes tb16a{0%{transform:scaleX(0)}33.333%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.slide.on .tb16a{animation:tb16a 6s linear 1s infinite both}
+@keyframes tb16b{0%{transform:scaleX(0)}33.333%{transform:scaleX(0)}66.667%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.slide.on .tb16b{animation:tb16b 6s linear 1s infinite both}
+@keyframes mv17{0%{transform:translateX(0px)}26.667%{transform:translateX(198.26px)}76.667%{transform:translateX(760px)}100%{transform:translateX(760px)}}
+.slide.on .mv17{animation:mv17 7.5s linear 1.2s infinite both}
+@keyframes hd17{0%{transform:rotate(0deg)}76.667%{transform:rotate(345deg)}100%{transform:rotate(345deg)}}
+.slide.on .hd17{animation:hd17 7.5s linear 1.2s infinite both}
+@keyframes mv20{0%{transform:translateX(0px)}36.364%{transform:translateX(500px)}45.455%{transform:translateX(500px)}72.727%{transform:translateX(800px)}100%{transform:translateX(800px)}}
+.slide.on .mv20{animation:mv20 5.5s linear 1.2s infinite both}
+@keyframes hd20{0%{transform:rotate(0deg)}72.727%{transform:rotate(120deg)}100%{transform:rotate(120deg)}}
+.slide.on .hd20{animation:hd20 5.5s linear 1.2s infinite both}
+@keyframes bar21a{0%{transform:scaleX(0)}100%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.slide.on .bar21a{animation:bar21a 1.2s linear 0.5s infinite both}
+.slide.on .bar21a{animation-iteration-count:1}
+@keyframes tb22{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.slide.on .tb22{animation:tb22 5s linear 1.5s infinite both}
+@keyframes mv27{0%{transform:translateX(0px)}26.667%{transform:translateX(640px)}26.8%{transform:translateX(640px) scaleX(-1)}80%{transform:translateX(0px) scaleX(-1)}100%{transform:translateX(0px) scaleX(-1)}}
+.slide.on .mv27{animation:mv27 7.5s linear 1.2s infinite both}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(80px)}}.slide.on .flow{animation:flow 1.6s linear infinite}
+@keyframes mvE{0%{transform:translateX(0px)}66.667%{transform:translateX(760px)}100%{transform:translateX(760px)}}
+.slide.on .mvE{animation:mvE 4.5s linear 0.8s infinite both}
+</style>
+<main class="deck">
+
+<section class="slide title">
+  <span class="kicker a-down">5-bosqich · 25-dars</span>
+  <h1 class="a-up" style="--d:0.2s">O'rtacha tezlik</h1>
+  <p class="mut a-fade" style="--d:0.7s">Yo'lda tezlik o'zgarib turadi: tezlashamiz, sekinlashamiz, to'xtaymiz.<br>Butun safarni bitta son bilan qanday tavsiflaymiz?</p>
+  <svg viewBox="0 0 1000 150" class="a-fade" style="--d:0.9s;max-height:150px;margin-top:10px">
+    <rect x="20" y="80" width="960" height="46" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><line x1="30" y1="103" x2="970" y2="103" stroke="var(--mut)" stroke-width="3" stroke-dasharray="18 14"/>
+    <g transform="translate(940 80)"><line x1="0" y1="0" x2="0" y2="-70" stroke="var(--ink)" stroke-width="4"/><path d="M0 -70 L34 -60 L0 -50 Z" fill="var(--grn)" class="wiggle"/></g>
+    <g transform="translate(110 114)"><g class="mvT mv"><path d="M-50 -10 L-50 -28 Q-50 -34 -44 -34 L-28 -34 L-16 -52 L20 -52 L34 -34 L46 -32 Q52 -30 52 -24 L52 -10 Z" fill="var(--red)"/><path d="M-12 -47 L17 -47 L27 -35 L-12 -35 Z" fill="var(--sky)" opacity=".85"/><circle cx="49" cy="-24" r="3" fill="var(--yel)"/><circle cx="-30" cy="-9" r="11" fill="var(--ink)"/><circle cx="-30" cy="-9" r="4" fill="var(--mut)"/><circle cx="30" cy="-9" r="11" fill="var(--ink)"/><circle cx="30" cy="-9" r="4" fill="var(--mut)"/></g></g>
+    <text x="500" y="40" fill="var(--yel)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.6s">v<tspan baseline-shift="sub" font-size="18">o'rt</tspan> = jami masofa : jami vaqt</text>
+  </svg>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">O'rtacha tezlik nima va u oniy tezlikdan nimasi bilan farq qiladi</li>
+    <li class="step">Formula: jami masofa : jami vaqt</li>
+    <li class="step">Yo'l bo'laklarga bo'linganda — jadval usuli</li>
+    <li class="step">Katta tuzoq: tezliklarni qo'shib 2 ga bo'lish mumkinmi?</li>
+    <li class="step">Teskari masalalar, kasrlar va to'xtashlar</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Topishmoq: borib-qaytish</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.3s">A dan B gacha: <mark>120 km</mark></p>
+      <p class="a-up" style="--d:0.5s">Borishda: <span class="bl">60 km/soat</span></p>
+      <p class="a-up" style="--d:0.7s">Qaytishda: <span class="rd">40 km/soat</span></p>
+      <p class="q a-up" style="--d:0.9s">O'rtacha tezlik<br>50 km/soat bo'ladimi?</p>
+      <p class="step mut">Ko'pchilik darhol «ha» deydi...</p>
+      <p class="step hl">Javobni darsda birga tekshiramiz!</p>
+    </div>
+    <svg viewBox="0 0 500 400" class="a-fade" style="--d:0.1s;max-height:380px">
+      <g transform="translate(250 90)"><circle r="70" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><line x1="0" y1="-66" x2="0" y2="-54" stroke="var(--mut)" stroke-width="4"/><line x1="33" y1="-57.16" x2="30" y2="-51.96" stroke="var(--mut)" stroke-width="2"/><line x1="57.16" y1="-33" x2="51.96" y2="-30" stroke="var(--mut)" stroke-width="2"/><line x1="66" y1="0" x2="54" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="57.16" y1="33" x2="51.96" y2="30" stroke="var(--mut)" stroke-width="2"/><line x1="33" y1="57.16" x2="30" y2="51.96" stroke="var(--mut)" stroke-width="2"/><line x1="0" y1="66" x2="0" y2="54" stroke="var(--mut)" stroke-width="4"/><line x1="-33" y1="57.16" x2="-30" y2="51.96" stroke="var(--mut)" stroke-width="2"/><line x1="-57.16" y1="33" x2="-51.96" y2="30" stroke="var(--mut)" stroke-width="2"/><line x1="-66" y1="0" x2="-54" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="-57.16" y1="-33" x2="-51.96" y2="-30" stroke="var(--mut)" stroke-width="2"/><line x1="-33" y1="-57.16" x2="-30" y2="-51.96" stroke="var(--mut)" stroke-width="2"/><g class="hd3 mv"><circle r="66" fill="none"/><line x1="0" y1="8" x2="0" y2="-54" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g><circle r="5" fill="var(--ink)"/><text y="100" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">soat</text></g>
+      <rect x="20" y="250" width="460" height="46" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><line x1="30" y1="273" x2="470" y2="273" stroke="var(--mut)" stroke-width="3" stroke-dasharray="18 14"/>
+      <g transform="translate(60 250)"><rect x="-20" y="-58" width="40" height="40" fill="var(--blue2)"/><path d="M-26 -56 L0 -80 L26 -56 Z" fill="var(--sky)"/></g>
+      <g transform="translate(440 250)"><rect x="-20" y="-58" width="40" height="40" fill="var(--grn)"/><path d="M-26 -56 L0 -80 L26 -56 Z" fill="var(--sky)"/></g>
+      <text x="60" y="160" fill="var(--sky)" font-size="30" font-weight="900" text-anchor="middle">A</text><text x="440" y="160" fill="var(--grn)" font-size="30" font-weight="900" text-anchor="middle">B</text>
+      <g transform="translate(85 284)"><g class="mv3 mv"><path d="M-50 -10 L-50 -28 Q-50 -34 -44 -34 L-28 -34 L-16 -52 L20 -52 L34 -34 L46 -32 Q52 -30 52 -24 L52 -10 Z" fill="var(--red)"/><path d="M-12 -47 L17 -47 L27 -35 L-12 -35 Z" fill="var(--sky)" opacity=".85"/><circle cx="49" cy="-24" r="3" fill="var(--yel)"/><circle cx="-30" cy="-9" r="11" fill="var(--ink)"/><circle cx="-30" cy="-9" r="4" fill="var(--mut)"/><circle cx="30" cy="-9" r="11" fill="var(--ink)"/><circle cx="30" cy="-9" r="4" fill="var(--mut)"/></g></g>
+      <text x="250" y="340" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.8s">→ 60 km/soat</text>
+      <text x="250" y="378" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">← 40 km/soat</text>
+      <text x="440" y="110" fill="var(--yel)" font-size="60" font-weight="900" text-anchor="middle" class="float">?</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Oniy tezlik va o'rtacha tezlik</h2>
+  <div class="cols">
+    <svg viewBox="0 0 460 330" class="a-zoom" style="--d:0.2s;max-height:380px">
+      <path d="M82.78 315 A170 170 0 1 1 377.22 315" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M377.22 145 A170 170 0 0 1 377.22 315" fill="none" stroke="var(--red)" stroke-width="14" stroke-linecap="round"/>
+      <line x1="87.97" y1="312" x2="108.76" y2="300" stroke="var(--mut)" stroke-width="4"/><text x="131.27" y="295" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">0</text><line x1="68.49" y1="258.48" x2="80.31" y2="256.39" stroke="var(--mut)" stroke-width="2"/><line x1="68.49" y1="201.52" x2="92.13" y2="205.69" stroke="var(--mut)" stroke-width="4"/><text x="117.73" y="218.2" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">20</text><line x1="87.97" y1="148" x2="98.36" y2="154" stroke="var(--mut)" stroke-width="2"/><line x1="124.58" y1="104.37" x2="140.01" y2="122.75" stroke="var(--mut)" stroke-width="4"/><text x="156.72" y="150.67" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">40</text><line x1="173.91" y1="75.89" x2="178.01" y2="87.17" stroke="var(--mut)" stroke-width="2"/><line x1="230" y1="66" x2="230" y2="90" stroke="var(--mut)" stroke-width="4"/><text x="230" y="124" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">60</text><line x1="286.09" y1="75.89" x2="281.99" y2="87.17" stroke="var(--mut)" stroke-width="2"/><line x1="335.42" y1="104.37" x2="319.99" y2="122.75" stroke="var(--mut)" stroke-width="4"/><text x="303.28" y="150.67" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">80</text><line x1="372.03" y1="148" x2="361.64" y2="154" stroke="var(--mut)" stroke-width="2"/><line x1="391.51" y1="201.52" x2="367.87" y2="205.69" stroke="var(--mut)" stroke-width="4"/><text x="342.27" y="218.2" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">100</text><line x1="391.51" y1="258.48" x2="379.69" y2="256.39" stroke="var(--mut)" stroke-width="2"/><line x1="372.03" y1="312" x2="351.24" y2="300" stroke="var(--mut)" stroke-width="4"/><text x="328.73" y="295" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">120</text>
+      <g transform="translate(230 230)"><g class="nd4 mv"><circle r="150" fill="none"/><path d="M-7 0 L0 -140 L7 0 Z" fill="var(--yel)"/></g><circle r="14" fill="var(--ink)"/></g>
+      <text x="230" y="300" fill="var(--mut)" font-size="24" font-weight="800" text-anchor="middle">km/soat</text>
+    </svg>
+    <div>
+      <div class="card def a-up" style="--d:0.4s"><b>Spidometr</b>Oniy tezlik — aynan shu lahzadagi tezlik. U doim o'zgaradi.</div>
+      <div class="card fact step" style="margin-top:18px"><b>O'rtacha tezlik</b>Butun safar uchun bitta son: yo'l qancha, vaqt qancha?</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">O'rtacha tezlik — ta'rif</h2>
+  <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>O'rtacha tezlik — <mark>jami masofaning</mark> <mark>jami vaqtga</mark> nisbati.</div>
+  <div class="a-zoom" style="--d:0.6s">$$v_{\text{o'rt}} = \frac{S_{\text{jami}}}{t_{\text{jami}}} = \frac{S_1 + S_2 + S_3 + \ldots}{t_1 + t_2 + t_3 + \ldots}$$</div>
+  <p class="step">Bu — butun yo'lni <b>xuddi shu vaqtda</b>, lekin bir tekis bosib o'tish uchun kerakli tezlik.</p>
+  <p class="step mut">Darslikda: o'rtacha tezlik = jami masofa ÷ jami vaqt</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">1-misol: Sardor yuguradi</h2>
+  <svg viewBox="0 0 1000 250" class="a-fade" style="--d:0.1s;max-height:250px">
+    <g transform="translate(500 56)"><circle r="44" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><line x1="0" y1="-40" x2="0" y2="-28" stroke="var(--mut)" stroke-width="4"/><line x1="20" y1="-34.64" x2="17" y2="-29.44" stroke="var(--mut)" stroke-width="2"/><line x1="34.64" y1="-20" x2="29.44" y2="-17" stroke="var(--mut)" stroke-width="2"/><line x1="40" y1="0" x2="28" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="34.64" y1="20" x2="29.44" y2="17" stroke="var(--mut)" stroke-width="2"/><line x1="20" y1="34.64" x2="17" y2="29.44" stroke="var(--mut)" stroke-width="2"/><line x1="0" y1="40" x2="0" y2="28" stroke="var(--mut)" stroke-width="4"/><line x1="-20" y1="34.64" x2="-17" y2="29.44" stroke="var(--mut)" stroke-width="2"/><line x1="-34.64" y1="20" x2="-29.44" y2="17" stroke="var(--mut)" stroke-width="2"/><line x1="-40" y1="0" x2="-28" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="-34.64" y1="-20" x2="-29.44" y2="-17" stroke="var(--mut)" stroke-width="2"/><line x1="-20" y1="-34.64" x2="-17" y2="-29.44" stroke="var(--mut)" stroke-width="2"/><g class="hd6 mv"><circle r="40" fill="none"/><line x1="0" y1="8" x2="0" y2="-28" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g><circle r="5" fill="var(--ink)"/></g>
+    <line x1="60" y1="190" x2="900" y2="190" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+    <line x1="60" y1="190" x2="300" y2="190" stroke="var(--sky)" stroke-width="10" pathLength="1" class="draw" style="--d:0.3s"/>
+    <line x1="300" y1="190" x2="720" y2="190" stroke="var(--red)" stroke-width="10" pathLength="1" class="draw" style="--d:0.6s"/>
+    <line x1="720" y1="190" x2="900" y2="190" stroke="var(--grn)" stroke-width="10" pathLength="1" class="draw" style="--d:0.9s"/>
+    <line x1="60" y1="180" x2="60" y2="200" stroke="var(--mut)" stroke-width="3"/><text x="60" y="226" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">A</text><line x1="300" y1="180" x2="300" y2="200" stroke="var(--mut)" stroke-width="3"/><text x="300" y="226" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">4 m</text><line x1="720" y1="180" x2="720" y2="200" stroke="var(--mut)" stroke-width="3"/><text x="720" y="226" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">11 m</text><line x1="900" y1="180" x2="900" y2="200" stroke="var(--mut)" stroke-width="3"/><text x="900" y="226" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">B</text>
+    <text x="180" y="150" fill="var(--sky)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.5s">4 m, 2 s</text>
+    <text x="510" y="150" fill="var(--red)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.8s">7 m, 3 s</text>
+    <text x="810" y="150" fill="var(--grn)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.1s">3 m, 2 s</text>
+    <g transform="translate(60 182)"><g class="mv6 mv"><circle cx="2" cy="-64" r="10" fill="var(--yel)"/><g stroke="var(--yel)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 -52 L-4 -26"/><path d="M-4 -26 L-16 -12 L-12 0"/><path d="M-4 -26 L10 -14 L20 -6"/><path d="M-1 -46 L-16 -38 L-22 -46"/><path d="M-1 -46 L12 -36 L22 -40"/></g></g></g>
+  </svg>
+  <p class="step">Jami masofa: $4 + 7 + 3 = 14$ m</p>
+  <p class="step">Jami vaqt: $2 + 3 + 2 = 7$ s</p>
+  <p class="step ans">$v_{\text{o'rt}} = 14 : 7 = 2$ m/s</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">«Xayoliy» bir tekis yuguruvchi</h2>
+  <svg viewBox="0 0 1000 300" class="a-fade" style="--d:0.1s;max-height:300px">
+    <line x1="60" y1="110" x2="900" y2="110" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+    <line x1="60" y1="250" x2="900" y2="250" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+    <line x1="900" y1="20" x2="900" y2="280" stroke="var(--grn)" stroke-width="4" stroke-dasharray="10 8"/>
+    <text x="905" y="16" fill="var(--grn)" font-size="22" font-weight="800" text-anchor="end">B (14 m)</text>
+    <text x="60" y="145" fill="var(--yel)" font-size="22" font-weight="800" text-anchor="start" class="a-pop" style="--d:0.4s">Sardor: 2 → 2,33 → 1,5 m/s</text>
+    <text x="60" y="285" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="start" class="a-pop" style="--d:0.6s">Xayoliy: doim 2 m/s</text>
+    <g transform="translate(60 102)"><g class="mv7a mv"><circle cx="2" cy="-64" r="10" fill="var(--yel)"/><g stroke="var(--yel)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 -52 L-4 -26"/><path d="M-4 -26 L-16 -12 L-12 0"/><path d="M-4 -26 L10 -14 L20 -6"/><path d="M-1 -46 L-16 -38 L-22 -46"/><path d="M-1 -46 L12 -36 L22 -40"/></g></g></g>
+    <g transform="translate(60 242)"><g class="mv7b mv"><circle cx="2" cy="-64" r="10" fill="var(--sky)"/><g stroke="var(--sky)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 -52 L-4 -26"/><path d="M-4 -26 L-16 -12 L-12 0"/><path d="M-4 -26 L10 -14 L20 -6"/><path d="M-1 -46 L-16 -38 L-22 -46"/><path d="M-1 -46 L12 -36 L22 -40"/></g></g></g>
+  </svg>
+  <p class="step">Ikkalasi ham 7 s da marraga yetadi — o'rtacha tezliklari bir xil: <mark>2 m/s</mark>.</p>
+  <div class="card tip step"><b>Eslab qoling</b>O'rtacha tezlik — bitta lahzadagi tezlik emas, butun yo'lning tavsifi.</div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Uchta formula — bitta uchburchak</h2>
+  <div class="cols">
+    <svg viewBox="0 0 420 360" class="a-fade" style="--d:0.1s;max-height:360px">
+      <path d="M210 20 L400 340 L20 340 Z" fill="var(--soft)" stroke="var(--sky)" stroke-width="6" stroke-linejoin="round" pathLength="1" class="draw" style="--d:0.2s"/>
+      <line x1="92" y1="220" x2="328" y2="220" stroke="var(--sky)" stroke-width="5" pathLength="1" class="draw" style="--d:1.2s"/>
+      <line x1="210" y1="220" x2="210" y2="340" stroke="var(--sky)" stroke-width="5" pathLength="1" class="draw" style="--d:1.5s"/>
+      <text x="210" y="175" fill="var(--yel)" font-size="72" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.6s">S</text>
+      <text x="135" y="310" fill="var(--grn)" font-size="64" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.8s">v</text>
+      <text x="285" y="310" fill="var(--red)" font-size="64" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2s">t</text>
+    </svg>
+    <div>
+      <p class="step">$v_{\text{o'rt}} = S_{\text{jami}} : t_{\text{jami}}$</p>
+      <p class="step">$S_{\text{jami}} = v_{\text{o'rt}} \cdot t_{\text{jami}}$</p>
+      <p class="step">$t_{\text{jami}} = S_{\text{jami}} : v_{\text{o'rt}}$</p>
+      <div class="card tip step"><b>Muhim</b>Faqat <mark>jami</mark> masofa va <mark>jami</mark> vaqt olinadi!</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Birliklar mos bo'lsin</h2>
+  <svg viewBox="0 0 1000 250" class="a-fade" style="--d:0.1s;max-height:240px"><circle cx="125" cy="95" r="70" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><path d="M125 95 L125 29 A66 66 0 0 1 191 95 Z" fill="var(--blue2)" class="a-zoom" style="--d:0.4s"/><circle cx="125" cy="95" r="5" fill="var(--ink)"/><text x="125" y="203" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.5s">15 min</text><text x="125" y="237" fill="var(--yel)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.7s">= 1/4 soat</text><circle cx="375" cy="95" r="70" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><path d="M375 95 L375 29 A66 66 0 0 1 432.16 128 Z" fill="var(--blue2)" class="a-zoom" style="--d:0.8s"/><circle cx="375" cy="95" r="5" fill="var(--ink)"/><text x="375" y="203" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.9s">20 min</text><text x="375" y="237" fill="var(--yel)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.1s">= 1/3 soat</text><circle cx="625" cy="95" r="70" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><path d="M625 95 L625 29 A66 66 0 0 1 625 161 Z" fill="var(--blue2)" class="a-zoom" style="--d:1.2000000000000002s"/><circle cx="625" cy="95" r="5" fill="var(--ink)"/><text x="625" y="203" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.3s">30 min</text><text x="625" y="237" fill="var(--yel)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.5s">= 1/2 soat</text><circle cx="875" cy="95" r="70" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><path d="M875 95 L875 29 A66 66 0 1 1 817.84 128 Z" fill="var(--blue2)" class="a-zoom" style="--d:1.6s"/><circle cx="875" cy="95" r="5" fill="var(--ink)"/><text x="875" y="203" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.7000000000000002s">40 min</text><text x="875" y="237" fill="var(--yel)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.9000000000000001s">= 2/3 soat</text></svg>
+  <p class="step">Minut → soat: <b>60 ga bo'lamiz</b>. &nbsp; $36 \text{ min} = \frac{36}{60} = 0{,}6$ soat</p>
+  <p class="step">$1 \text{ m/s} = 3{,}6 \text{ km/soat}$: &nbsp; m/s → km/soat $\times 3{,}6$, &nbsp; km/soat → m/s $: 3{,}6$</p>
+  <p class="step ans">45 km, 2,5 soat → $45 : 2{,}5 = 18$ km/soat $= 5$ m/s</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">2-misol: Davron aka safarda</h2>
+  <svg viewBox="0 0 1000 260" class="a-fade" style="--d:0.1s;max-height:260px">
+    <g transform="translate(500 62)"><circle r="50" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><line x1="0" y1="-46" x2="0" y2="-34" stroke="var(--mut)" stroke-width="4"/><line x1="23" y1="-39.84" x2="20" y2="-34.64" stroke="var(--mut)" stroke-width="2"/><line x1="39.84" y1="-23" x2="34.64" y2="-20" stroke="var(--mut)" stroke-width="2"/><line x1="46" y1="0" x2="34" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="39.84" y1="23" x2="34.64" y2="20" stroke="var(--mut)" stroke-width="2"/><line x1="23" y1="39.84" x2="20" y2="34.64" stroke="var(--mut)" stroke-width="2"/><line x1="0" y1="46" x2="0" y2="34" stroke="var(--mut)" stroke-width="4"/><line x1="-23" y1="39.84" x2="-20" y2="34.64" stroke="var(--mut)" stroke-width="2"/><line x1="-39.84" y1="23" x2="-34.64" y2="20" stroke="var(--mut)" stroke-width="2"/><line x1="-46" y1="0" x2="-34" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="-39.84" y1="-23" x2="-34.64" y2="-20" stroke="var(--mut)" stroke-width="2"/><line x1="-23" y1="-39.84" x2="-20" y2="-34.64" stroke="var(--mut)" stroke-width="2"/><g class="hd10 mv"><circle r="46" fill="none"/><line x1="0" y1="8" x2="0" y2="-34" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g><circle r="5" fill="var(--ink)"/></g>
+    <rect x="40" y="150" width="920" height="46" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><line x1="50" y1="173" x2="950" y2="173" stroke="var(--mut)" stroke-width="3" stroke-dasharray="18 14"/>
+    <line x1="80" y1="204" x2="80" y2="224" stroke="var(--mut)" stroke-width="3"/><text x="80" y="250" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">X</text><line x1="447.5" y1="204" x2="447.5" y2="224" stroke="var(--mut)" stroke-width="3"/><text x="447.5" y="250" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">140 km</text><line x1="920" y1="204" x2="920" y2="224" stroke="var(--mut)" stroke-width="3"/><text x="920" y="250" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">Y · 320 km</text>
+    <text x="263" y="118" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.5s">140 km, 2 soat</text>
+    <text x="760" y="118" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.8s">180 km, 60 km/soat</text>
+    <g transform="translate(80 184)"><g class="mv10 mv"><path d="M-50 -10 L-50 -28 Q-50 -34 -44 -34 L-28 -34 L-16 -52 L20 -52 L34 -34 L46 -32 Q52 -30 52 -24 L52 -10 Z" fill="var(--blue2)"/><path d="M-12 -47 L17 -47 L27 -35 L-12 -35 Z" fill="var(--sky)" opacity=".85"/><circle cx="49" cy="-24" r="3" fill="var(--yel)"/><circle cx="-30" cy="-9" r="11" fill="var(--ink)"/><circle cx="-30" cy="-9" r="4" fill="var(--mut)"/><circle cx="30" cy="-9" r="11" fill="var(--ink)"/><circle cx="30" cy="-9" r="4" fill="var(--mut)"/></g></g>
+  </svg>
+  <p class="step">2-qism vaqti: $180 : 60 = 3$ soat</p>
+  <p class="step">Jami: $320$ km, $\;2 + 3 = 5$ soat</p>
+  <p class="step ans">$v_{\text{o'rt}} = 320 : 5 = 64$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Jadval usuli</h2>
+  <p class="a-up" style="--d:0.2s">Har bir qism — bitta qator. <mark>Masofa va vaqt qo'shiladi</mark>, tezlik — yo'q!</p>
+  <table class="t a-fade" style="--d:0.4s;margin-top:8px">
+    <tr><th>Qism</th><th>Masofa</th><th>Vaqt</th><th>Tezlik</th></tr>
+    <tr class="step"><td>1-qism</td><td>140 km</td><td>2 soat</td><td>70 km/soat</td></tr>
+    <tr class="step"><td>2-qism</td><td>180 km</td><td>$180 : 60 = 3$ soat</td><td>60 km/soat</td></tr>
+    <tr class="step"><td><b>Jami</b></td><td><b class="hl">320 km</b></td><td><b class="hl">5 soat</b></td><td><b class="hl">$320 : 5 = 64$</b></td></tr>
+  </table>
+  <p class="step mut" style="margin-top:14px">64 — 70 va 60 orasida, lekin 65 emas!</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Masofa–vaqt grafigi</h2>
+  <div class="cols">
+    <svg viewBox="0 0 560 380" class="a-fade" style="--d:0.1s;max-height:390px">
+      <line x1="70" y1="330" x2="540" y2="330" stroke="var(--mut)" stroke-width="3"/>
+      <line x1="70" y1="330" x2="70" y2="20" stroke="var(--mut)" stroke-width="3"/>
+      <line x1="160" y1="324" x2="160" y2="336" stroke="var(--mut)" stroke-width="3"/><text x="160" y="362" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle">1</text><line x1="250" y1="324" x2="250" y2="336" stroke="var(--mut)" stroke-width="3"/><text x="250" y="362" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle">2</text><line x1="340" y1="324" x2="340" y2="336" stroke="var(--mut)" stroke-width="3"/><text x="340" y="362" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle">3</text><line x1="430" y1="324" x2="430" y2="336" stroke="var(--mut)" stroke-width="3"/><text x="430" y="362" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle">4</text><line x1="520" y1="324" x2="520" y2="336" stroke="var(--mut)" stroke-width="3"/><text x="520" y="362" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle">5</text>
+      <text x="70" y="362" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="middle">0</text><text x="540" y="362" fill="var(--mut)" font-size="18" font-weight="800" text-anchor="end">t, soat</text>
+      <text x="60" y="210" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="end">140</text><text x="60" y="48" fill="var(--mut)" font-size="20" font-weight="800" text-anchor="end">320</text><text x="80" y="22" fill="var(--mut)" font-size="18" font-weight="800" text-anchor="start">S, km</text>
+      <line x1="70" y1="204" x2="250" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+      <line x1="250" y1="204" x2="250" y2="330" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+      <line x1="70" y1="42" x2="520" y2="42" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>
+      <line x1="70" y1="330" x2="250" y2="204" stroke="var(--sky)" stroke-width="6" stroke-linecap="round" pathLength="1" class="draw" style="--d:0.5s"/>
+      <line x1="250" y1="204" x2="520" y2="42" stroke="var(--grn)" stroke-width="6" stroke-linecap="round" pathLength="1" class="draw" style="--d:1.6s"/>
+      <circle cx="250" cy="204" r="8" fill="var(--sky)" class="a-pop" style="--d:1.5s"/>
+      <circle cx="520" cy="42" r="8" fill="var(--grn)" class="a-pop" style="--d:2.7s"/>
+      <text x="150" y="290" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">70 km/soat</text>
+      <text x="440" y="150" fill="var(--grn)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.4s">60 km/soat</text>
+      <g class="step"><line x1="70" y1="330" x2="520" y2="42" stroke="var(--red)" stroke-width="4" stroke-dasharray="14 8"/><text x="250" y="120" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle">o'rtacha: 64 km/soat</text></g>
+    </svg>
+    <div>
+      <p class="a-up" style="--d:0.3s">Chiziq qancha <b>tik</b> — tezlik shuncha katta.</p>
+      <p class="a-up" style="--d:0.6s">Ko'k qism tikroq: 70 &gt; 60.</p>
+      <p class="step">Qizil chiziq boshlanish va oxirni tutashtiradi — bu <mark>o'rtacha tezlik</mark>.</p>
+      <p class="step mut">Muhimi faqat: qancha yo'l, qancha vaqt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">3-misol: javob kasr bo'lishi mumkin</h2>
+  <svg viewBox="0 0 1000 250" class="a-fade" style="--d:0.1s;max-height:250px">
+    <g transform="translate(500 62)"><circle r="50" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><line x1="0" y1="-46" x2="0" y2="-34" stroke="var(--mut)" stroke-width="4"/><line x1="23" y1="-39.84" x2="20" y2="-34.64" stroke="var(--mut)" stroke-width="2"/><line x1="39.84" y1="-23" x2="34.64" y2="-20" stroke="var(--mut)" stroke-width="2"/><line x1="46" y1="0" x2="34" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="39.84" y1="23" x2="34.64" y2="20" stroke="var(--mut)" stroke-width="2"/><line x1="23" y1="39.84" x2="20" y2="34.64" stroke="var(--mut)" stroke-width="2"/><line x1="0" y1="46" x2="0" y2="34" stroke="var(--mut)" stroke-width="4"/><line x1="-23" y1="39.84" x2="-20" y2="34.64" stroke="var(--mut)" stroke-width="2"/><line x1="-39.84" y1="23" x2="-34.64" y2="20" stroke="var(--mut)" stroke-width="2"/><line x1="-46" y1="0" x2="-34" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="-39.84" y1="-23" x2="-34.64" y2="-20" stroke="var(--mut)" stroke-width="2"/><line x1="-23" y1="-39.84" x2="-20" y2="-34.64" stroke="var(--mut)" stroke-width="2"/><g class="hd13 mv"><circle r="46" fill="none"/><line x1="0" y1="8" x2="0" y2="-34" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g><circle r="5" fill="var(--ink)"/></g>
+    <rect x="40" y="140" width="920" height="46" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><line x1="50" y1="163" x2="950" y2="163" stroke="var(--mut)" stroke-width="3" stroke-dasharray="18 14"/>
+    <line x1="100" y1="194" x2="100" y2="214" stroke="var(--mut)" stroke-width="3"/><text x="100" y="240" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">A</text><line x1="340" y1="194" x2="340" y2="214" stroke="var(--mut)" stroke-width="3"/><text x="340" y="240" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">B</text><line x1="880" y1="194" x2="880" y2="214" stroke="var(--mut)" stroke-width="3"/><text x="880" y="240" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">C</text>
+    <text x="220" y="104" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.5s">60 km, 1 soat</text>
+    <text x="700" y="104" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.8s">135 km, 3 soat</text>
+    <g transform="translate(100 174)"><g class="mv13 mv"><rect x="-62" y="-56" width="124" height="46" rx="9" fill="var(--yel)"/><rect x="-54" y="-49" width="22" height="16" rx="3" fill="var(--sky)"/><rect x="-26" y="-49" width="22" height="16" rx="3" fill="var(--sky)"/><rect x="2" y="-49" width="22" height="16" rx="3" fill="var(--sky)"/><rect x="30" y="-49" width="24" height="22" rx="3" fill="var(--sky)"/><circle cx="-38" cy="-9" r="10" fill="var(--ink)"/><circle cx="38" cy="-9" r="10" fill="var(--ink)"/></g></g>
+  </svg>
+  <p class="step">a) Jami vaqt: $1 + 3 = 4$ soat</p>
+  <p class="step">b) Jami masofa: $60 + 135 = 195$ km</p>
+  <p class="step ans">$v_{\text{o'rt}} = 195 : 4 = 48\frac{3}{4} = 48{,}75$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Tekshiramiz: 60 va 40 km/soat</h2>
+  <svg viewBox="0 0 1000 270" class="a-fade" style="--d:0.1s;max-height:270px">
+    <rect x="40" y="56" width="920" height="46" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><line x1="50" y1="79" x2="950" y2="79" stroke="var(--mut)" stroke-width="3" stroke-dasharray="18 14"/>
+    <text x="100" y="22" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle">A</text><text x="900" y="22" fill="var(--grn)" font-size="24" font-weight="800" text-anchor="middle">B (120 km)</text>
+    <g transform="translate(100 90)"><g class="mv14 mv"><path d="M-50 -10 L-50 -28 Q-50 -34 -44 -34 L-28 -34 L-16 -52 L20 -52 L34 -34 L46 -32 Q52 -30 52 -24 L52 -10 Z" fill="var(--red)"/><path d="M-12 -47 L17 -47 L27 -35 L-12 -35 Z" fill="var(--sky)" opacity=".85"/><circle cx="49" cy="-24" r="3" fill="var(--yel)"/><circle cx="-30" cy="-9" r="11" fill="var(--ink)"/><circle cx="-30" cy="-9" r="4" fill="var(--mut)"/><circle cx="30" cy="-9" r="11" fill="var(--ink)"/><circle cx="30" cy="-9" r="4" fill="var(--mut)"/></g></g>
+    <rect x="160" y="140" width="600" height="56" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <rect x="160" y="140" width="240" height="56" fill="var(--blue2)" class="tb14a gx"/>
+    <rect x="400" y="140" width="360" height="56" fill="var(--red)" class="tb14b gx"/>
+    <text x="280" y="177" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle">2 soat</text><text x="580" y="177" fill="var(--ink)" font-size="26" font-weight="800" text-anchor="middle">3 soat</text>
+    <text x="150" y="177" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="end">vaqt:</text>
+    <text x="280" y="232" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle">borish, 60 km/soat</text><text x="580" y="232" fill="var(--red)" font-size="22" font-weight="800" text-anchor="middle">qaytish, 40 km/soat</text>
+  </svg>
+  <p class="step">Borish: $120 : 60 = 2$ soat, &nbsp; qaytish: $120 : 40 = 3$ soat</p>
+  <p class="step">Jami: $240$ km, $5$ soat</p>
+  <p class="step ans">$v_{\text{o'rt}} = 240 : 5 = 48$ km/soat — 50 emas!</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xato</h2>
+  <div class="card rule a-up" style="--d:0.2s"><b>Xato</b><span class="rd">✗</span> $\;v_{\text{o'rt}} = (60 + 40) : 2 = 50$ km/soat</div>
+  <div class="card fact a-up" style="--d:0.6s;margin-top:18px"><b>To'g'ri</b><span class="gr">✓</span> $\;v_{\text{o'rt}} = (120 + 120) : (2 + 3) = 48$ km/soat</div>
+  <p class="step" style="margin-top:18px">Sekin tezlik bilan <b>ko'proq vaqt</b> yurildi → javob 40 ga yaqinroq.</p>
+  <p class="step hl">Topishmoqqa javob: o'rtacha tezlik 48 km/soat.</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Qachon o'rta arifmetik to'g'ri?</h2>
+  <svg viewBox="0 0 1000 200" class="a-fade" style="--d:0.1s;max-height:200px">
+    <rect x="100" y="30" width="400" height="60" fill="var(--sky)" class="tb16a gx"/>
+    <rect x="500" y="30" width="400" height="60" fill="var(--grn)" class="tb16b gx"/>
+    <rect x="100" y="30" width="800" height="60" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <text x="300" y="70" fill="var(--bg)" font-size="26" font-weight="900" text-anchor="middle">2 soat · 70 km/soat</text><text x="700" y="70" fill="var(--bg)" font-size="26" font-weight="900" text-anchor="middle">2 soat · 50 km/soat</text>
+    <text x="300" y="140" fill="var(--sky)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.6s">140 km</text><text x="700" y="140" fill="var(--grn)" font-size="26" font-weight="800" text-anchor="middle" class="a-pop" style="--d:4.6s">100 km</text>
+    <text x="500" y="190" fill="var(--yel)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:5s">vaqtlar teng!</text>
+  </svg>
+  <p class="step">Ta'rif bo'yicha: $240 : 4 = 60$ km/soat</p>
+  <p class="step">O'rta arifmetik: $(70 + 50) : 2 = 60$ ✓ — mos keldi!</p>
+  <div class="card tip step"><b>Qoida</b>$\frac{v_1 + v_2}{2}$ faqat har bir tezlik bilan <b>bir xil vaqt</b> yurilganda to'g'ri.</div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Teskari masala: vaqtni topamiz</h2>
+  <svg viewBox="0 0 1000 240" class="a-fade" style="--d:0.1s;max-height:230px">
+    <g transform="translate(500 58)"><circle r="48" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><line x1="0" y1="-44" x2="0" y2="-32" stroke="var(--mut)" stroke-width="4"/><line x1="22" y1="-38.11" x2="19" y2="-32.91" stroke="var(--mut)" stroke-width="2"/><line x1="38.11" y1="-22" x2="32.91" y2="-19" stroke="var(--mut)" stroke-width="2"/><line x1="44" y1="0" x2="32" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="38.11" y1="22" x2="32.91" y2="19" stroke="var(--mut)" stroke-width="2"/><line x1="22" y1="38.11" x2="19" y2="32.91" stroke="var(--mut)" stroke-width="2"/><line x1="0" y1="44" x2="0" y2="32" stroke="var(--mut)" stroke-width="4"/><line x1="-22" y1="38.11" x2="-19" y2="32.91" stroke="var(--mut)" stroke-width="2"/><line x1="-38.11" y1="22" x2="-32.91" y2="19" stroke="var(--mut)" stroke-width="2"/><line x1="-44" y1="0" x2="-32" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="-38.11" y1="-22" x2="-32.91" y2="-19" stroke="var(--mut)" stroke-width="2"/><line x1="-22" y1="-38.11" x2="-19" y2="-32.91" stroke="var(--mut)" stroke-width="2"/><g class="hd17 mv"><circle r="44" fill="none"/><line x1="0" y1="8" x2="0" y2="-32" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g><circle r="5" fill="var(--ink)"/></g>
+    <line x1="20" y1="180" x2="980" y2="180" stroke="var(--mut)" stroke-width="4"/>
+    <line x1="20" y1="190" x2="980" y2="190" stroke="var(--mut)" stroke-width="4"/>
+    <line x1="170" y1="175" x2="170" y2="195" stroke="var(--mut)" stroke-width="3"/><text x="170" y="221" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">A</text><line x1="368.26" y1="175" x2="368.26" y2="195" stroke="var(--mut)" stroke-width="3"/><text x="368.26" y="221" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">B</text><line x1="930" y1="175" x2="930" y2="195" stroke="var(--mut)" stroke-width="3"/><text x="930" y="221" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">C</text>
+    <text x="269.13" y="140" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.5s">240 km, 4 soat</text>
+    <text x="709.13" y="140" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.8s">680 km, ? soat</text>
+    <g transform="translate(112.4 176)"><g class="mv17 mv"><g transform="scale(0.6)"><rect x="-118" y="-44" width="70" height="34" rx="6" fill="var(--blue2)"/><rect x="-110" y="-38" width="16" height="12" rx="2" fill="var(--sky)"/><rect x="-86" y="-38" width="16" height="12" rx="2" fill="var(--sky)"/><rect x="-42" y="-44" width="70" height="34" rx="6" fill="var(--blue2)"/><rect x="-34" y="-38" width="16" height="12" rx="2" fill="var(--sky)"/><rect x="-10" y="-38" width="16" height="12" rx="2" fill="var(--sky)"/><path d="M34 -10 L34 -50 L70 -50 Q92 -46 96 -10 Z" fill="var(--red)"/><rect x="42" y="-44" width="18" height="14" rx="2" fill="var(--sky)"/><circle cx="-100" cy="-6" r="7" fill="var(--ink)"/><circle cx="-66" cy="-6" r="7" fill="var(--ink)"/><circle cx="-24" cy="-6" r="7" fill="var(--ink)"/><circle cx="10" cy="-6" r="7" fill="var(--ink)"/><circle cx="52" cy="-6" r="7" fill="var(--ink)"/><circle cx="80" cy="-6" r="7" fill="var(--ink)"/></g></g></g>
+  </svg>
+  <p class="a-up" style="--d:0.4s">Butun safarda o'rtacha tezlik: <mark>80 km/soat</mark>. B → C necha soat?</p>
+  <p class="step">Jami masofa: $240 + 680 = 920$ km; &nbsp; jami vaqt: $920 : 80 = 11\frac{1}{2}$ soat</p>
+  <p class="step ans">B → C: $11\frac{1}{2} - 4 = 7\frac{1}{2}$ soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Qolgan yo'lda qanday tezlik kerak?</h2>
+  <p class="a-up" style="--d:0.2s">300 km, o'rtacha 60 km/soat bo'lsin. Birinchi 120 km ga 2,5 soat ketdi.</p>
+  <svg viewBox="0 0 1000 220" class="a-fade" style="--d:0.1s;max-height:210px">
+    <text x="90" y="76" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="end">vaqt:</text><rect x="103" y="40" width="74" height="56" rx="6" fill="var(--red)" class="a-pop" style="--d:0.5s"/><rect x="183" y="40" width="74" height="56" rx="6" fill="var(--red)" class="a-pop" style="--d:0.7s"/><rect x="263" y="40" width="74" height="56" rx="6" fill="var(--red)" class="a-pop" style="--d:0.9s"/><rect x="343" y="40" width="74" height="56" rx="6" fill="var(--red)" class="a-pop" style="--d:1.1s"/><rect x="423" y="40" width="74" height="56" rx="6" fill="var(--red)" class="a-pop" style="--d:1.3s"/><rect x="503" y="40" width="74" height="56" rx="6" fill="var(--grn)" class="a-pop" style="--d:1.5s"/><rect x="583" y="40" width="74" height="56" rx="6" fill="var(--grn)" class="a-pop" style="--d:1.7s"/><rect x="663" y="40" width="74" height="56" rx="6" fill="var(--grn)" class="a-pop" style="--d:1.9s"/><rect x="743" y="40" width="74" height="56" rx="6" fill="var(--grn)" class="a-pop" style="--d:2.1s"/><rect x="823" y="40" width="74" height="56" rx="6" fill="var(--grn)" class="a-pop" style="--d:2.3s"/>
+    <text x="300" y="128" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.6s">2,5 soat sarflandi</text><text x="700" y="128" fill="var(--grn)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.6s">2,5 soat qoldi</text>
+    <rect x="100" y="160" width="320" height="26" rx="6" fill="var(--red)" class="a-left" style="--d:2.8s"/>
+    <rect x="420" y="160" width="480" height="26" rx="6" fill="var(--grn)" class="a-right" style="--d:3s"/>
+    <text x="260" y="214" fill="var(--red)" font-size="22" font-weight="800" text-anchor="middle">120 km</text><text x="660" y="214" fill="var(--grn)" font-size="22" font-weight="800" text-anchor="middle">180 km qoldi</text>
+    <text x="90" y="180" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="end">yo'l:</text>
+  </svg>
+  <p class="step">Butun yo'lga vaqt: $300 : 60 = 5$ soat → qoldi $5 - 2{,}5 = 2{,}5$ soat</p>
+  <p class="step ans">$180 : 2{,}5 = 72$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">4-misol: yo'lning qismi berilgan</h2>
+  <p class="a-up" style="--d:0.2s">$\frac{1}{3}$ qism — $2\frac{1}{4}$ soatda; qolgani — 72 km/soat bilan $3\frac{3}{4}$ soatda.</p>
+  <svg viewBox="0 0 1000 200" class="a-fade" style="--d:0.1s;max-height:190px">
+    <rect x="100" y="70" width="266.67" height="50" fill="var(--sky)" class="a-left" style="--d:0.4s"/>
+    <rect x="366.67" y="70" width="533.33" height="50" fill="var(--red)" class="a-right" style="--d:0.7s"/>
+    <line x1="633.33" y1="70" x2="633.33" y2="120" stroke="var(--bg)" stroke-width="4" stroke-dasharray="8 6" class="a-fade" style="--d:1s"/>
+    <text x="233" y="56" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.9s">1/3 · 2¼ soat</text><text x="633" y="56" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.1s">2/3 · 72 km/soat · 3¾ soat</text>
+    <text x="633" y="104" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.5s">270 km</text>
+    <text x="233" y="104" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.8s">135 km</text><text x="500" y="168" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">jami: 405 km, 6 soat</text>
+  </svg>
+  <p class="step">$72 \cdot 3\frac{3}{4} = 72 \cdot \frac{15}{4} = 270$ km — bu yo'lning $\frac{2}{3}$ qismi</p>
+  <p class="step">$\frac{1}{3}$ qism: $270 : 2 = 135$ km; &nbsp; butun yo'l: $135 \cdot 3 = 405$ km</p>
+  <p class="step ans">$v_{\text{o'rt}} = 405 : 6 = 67\frac{1}{2}$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">To'xtash vaqti ham hisobga olinadi</h2>
+  <svg viewBox="0 0 1000 240" class="a-fade" style="--d:0.1s;max-height:240px">
+    <g transform="translate(935 58)"><circle r="48" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><line x1="0" y1="-44" x2="0" y2="-32" stroke="var(--mut)" stroke-width="4"/><line x1="22" y1="-38.11" x2="19" y2="-32.91" stroke="var(--mut)" stroke-width="2"/><line x1="38.11" y1="-22" x2="32.91" y2="-19" stroke="var(--mut)" stroke-width="2"/><line x1="44" y1="0" x2="32" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="38.11" y1="22" x2="32.91" y2="19" stroke="var(--mut)" stroke-width="2"/><line x1="22" y1="38.11" x2="19" y2="32.91" stroke="var(--mut)" stroke-width="2"/><line x1="0" y1="44" x2="0" y2="32" stroke="var(--mut)" stroke-width="4"/><line x1="-22" y1="38.11" x2="-19" y2="32.91" stroke="var(--mut)" stroke-width="2"/><line x1="-38.11" y1="22" x2="-32.91" y2="19" stroke="var(--mut)" stroke-width="2"/><line x1="-44" y1="0" x2="-32" y2="0" stroke="var(--mut)" stroke-width="4"/><line x1="-38.11" y1="-22" x2="-32.91" y2="-19" stroke="var(--mut)" stroke-width="2"/><line x1="-22" y1="-38.11" x2="-19" y2="-32.91" stroke="var(--mut)" stroke-width="2"/><g class="hd20 mv"><circle r="44" fill="none"/><line x1="0" y1="8" x2="0" y2="-32" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g><circle r="5" fill="var(--ink)"/></g>
+    <rect x="40" y="130" width="920" height="46" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><line x1="50" y1="153" x2="950" y2="153" stroke="var(--mut)" stroke-width="3" stroke-dasharray="18 14"/>
+    <line x1="100" y1="184" x2="100" y2="204" stroke="var(--mut)" stroke-width="3"/><text x="100" y="230" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">0</text><line x1="600" y1="184" x2="600" y2="204" stroke="var(--mut)" stroke-width="3"/><text x="600" y="230" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">150 km</text><line x1="900" y1="184" x2="900" y2="204" stroke="var(--mut)" stroke-width="3"/><text x="900" y="230" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="middle">240 km</text>
+    <text x="350" y="100" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.5s">150 km, 2 soat</text>
+    <text x="760" y="100" fill="var(--grn)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:0.8s">90 km, 1,5 soat</text>
+    <g transform="translate(600 40)" class="a-pop" style="--d:1s"><g class="pulse"><circle r="30" fill="var(--red)"/><text x="0" y="9" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">STOP</text></g></g>
+    <text x="600" y="100" fill="var(--red)" font-size="20" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.1s">30 min</text>
+    <g transform="translate(100 164)"><g class="mv20 mv"><path d="M-50 -10 L-50 -28 Q-50 -34 -44 -34 L-28 -34 L-16 -52 L20 -52 L34 -34 L46 -32 Q52 -30 52 -24 L52 -10 Z" fill="var(--grn)"/><path d="M-12 -47 L17 -47 L27 -35 L-12 -35 Z" fill="var(--sky)" opacity=".85"/><circle cx="49" cy="-24" r="3" fill="var(--yel)"/><circle cx="-30" cy="-9" r="11" fill="var(--ink)"/><circle cx="-30" cy="-9" r="4" fill="var(--mut)"/><circle cx="30" cy="-9" r="11" fill="var(--ink)"/><circle cx="30" cy="-9" r="4" fill="var(--mut)"/></g></g>
+  </svg>
+  <p class="step">Jami masofa: $150 + 90 = 240$ km</p>
+  <p class="step">Jami vaqt: $2 + 0{,}5 + 1{,}5 = 4$ soat (dam olish ham!)</p>
+  <p class="step ans">$v_{\text{o'rt}} = 240 : 4 = 60$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Qiziqarli fakt: kim qanchalik tez?</h2>
+  <svg viewBox="0 0 1000 300" class="a-fade" style="--d:0.1s;max-height:290px">
+    <text x="240" y="62" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="end">Usain Bolt, 100 m</text><rect x="260" y="34" width="451.2" height="40" rx="8" fill="var(--red)" class="bar21a gx"/><text x="721.2" y="64" fill="var(--red)" font-size="24" font-weight="800" text-anchor="start" class="a-pop" style="--d:1.6s">≈ 37,6 km/soat</text>
+    <text x="240" y="152" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="end">K. Kiptum, marafon</text><rect x="260" y="124" width="252" height="40" rx="8" fill="var(--yel)" class="bar21a gx"/><text x="522" y="154" fill="var(--yel)" font-size="24" font-weight="800" text-anchor="start" class="a-pop" style="--d:1.8s">≈ 21 km/soat</text>
+    <text x="240" y="242" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="end">Piyoda</text><rect x="260" y="214" width="60" height="40" rx="8" fill="var(--sky)" class="bar21a gx"/><text x="330" y="244" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="start" class="a-pop" style="--d:2s">≈ 5 km/soat</text>
+  </svg>
+  <p class="step">Bolt: $100 : 9{,}58 \approx 10{,}4$ m/s $\approx 37{,}6$ km/soat (2009)</p>
+  <p class="step">Kiptum: 42,195 km — 2 soat 0 min 35 s, o'rtacha $\approx 21$ km/soat (2023)</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Boshqotirma: 90 km/soat yetadimi?</h2>
+  <p class="a-up" style="--d:0.2s">Yo'l 60 km. Birinchi yarmi (30 km) — 30 km/soat bilan.<br>Ikkinchi yarmida qancha tezlik bilan yursa, $v_{\text{o'rt}} = 60$ bo'ladi?</p>
+  <svg viewBox="0 0 1000 170" class="a-fade" style="--d:0.1s;max-height:170px">
+    <text x="140" y="72" fill="var(--mut)" font-size="22" font-weight="800" text-anchor="end">vaqt «byudjeti»:</text>
+    <rect x="160" y="40" width="720" height="50" rx="6" fill="none" stroke="var(--yel)" stroke-width="3"/>
+    <rect x="160" y="40" width="720" height="50" rx="6" fill="var(--red)" class="tb22 gx"/>
+    <text x="520" y="74" fill="var(--ink)" font-size="24" font-weight="900" text-anchor="middle">60 : 60 = 1 soat — butun yo'lga</text>
+    <g class="step"><text x="520" y="140" fill="var(--red)" font-size="26" font-weight="800" text-anchor="middle">30 : 30 = 1 soat — birinchi yarmining o'ziga ketdi!</text></g>
+  </svg>
+  <p class="step">Ikkinchi yarmiga <b>0 soat</b> qoldi — buni hech qanday tezlik bilan o'tib bo'lmaydi.</p>
+  <p class="step ans">Javob: mumkin emas! (90 — xato)</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz — 1</h2>
+  <p class="q a-up" style="--d:0.2s">Davron aka 40 km ni $\frac{1}{2}$ soatda, keyingi 120 km ni $1\frac{1}{2}$ soatda bosib o'tdi. O'rtacha tezligi qancha?</p>
+  <p class="step">Jami masofa: $40 + 120 = 160$ km</p>
+  <p class="step">Jami vaqt: $\frac{1}{2} + 1\frac{1}{2} = 2$ soat</p>
+  <p class="step ans">$160 : 2 = 80$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz — 2</h2>
+  <p class="q a-up" style="--d:0.2s">Bobur aka 2 soat 80 km/soat tezlik bilan yurdi. Qolgan yo'l 181 km,<br>butun yo'lga $5\frac{1}{2}$ soat ketdi. a) Jami masofa? b) O'rtacha tezlik?</p>
+  <p class="step">1-qism: $80 \cdot 2 = 160$ km</p>
+  <p class="step">a) $160 + 181 = 341$ km</p>
+  <p class="step">b) $341 : 5\frac{1}{2} = 341 \cdot \frac{2}{11} = 62$</p>
+  <p class="step ans">a) 341 km; &nbsp; b) 62 km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz — 3</h2>
+  <p class="q a-up" style="--d:0.2s">Shirin $3\frac{1}{2}$ soatda yo'lning $\frac{3}{5}$ qismini, qolganini 20 km/soat bilan<br>$1\frac{1}{2}$ soatda o'tdi. a) Jami masofa? b) O'rtacha tezlik?</p>
+  <p class="step">Qolgan $\frac{2}{5}$ qism: $20 \cdot 1\frac{1}{2} = 30$ km</p>
+  <p class="step">$\frac{1}{5}$ qism: $15$ km → butun yo'l: $15 \cdot 5 = 75$ km</p>
+  <p class="step">Jami vaqt: $3\frac{1}{2} + 1\frac{1}{2} = 5$ soat</p>
+  <p class="step ans">a) 75 km; &nbsp; b) $75 : 5 = 15$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob — 1</h2>
+  <p class="q a-up" style="--d:0.2s">1) Avtobus 300 km ni 5 soatda yurdi. O'rtacha tezligi?</p>
+  <p class="step ans">$300 : 5 = 60$ km/soat</p>
+  <p class="q a-up" style="--d:0.4s;margin-top:22px">2) 10 m/s — necha km/soat?</p>
+  <p class="step ans">$10 \cdot 3{,}6 = 36$ km/soat</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob — 2</h2>
+  <svg viewBox="0 0 1000 230" class="a-fade" style="--d:0.1s;max-height:220px">
+    <rect x="0" y="120" width="1000" height="100" fill="var(--soft)"/>
+    <clipPath id="rv25"><rect x="0" y="120" width="1000" height="100"/></clipPath><g clip-path="url(#rv25)"><g class="flow"><path d="M-160 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M-120 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M-80 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M-40 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M0 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M40 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M80 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M120 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M160 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M200 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M240 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M280 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M320 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M360 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M400 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M440 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M480 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M520 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M560 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M600 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M640 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M680 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M720 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M760 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M800 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M840 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M880 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M920 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/><path d="M960 150 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".7"/><path d="M1000 190 q20 -10 40 0 t40 0" fill="none" stroke="var(--sky)" stroke-width="3" opacity=".5"/></g></g>
+    <text x="980" y="112" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="end">oqim →</text>
+    <g transform="translate(150 140)"><g class="mv27 mv"><path d="M-44 -16 L44 -16 L30 2 L-30 2 Z" fill="var(--red)"/><line x1="0" y1="-16" x2="0" y2="-70" stroke="var(--ink)" stroke-width="4"/><path d="M3 -68 L36 -22 L3 -22 Z" fill="var(--ink)"/><path d="M-3 -60 L-30 -22 L-3 -22 Z" fill="var(--sky)"/></g></g>
+  </svg>
+  <p class="q a-up" style="--d:0.3s">Qayiq oqim bo'ylab 24 km ni 2 soatda, oqimga qarshi<br>xuddi shu 24 km ni 4 soatda suzdi. O'rtacha tezligi?</p>
+  <p class="step">Jami: $48$ km, $2 + 4 = 6$ soat</p>
+  <p class="step ans">$48 : 6 = 8$ km/soat (9 emas!)</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob — 3</h2>
+  <p class="q a-up" style="--d:0.2s">Ali: 1 soat 30 km/soat, yana 1 soat 50 km/soat.<br>Vali: 60 km ni 30 km/soat, yana 60 km ni 60 km/soat. Kim tezroq?</p>
+  <p class="step">Ali: $(30 + 50) : 2 = 40$ km/soat (vaqtlar teng)</p>
+  <p class="step">Vali: $120 : (2 + 1) = 40$ km/soat</p>
+  <p class="step ans">Ikkalasining o'rtacha tezligi bir xil — 40 km/soat!</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">$v_{\text{o'rt}} = S_{\text{jami}} : t_{\text{jami}}$</li>
+    <li class="step">Jadval: masofalar va vaqtlar qo'shiladi, tezliklar — yo'q</li>
+    <li class="step">$\frac{v_1 + v_2}{2}$ — faqat vaqtlar teng bo'lsa</li>
+    <li class="step">Borib-qaytish: 60 va 40 → <mark>48</mark> km/soat</li>
+    <li class="step">To'xtash vaqti jami vaqtga kiradi; birliklar mos bo'lsin</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:0.2s"><b>Vazifa</b>Uyga vazifada <mark>40 ta masala</mark> — saytdagi "Uyga vazifa" bo'limida yoki PDF'da.</div>
+  <div class="card fact a-up" style="--d:0.5s;margin-top:16px"><b>Tartib</b>Nazariya → sinf ishi → uyga vazifa (<mark>70%</mark> — test ochiladi) → test (<mark>90%</mark> — keyingi dars ochiladi)</div>
+  <p class="mut a-fade" style="--d:0.9s;margin-top:16px">Javobni son bilan yozing: 48 yoki 48 km/soat.<br>O'nli kasrni vergul bilan: 67,5.</p>
+</section>
+
+<section class="slide end">
+  <div class="big a-spin">🏁</div>
+  <h2 class="a-up" style="--d:0.4s">Barakalla! Jami masofa : jami vaqt —<br>endi bu formula sizniki!</h2>
+  <svg viewBox="0 0 1000 120" class="a-fade" style="--d:0.6s;width:900px">
+    <rect x="20" y="60" width="960" height="46" rx="6" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><line x1="30" y1="83" x2="970" y2="83" stroke="var(--mut)" stroke-width="3" stroke-dasharray="18 14"/>
+    <g transform="translate(940 60)"><line x1="0" y1="0" x2="0" y2="-56" stroke="var(--ink)" stroke-width="4"/><path d="M0 -56 L30 -47 L0 -38 Z" fill="var(--yel)" class="wiggle"/></g>
+    <g transform="translate(120 94)"><g class="mvE mv"><path d="M-50 -10 L-50 -28 Q-50 -34 -44 -34 L-28 -34 L-16 -52 L20 -52 L34 -34 L46 -32 Q52 -30 52 -24 L52 -10 Z" fill="var(--blue2)"/><path d="M-12 -47 L17 -47 L27 -35 L-12 -35 Z" fill="var(--sky)" opacity=".85"/><circle cx="49" cy="-24" r="3" fill="var(--yel)"/><circle cx="-30" cy="-9" r="11" fill="var(--ink)"/><circle cx="-30" cy="-9" r="4" fill="var(--mut)"/><circle cx="30" cy="-9" r="11" fill="var(--ink)"/><circle cx="30" cy="-9" r="4" fill="var(--mut)"/></g></g>
+  </svg>
+</section>
+
+</main>
+</body>
+</html>
