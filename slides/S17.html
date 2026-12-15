@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17-dars — Foizga doir masalalar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide title">
+  <span class="kicker a-down">3-bosqich · 17-dars</span>
+  <h1 class="a-up" style="--d:0.2s">Foizga doir masalalar</h1>
+  <p class="mut a-fade" style="--d:0.7s">Chegirma, bank, sharbat, sinf — hammasida foiz yashiringan. Bugun bosqichni yakunlaymiz!</p>
+  <div class="row" style="gap:14px;margin-top:10px">
+    <span class="chip a-pop" style="--d:1s">1%</span><span class="chip y a-pop" style="--d:1.15s">25%</span><span class="chip g a-pop" style="--d:1.3s">100%</span><span class="chip r a-pop" style="--d:1.45s">−15%</span><span class="chip o a-pop" style="--d:1.6s">3 : 2</span>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Uch asosiy masala: sonning foizi, foiziga ko'ra son, necha foiz</li>
+    <li class="step">Oshirish, kamaytirish va chegirma</li>
+    <li class="step">O'zgarish foizi va ketma-ket o'zgarishlar</li>
+    <li class="step">"Qolganining foizi", bank foizi, aralashmalar</li>
+    <li class="step">Nisbat va foiz, ulush o'zgaradigan masalalar</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Topishmoq: narx qayerga ketdi?</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.3s">Krossovka narxi <mark>50% ga oshdi</mark>.</p>
+      <p class="a-up" style="--d:0.6s">Bir oydan keyin yangi narx <mark>50% ga tushdi</mark>.</p>
+      <p class="q a-up" style="--d:0.9s">Narx avvalgi holiga qaytdimi?</p>
+      <p class="step mut">Ko'pchilik "ha" deydi... Siz-chi?</p>
+      <p class="step hl">Javobni "ketma-ket o'zgarishlar" slaydida topamiz.</p>
+    </div>
+    <svg viewBox="0 0 420 320" class="a-fade" style="--d:0.1s;width:440px;margin:0 auto">
+      <g class="wiggle"><path d="M60 80 L250 80 L320 160 L250 240 L60 240 Z" fill="none" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:0.3s"/>
+      <circle cx="250" cy="160" r="14" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:1.2s"/>
+      <text x="150" y="150" text-anchor="middle" fill="var(--ink)" font-size="34" font-weight="900" class="a-pop" style="--d:1.4s">+50%</text>
+      <text x="150" y="200" text-anchor="middle" fill="var(--red)" font-size="34" font-weight="900" class="a-pop" style="--d:1.8s">−50%</text></g>
+      <text x="370" y="70" text-anchor="middle" fill="var(--sky)" font-size="64" font-weight="900" class="float">?</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Foiz — yuzdan bir ulush</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>$1\% = \frac{1}{100}$ — butunning yuzdan bir qismi; $p\% = \frac{p}{100}$.</div>
+      <p class="step" style="margin-top:16px">100 katakdan 35 tasi bo'yalgan → <span class="hl">35%</span></p>
+      <p class="step">$35\% = \frac{35}{100} = \frac{7}{20}$, &nbsp; $120\% = \frac{6}{5}$</p>
+      <p class="step bl"><b>Asosiy savol: 100% nima?</b></p>
+    </div>
+    <svg viewBox="0 0 340 340" class="a-zoom" style="--d:0.1s;width:400px;margin:0 auto"><rect x="20" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="20" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="50" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="80" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="110" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="140" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="170" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="200" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="230" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="260" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="20" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="50" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="80" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="110" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="140" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="170" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="200" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="230" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="260" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="290" y="290" width="30" height="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="22" y="22" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.50s"/><rect x="22" y="52" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.54s"/><rect x="22" y="82" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.58s"/><rect x="22" y="112" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.62s"/><rect x="22" y="142" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.66s"/><rect x="22" y="172" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.70s"/><rect x="22" y="202" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.74s"/><rect x="22" y="232" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.78s"/><rect x="22" y="262" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.82s"/><rect x="22" y="292" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.86s"/><rect x="52" y="22" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.90s"/><rect x="52" y="52" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.94s"/><rect x="52" y="82" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:0.98s"/><rect x="52" y="112" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.02s"/><rect x="52" y="142" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.06s"/><rect x="52" y="172" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.10s"/><rect x="52" y="202" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.14s"/><rect x="52" y="232" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.18s"/><rect x="52" y="262" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.22s"/><rect x="52" y="292" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.26s"/><rect x="82" y="22" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.30s"/><rect x="82" y="52" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.34s"/><rect x="82" y="82" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.38s"/><rect x="82" y="112" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.42s"/><rect x="82" y="142" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.46s"/><rect x="82" y="172" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.50s"/><rect x="82" y="202" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.54s"/><rect x="82" y="232" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.58s"/><rect x="82" y="262" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.62s"/><rect x="82" y="292" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.66s"/><rect x="112" y="22" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.70s"/><rect x="112" y="52" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.74s"/><rect x="112" y="82" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.78s"/><rect x="112" y="112" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.82s"/><rect x="112" y="142" width="26" height="26" rx="4" fill="var(--blue2)" class="a-pop" style="--d:1.86s"/><rect x="20" y="20" width="300" height="300" fill="none" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:0.2s"/></svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Uch asosiy masala</h2>
+  <p class="a-up" style="--d:0.2s">Hammasi bitta tenglikdan: $\text{qism} = \text{butun} \cdot \frac{p}{100}$</p>
+  <div class="center">
+    <table class="t a-up" style="--d:0.5s">
+      <tr><th>Ma'lum</th><th>So'raladi</th><th>Amal</th></tr>
+      <tr class="step"><td>butun $a$, foiz $p$</td><td>qism</td><td>$a \cdot \frac{p}{100}$</td></tr>
+      <tr class="step"><td>qism $b$, foiz $p$</td><td>butun</td><td>$b : \frac{p}{100}$</td></tr>
+      <tr class="step"><td>qism $b$, butun $a$</td><td>necha foiz?</td><td>$\frac{b}{a} \cdot 100\%$</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">"1% usuli": 240 ning 35% i</h2>
+  <svg viewBox="0 0 900 200" class="a-fade" style="--d:0.1s;width:980px;margin:0 auto">
+    <rect x="20" y="30" width="800" height="56" rx="8" fill="none" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:0.2s"/>
+    <text x="420" y="68" text-anchor="middle" fill="var(--ink)" font-size="28" font-weight="800" class="a-fade" style="--d:0.8s">100% → 240</text>
+    <rect x="20" y="110" width="8" height="56" fill="var(--yel)" class="a-pop" style="--d:1.3s"/>
+    <text x="40" y="148" fill="var(--yel)" font-size="24" font-weight="800" class="a-left" style="--d:1.5s">1% → 2,4</text>
+    <rect x="300" y="110" width="280" height="56" rx="8" fill="var(--red)" fill-opacity="0.5" stroke="var(--red)" stroke-width="3" class="a-right" style="--d:2s"/>
+    <text x="440" y="148" text-anchor="middle" fill="var(--ink)" font-size="24" font-weight="800" class="a-pop" style="--d:2.4s">35% → 84</text>
+  </svg>
+  <div class="cols" style="margin-top:6px">
+    <div>
+      <p class="step">1% → $240 : 100 = 2{,}4$</p>
+      <p class="step">35% → $2{,}4 \cdot 35 = 84$</p>
+    </div>
+    <div>
+      <p class="step">Kasr usuli: $240 \cdot \frac{7}{20} = 84$</p>
+      <p class="step ans">Javob: 84</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Butunni topish va "necha foiz?"</h2>
+  <div class="cols">
+    <div class="card def a-up" style="--d:0.2s"><b>Foiziga ko'ra son</b>
+      <p class="q" style="margin-bottom:8px">Sonning 15% i 36. Son?</p>
+      <p class="step">1% → $36 : 15 = 2{,}4$</p>
+      <p class="step">100% → $2{,}4 \cdot 100 = 240$</p>
+      <p class="step ans">240</p>
+    </div>
+    <div class="card fact a-up" style="--d:0.5s"><b>Necha foiz?</b>
+      <p class="q" style="margin-bottom:8px">42 soni 120 ning necha foizi?</p>
+      <p class="step">$\frac{42}{120} = \frac{7}{20}$</p>
+      <p class="step">$\frac{7}{20} \cdot 100\% = 35\%$</p>
+      <p class="step ans">35%</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Oshirish va kamaytirish</h2>
+  <svg viewBox="0 0 1000 250" class="a-fade" style="--d:0.1s;width:1040px;margin:0 auto">
+    <text x="10" y="52" fill="var(--mut)" font-size="22">o'tgan yil</text>
+    <rect x="150" y="25" width="600" height="44" rx="6" fill="var(--blue2)" fill-opacity="0.35" stroke="var(--blue2)" stroke-width="3" class="a-right" style="--d:0.2s"/>
+    <text x="450" y="56" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800">100% = 2200</text>
+    <text x="10" y="117" fill="var(--mut)" font-size="22">bu yil</text>
+    <rect x="150" y="90" width="600" height="44" rx="6" fill="var(--blue2)" fill-opacity="0.35" stroke="var(--blue2)" stroke-width="3" class="a-right" style="--d:0.5s"/>
+    <rect x="750" y="90" width="120" height="44" rx="6" fill="var(--red)" fill-opacity="0.55" stroke="var(--red)" stroke-width="3" class="a-left" style="--d:1.1s"/>
+    <text x="810" y="120" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800" class="a-pop" style="--d:1.5s">+20%</text>
+    <text x="935" y="120" text-anchor="middle" fill="var(--yel)" font-size="24" font-weight="900" class="a-pop" style="--d:1.9s">2640</text>
+    <text x="10" y="200" fill="var(--mut)" font-size="22">seshanba</text>
+    <rect x="150" y="175" width="480" height="44" rx="6" fill="var(--grn)" fill-opacity="0.35" stroke="var(--grn)" stroke-width="3" class="a-right" style="--d:2.2s"/>
+    <rect x="630" y="175" width="120" height="44" rx="6" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="8 6" class="a-fade" style="--d:2.6s"/>
+    <text x="690" y="205" text-anchor="middle" fill="var(--red)" font-size="20" font-weight="800" class="a-pop" style="--d:2.8s">−20%</text>
+    <text x="390" y="205" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800" class="a-pop" style="--d:3s">80% = 96 kg</text>
+  </svg>
+  <div class="card rule a-up" style="--d:0.4s;margin-top:4px"><b>Qoida</b>$p\%$ ga oshirish: $\times \frac{100+p}{100}$; &nbsp; $p\%$ ga kamaytirish: $\times \frac{100-p}{100}$</div>
+  <p class="step">$2200 \cdot 1{,}2 = 2640$ &nbsp;·&nbsp; $120 \cdot 0{,}8 = 96$</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Chegirma: 420 000 so'mlik soat, −15%</h2>
+  <div class="cols">
+    <svg viewBox="0 0 440 320" class="a-fade" style="--d:0.1s;width:460px;margin:0 auto">
+      <path d="M40 60 L300 60 L390 160 L300 260 L40 260 Z" fill="var(--blue2)" fill-opacity="0.2" stroke="var(--sky)" stroke-width="5" pathLength="1" class="draw" style="--d:0.2s"/>
+      <circle cx="300" cy="160" r="14" fill="none" stroke="var(--sky)" stroke-width="4"/>
+      <text x="165" y="130" text-anchor="middle" fill="var(--mut)" font-size="40" font-weight="900" class="a-fade" style="--d:0.8s">420 000</text>
+      <line x1="60" y1="118" x2="270" y2="118" stroke="var(--red)" stroke-width="6" pathLength="1" class="draw" style="--d:1.8s"/>
+      <text x="165" y="205" text-anchor="middle" fill="var(--yel)" font-size="46" font-weight="900" class="a-pop" style="--d:2.4s">357 000</text>
+      <g class="a-spin" style="--d:1.2s"><g class="pulse"><circle cx="370" cy="50" r="46" fill="var(--red)"/><text x="370" y="62" text-anchor="middle" fill="var(--ink)" font-size="30" font-weight="900">−15%</text></g></g>
+    </svg>
+    <div>
+      <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>Chegirma foizi <b>dastlabki</b> narxdan olinadi.</div>
+      <p class="step" style="margin-top:14px">To'lanadi: $100\% - 15\% = 85\%$</p>
+      <p class="step">$420\,000 \cdot 0{,}85 = 357\,000$</p>
+      <p class="step">yoki: $420\,000 - 63\,000 = 357\,000$</p>
+      <p class="step ans">357 000 so'm</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Chegirmagacha narx qancha edi?</h2>
+  <p class="q a-up" style="--d:0.2s">20% chegirma bilan telefon 600 000 so'm. Dastlabki narx?</p>
+  <svg viewBox="0 0 1000 150" class="a-fade" style="--d:0.3s;width:1000px;margin:0 auto">
+    <rect x="20" y="30" width="190" height="56" fill="var(--blue2)" fill-opacity="0.4" stroke="var(--blue2)" stroke-width="3" class="a-pop" style="--d:0.6s"/>
+    <rect x="210" y="30" width="190" height="56" fill="var(--blue2)" fill-opacity="0.4" stroke="var(--blue2)" stroke-width="3" class="a-pop" style="--d:0.8s"/>
+    <rect x="400" y="30" width="190" height="56" fill="var(--blue2)" fill-opacity="0.4" stroke="var(--blue2)" stroke-width="3" class="a-pop" style="--d:1s"/>
+    <rect x="590" y="30" width="190" height="56" fill="var(--blue2)" fill-opacity="0.4" stroke="var(--blue2)" stroke-width="3" class="a-pop" style="--d:1.2s"/>
+    <rect x="780" y="30" width="190" height="56" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="8 6" class="a-pop" style="--d:1.6s"/>
+    <text x="115" y="66" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:2.2s">150 000</text>
+    <text x="305" y="66" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:2.3s">150 000</text>
+    <text x="495" y="66" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:2.4s">150 000</text>
+    <text x="685" y="66" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:2.5s">150 000</text>
+    <text x="875" y="66" text-anchor="middle" fill="var(--red)" font-size="22" font-weight="800" class="a-fade" style="--d:2.6s">chegirma</text>
+    <line x1="20" y1="110" x2="780" y2="110" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.4s"/>
+    <text x="400" y="140" text-anchor="middle" fill="var(--yel)" font-size="22" font-weight="800" class="a-fade" style="--d:1.8s">80% = 600 000 so'm</text>
+  </svg>
+  <p class="step">20% → $600\,000 : 4 = 150\,000$; &nbsp; 100% → $150\,000 \cdot 5 = 750\,000$</p>
+  <p class="step ans">Dastlabki narx: 750 000 so'm</p>
+  <p class="step">Tohir aka 630 000 ga oldi: $\frac{120\,000}{750\,000} \cdot 100\% = 16\%$ chegirma</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xato</h2>
+  <div class="card rule a-up" style="--d:0.2s"><b>Diqqat!</b>
+    <p class="step"><span class="rd">✗</span> "20% chegirmadan keyin 600 000 — demak $600\,000 \cdot 1{,}2 = 720\,000$"</p>
+    <p class="step"><span class="gr">✓</span> 600 000 — dastlabki narxning 80% i: $600\,000 : 0{,}8 = 750\,000$</p>
+    <p class="step"><span class="rd">✗</span> 30% li va 10% li eritma → "40%" yoki "20%"</p>
+    <p class="step"><span class="gr">✓</span> Modda massalarini qo'shamiz, foizlarni emas!</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">O'zgarish foizi</h2>
+  <div class="card rule a-up" style="--d:0.2s"><b>Qoida</b>$$\text{o'zgarish foizi} = \frac{\text{yangi} - \text{dastlabki}}{\text{dastlabki}} \cdot 100\%$$</div>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:0.5s">Maosh: 64 000 → 72 000 so'm</p>
+      <p class="step">O'sish: $72\,000 - 64\,000 = 8000$</p>
+      <p class="step">$\frac{8000}{64\,000} = \frac{1}{8}$</p>
+      <p class="step ans">+12,5%</p>
+    </div>
+    <svg viewBox="0 0 420 240" class="a-fade" style="--d:0.3s;width:420px;margin:0 auto">
+      <line x1="20" y1="220" x2="400" y2="220" stroke="var(--line)" stroke-width="3"/>
+      <rect x="60" y="60" width="100" height="160" fill="var(--blue2)" fill-opacity="0.45" stroke="var(--blue2)" stroke-width="3" class="a-up" style="--d:0.6s"/>
+      <rect x="260" y="40" width="100" height="180" fill="var(--grn)" fill-opacity="0.45" stroke="var(--grn)" stroke-width="3" class="a-up" style="--d:1s"/>
+      <text x="110" y="48" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:0.9s">64 000</text>
+      <text x="310" y="28" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:1.3s">72 000</text>
+      <path d="M165 120 Q210 60 250 90" fill="none" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:1.5s"/>
+      <polygon points="252,92 236,92 246,78" fill="var(--yel)" class="a-pop" style="--d:2.5s"/>
+      <text x="210" y="150" text-anchor="middle" fill="var(--yel)" font-size="24" font-weight="900" class="pulse" style="--d:2.6s">+12,5%</text>
+    </svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Ketma-ket o'zgarishlar</h2>
+  <div class="cols">
+    <svg viewBox="0 0 440 300" class="a-fade" style="--d:0.1s;width:440px;margin:0 auto">
+      <line x1="20" y1="260" x2="420" y2="260" stroke="var(--line)" stroke-width="3"/>
+      <rect x="40" y="110" width="100" height="150" fill="var(--blue2)" fill-opacity="0.45" stroke="var(--blue2)" stroke-width="3" class="a-up" style="--d:0.3s"/>
+      <rect x="170" y="80" width="100" height="180" fill="var(--red)" fill-opacity="0.45" stroke="var(--red)" stroke-width="3" class="a-up" style="--d:0.9s"/>
+      <rect x="300" y="116" width="100" height="144" fill="var(--grn)" fill-opacity="0.45" stroke="var(--grn)" stroke-width="3" class="a-up" style="--d:1.5s"/>
+      <line x1="40" y1="110" x2="400" y2="110" stroke="var(--yel)" stroke-width="2" stroke-dasharray="6 5" pathLength="1" class="draw" style="--d:2s"/>
+      <text x="90" y="98" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800" class="a-fade" style="--d:0.6s">50 000</text>
+      <text x="220" y="68" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800" class="a-fade" style="--d:1.2s">60 000</text>
+      <text x="350" y="150" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800" class="a-fade" style="--d:1.8s">48 000</text>
+      <text x="220" y="288" text-anchor="middle" fill="var(--mut)" font-size="20">+20%</text>
+      <text x="350" y="288" text-anchor="middle" fill="var(--mut)" font-size="20">−20%</text>
+    </svg>
+    <div>
+      <p class="step">Ikkinchi 20% — <b>yangi</b> narxdan (60 000 dan)</p>
+      <div class="card rule step"><b>Qoida</b>Ko'paytuvchilar ko'paytiriladi: $1{,}2 \cdot 0{,}8 = 0{,}96$ → 4% ga kamaydi</div>
+      <p class="step" style="margin-top:12px">Topishmoq: $1{,}5 \cdot 0{,}5 = 0{,}75$</p>
+      <p class="step ans">Narx qaytmaydi — 25% ga arzonlashdi!</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">"Qolganining foizi"</h2>
+  <p class="q a-up" style="--d:0.2s">Umid pulining 20% iga ko'ylak (35 000), qolgan pulining 30% iga shim oldi.</p>
+  <svg viewBox="0 0 1000 170" class="a-fade" style="--d:0.3s;width:1000px;margin:0 auto">
+    <rect x="20" y="40" width="190" height="56" fill="var(--red)" fill-opacity="0.5" stroke="var(--red)" stroke-width="3" class="a-pop" style="--d:0.6s"/>
+    <rect x="210" y="40" width="228" height="56" fill="var(--yel)" fill-opacity="0.45" stroke="var(--yel)" stroke-width="3" class="a-pop" style="--d:2s"/>
+    <rect x="438" y="40" width="532" height="56" fill="none" stroke="var(--sky)" stroke-width="3" class="a-fade" style="--d:1s"/>
+    <text x="115" y="76" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:0.8s">20%</text>
+    <text x="324" y="76" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800" class="a-fade" style="--d:2.3s">shim ?</text>
+    <text x="704" y="76" text-anchor="middle" fill="var(--mut)" font-size="22" font-weight="800" class="a-fade" style="--d:2.5s">qoldi</text>
+    <line x1="210" y1="120" x2="970" y2="120" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:1.2s"/>
+    <text x="590" y="155" text-anchor="middle" fill="var(--sky)" font-size="22" font-weight="800" class="a-fade" style="--d:1.6s">qolgan pul = 80%</text>
+  </svg>
+  <p class="step">Shim: $80\% \cdot 0{,}3 = 24\%$ (butun pulning!)</p>
+  <p class="step">1% → $35\,000 : 20 = 1750$; &nbsp; 24% → $1750 \cdot 24 = 42\,000$</p>
+  <p class="step ans">Shim: 42 000 so'm</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Bank foizi: pul o'sadi</h2>
+  <div class="cols">
+    <div>
+      <div class="card def a-up" style="--d:0.2s"><b>Murakkab foiz</b>Foiz har yili omonatga qo'shiladi, keyingi yil foiz yangi summadan.</div>
+      <p class="q a-up" style="--d:0.5s;margin-top:12px">1 000 000 so'm, yiliga 10%</p>
+      <p class="step">1-yil: $1\,000\,000 \cdot 1{,}1 = 1\,100\,000$</p>
+      <p class="step">2-yil: $1\,100\,000 \cdot 1{,}1 = 1\,210\,000$</p>
+      <p class="step mut">Oddiy foizda: 1 200 000 bo'lardi</p>
+    </div>
+    <svg viewBox="0 0 440 330" class="a-fade" style="--d:0.1s;width:440px;margin:0 auto">
+      <line x1="20" y1="290" x2="420" y2="290" stroke="var(--line)" stroke-width="3"/>
+      <rect x="40" y="140" width="100" height="150" fill="var(--blue2)" fill-opacity="0.45" stroke="var(--blue2)" stroke-width="3" class="a-up" style="--d:0.3s"/>
+      <rect x="170" y="125" width="100" height="165" fill="var(--blue2)" fill-opacity="0.45" stroke="var(--blue2)" stroke-width="3" class="a-up" style="--d:0.8s"/>
+      <rect x="300" y="108.5" width="100" height="181.5" fill="var(--grn)" fill-opacity="0.5" stroke="var(--grn)" stroke-width="3" class="a-up" style="--d:1.3s"/>
+      <text x="90" y="130" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="800" class="a-fade" style="--d:0.6s">1 000 000</text>
+      <text x="220" y="115" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="800" class="a-fade" style="--d:1.1s">1 100 000</text>
+      <text x="350" y="98" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="800" class="a-fade" style="--d:1.6s">1 210 000</text>
+      <text x="90" y="316" text-anchor="middle" fill="var(--mut)" font-size="18">boshida</text>
+      <text x="220" y="316" text-anchor="middle" fill="var(--mut)" font-size="18">1 yil</text>
+      <text x="350" y="316" text-anchor="middle" fill="var(--mut)" font-size="18">2 yil</text>
+      <g class="float"><circle cx="350" cy="40" r="24" fill="var(--yel)"/><text x="350" y="49" text-anchor="middle" fill="var(--line)" font-size="24" font-weight="900">%</text></g>
+      <g class="float" style="--d:1s"><circle cx="220" cy="55" r="18" fill="var(--yel)" fill-opacity="0.7"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Aralashmalar: shakar necha foiz?</h2>
+  <svg viewBox="0 0 1000 260" class="a-fade" style="--d:0.1s;width:960px;margin:0 auto">
+    <path d="M60 40 L60 200 L240 200 L240 40" fill="none" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:0.2s"/>
+    <rect x="63" y="100" width="174" height="97" fill="var(--yel)" fill-opacity="0.55" class="a-up" style="--d:0.7s"/>
+    <text x="150" y="155" text-anchor="middle" fill="var(--ink)" font-size="24" font-weight="900" class="a-pop" style="--d:1.2s">60 g</text>
+    <text x="150" y="235" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800">200 g · 30%</text>
+    <text x="300" y="135" text-anchor="middle" fill="var(--ink)" font-size="44" font-weight="900">+</text>
+    <path d="M360 40 L360 200 L540 200 L540 40" fill="none" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:0.5s"/>
+    <rect x="363" y="70" width="174" height="127" fill="var(--yel)" fill-opacity="0.2" class="a-up" style="--d:1s"/>
+    <text x="450" y="145" text-anchor="middle" fill="var(--ink)" font-size="24" font-weight="900" class="a-pop" style="--d:1.5s">30 g</text>
+    <text x="450" y="235" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="800">300 g · 10%</text>
+    <text x="600" y="135" text-anchor="middle" fill="var(--ink)" font-size="44" font-weight="900">=</text>
+    <path d="M660 10 L660 200 L940 200 L940 10" fill="none" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:1.8s"/>
+    <rect x="663" y="30" width="274" height="167" fill="var(--yel)" fill-opacity="0.35" class="a-up" style="--d:2.3s"/>
+    <text x="800" y="120" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="900" class="a-pop" style="--d:2.7s">90 g</text>
+    <text x="800" y="235" text-anchor="middle" fill="var(--yel)" font-size="24" font-weight="900" class="a-pop" style="--d:3s">500 g · ?%</text>
+  </svg>
+  <p class="step">Shakar: $60 + 30 = 90$ g; &nbsp; sirop: $200 + 300 = 500$ g</p>
+  <p class="step ans">$\frac{90}{500} \cdot 100\% = 18\%$</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Nisbat va foiz</h2>
+  <div class="cols">
+    <svg viewBox="0 0 300 300" class="a-zoom" style="--d:0.1s;width:360px;margin:0 auto">
+      <circle cx="150" cy="150" r="120" fill="var(--blue2)" fill-opacity="0.45" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:0.2s"/>
+      <path d="M150 150 L150 30 A120 120 0 0 1 220.53 247.08 Z" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.2s"/>
+      <text x="212" y="140" text-anchor="middle" fill="var(--ink)" font-size="28" font-weight="900" class="a-pop" style="--d:1.6s">40%</text>
+      <text x="95" y="165" text-anchor="middle" fill="var(--ink)" font-size="28" font-weight="900" class="a-pop" style="--d:1.9s">60%</text>
+    </svg>
+    <div>
+      <div class="card rule a-up" style="--d:0.2s"><b>Qoida</b>$a : b$ → $\frac{a}{a+b} \cdot 100\%$ va $\frac{b}{a+b} \cdot 100\%$</div>
+      <p class="step" style="margin-top:12px">Qizlar : o'g'illar $= 2 : 3$ → 5 bo'lak, 1 bo'lak = 20%</p>
+      <p class="step">Qizlar 40%, o'g'illar 60%</p>
+      <p class="step">$2 : 3 : 5$ → 20%, 30%, 50%</p>
+      <p class="step">25% va 75% → $1 : 3$</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Ulush o'zgarganda — o'zgarmaganiga tayaning</h2>
+  <p class="q a-up" style="--d:0.2s">20 ta gul: 70% atirgul. Bir nechta atirgul berilgach, atirgul 60% bo'ldi. Nechta berilgan?</p>
+  <svg viewBox="0 0 1000 160" class="a-fade" style="--d:0.3s;width:980px;margin:0 auto">
+    <text x="10" y="52" fill="var(--mut)" font-size="20">oldin</text>
+    <rect x="110" y="25" width="560" height="44" fill="var(--red)" fill-opacity="0.5" stroke="var(--red)" stroke-width="3" class="a-right" style="--d:0.5s"/>
+    <rect x="670" y="25" width="240" height="44" fill="var(--grn)" fill-opacity="0.5" stroke="var(--grn)" stroke-width="3" class="a-left" style="--d:0.8s"/>
+    <text x="390" y="55" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800">atirgul 14 (70%)</text>
+    <text x="790" y="55" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800">lola 6</text>
+    <text x="10" y="127" fill="var(--mut)" font-size="20">keyin</text>
+    <rect x="110" y="100" width="360" height="44" fill="var(--red)" fill-opacity="0.5" stroke="var(--red)" stroke-width="3" class="a-right" style="--d:1.6s"/>
+    <rect x="470" y="100" width="240" height="44" fill="var(--grn)" fill-opacity="0.5" stroke="var(--grn)" stroke-width="3" class="a-left" style="--d:1.9s"/>
+    <text x="290" y="130" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800" class="a-fade" style="--d:2.2s">atirgul ? (60%)</text>
+    <text x="590" y="130" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="800" class="a-fade" style="--d:2.2s">lola 6 (40%)</text>
+  </svg>
+  <p class="step">Lolalar o'zgarmadi: 40% → 6, demak 100% → 15 ta gul</p>
+  <p class="step">Atirgul qoldi: $15 - 6 = 9$; berilgan: $14 - 9 = 5$</p>
+  <p class="step ans">5 ta atirgul</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <p class="q a-up" style="--d:0.2s">Sinfda 40% o'quvchi qiz. O'g'il bolalar qizlardan 6 ta ko'p. Sinfda nechta o'quvchi bor?</p>
+  <p class="step">O'g'il bolalar: $100\% - 40\% = 60\%$</p>
+  <p class="step">Farq: $60\% - 40\% = 20\%$ → 6 o'quvchi</p>
+  <p class="step">100% → $6 \cdot 5 = 30$</p>
+  <p class="step">Tekshiruv: 12 qiz, 18 o'g'il, farq 6 ✓</p>
+  <p class="step ans">30 ta o'quvchi</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <p class="q a-up" style="--d:0.2s">15% chegirmadan keyin velosiped 340 000 so'm. Chegirmagacha narxi qancha?</p>
+  <p class="step">340 000 — dastlabki narxning $100\% - 15\% = 85\%$ i</p>
+  <p class="step">1% → $340\,000 : 85 = 4000$</p>
+  <p class="step">100% → $4000 \cdot 100 = 400\,000$</p>
+  <p class="step rd">$340\,000 \cdot 1{,}15 = 391\,000$ — noto'g'ri yo'l!</p>
+  <p class="step ans">400 000 so'm</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <p class="q a-up" style="--d:0.2s">40 ta gulning 75% i atirgul, qolgani lola. Bir nechta atirgul olingach, atirgullar 60% bo'lib qoldi. Nechta atirgul olingan?</p>
+  <p class="step">Atirgul: $40 \cdot 0{,}75 = 30$, lola: 10</p>
+  <p class="step">Lolalar endi 40%: 40% → 10, 100% → 25 ta gul</p>
+  <p class="step">Atirgul qoldi: $25 - 10 = 15$</p>
+  <p class="step ans">Olingan: $30 - 15 = 15$ ta</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <p class="q a-up" style="--d:0.2s">500 ning 8% i = ?</p>
+  <p class="step ans">$5 \cdot 8 = 40$</p>
+  <p class="q a-up" style="--d:0.5s;margin-top:36px">Sonning 25% i 30 ga teng. Son = ?</p>
+  <p class="step ans">$30 \cdot 4 = 120$</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <p class="q a-up" style="--d:0.2s">60 dan 75 ga o'sish necha foiz?</p>
+  <p class="step ans">$\frac{15}{60} = 25\%$</p>
+  <p class="q a-up" style="--d:0.5s;margin-top:36px">30% chegirmadan keyin narx 140 000 so'm. Dastlabki narx?</p>
+  <p class="step ans">$140\,000 : 0{,}7 = 200\,000$ so'm</p>
+</section>
+
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <p class="q a-up" style="--d:0.2s">Narx ikki marta ketma-ket 10% dan oshdi. Jami necha foiz?</p>
+  <p class="step ans">$1{,}1 \cdot 1{,}1 = 1{,}21$ → 21%</p>
+  <p class="q a-up" style="--d:0.5s;margin-top:36px">100 g 20% li eritmaga 100 g suv qo'shildi. Endi necha foiz?</p>
+  <p class="step ans">$\frac{20}{200} = 10\%$</p>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">Avval so'rang: <b>100% nima?</b></li>
+    <li class="step">Qism $= a \cdot \frac{p}{100}$; butun $= b : \frac{p}{100}$; foiz $= \frac{b}{a} \cdot 100\%$</li>
+    <li class="step">Oshirish $\times\frac{100+p}{100}$, kamaytirish $\times\frac{100-p}{100}$; chegirma — dastlabki narxdan</li>
+    <li class="step">Ketma-ket o'zgarish: ko'paytuvchilar ko'paytiriladi</li>
+    <li class="step">"Qolganining" — foizdan foiz; murakkab foiz — har yil $\times\left(1+\frac{p}{100}\right)$</li>
+    <li class="step">Aralashmada massalarni qo'shing; $a : b$ → $\frac{a}{a+b} \cdot 100\%$</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:0.2s"><b>Vazifa</b>Uyga vazifada <mark>40 ta masala</mark> — saytdagi "Uyga vazifa" bo'limida yoki PDF'da. Foiz javoblarini belgisiz, faqat son bilan yozing.</div>
+  <div class="card def a-up" style="--d:0.5s;margin-top:18px"><b>Tartib</b>Nazariya → sinf ishi → uyga vazifa (<mark>70%</mark> dan ko'p to'g'ri bo'lsa test ochiladi) → test.</div>
+  <div class="card fact a-up" style="--d:0.8s;margin-top:18px"><b>Test</b>Testdan <mark>90%</mark> dan o'tsangiz — keyingi dars ochiladi!</div>
+</section>
+
+<section class="slide end">
+  <div class="big a-spin">%</div>
+  <h2 class="a-up" style="--d:0.4s">Barakalla! "Nisbat va foiz" bosqichi yakunlandi</h2>
+  <svg viewBox="0 0 620 160" style="width:620px">
+    <line x1="40" y1="130" x2="580" y2="130" stroke="var(--line)" stroke-width="3"/>
+    <rect x="70" y="90" width="70" height="40" fill="var(--blue2)" class="a-up" style="--d:0.5s"/>
+    <rect x="180" y="70" width="70" height="60" fill="var(--sky)" class="a-up" style="--d:0.7s"/>
+    <rect x="290" y="50" width="70" height="80" fill="var(--grn)" class="a-up" style="--d:0.9s"/>
+    <rect x="400" y="30" width="70" height="100" fill="var(--yel)" class="a-up" style="--d:1.1s"/>
+    <path d="M80 80 L215 60 L325 40 L520 10" fill="none" stroke="var(--red)" stroke-width="5" pathLength="1" class="draw" style="--d:1.3s"/>
+    <g class="float"><circle cx="530" cy="30" r="22" fill="var(--red)"/><text x="530" y="39" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="900">★</text></g>
+  </svg>
+  <p class="mut a-fade" style="--d:1.8s">Keyingi bosqichda yangi mavzular kutmoqda!</p>
+</section>
+
+</main>
+</body>
+</html>

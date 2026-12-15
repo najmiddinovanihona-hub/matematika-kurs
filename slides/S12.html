@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12-dars: Nisbatga doir masalalar — prezentatsiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title">
+  <span class="kicker a-down">3-bosqich · 12-dars</span>
+  <h1 class="a-up" style="--d:0.2s">Nisbatga doir masalalar</h1>
+  <p class="mut a-fade" style="--d:0.7s">Bitta bo'lakni topsangiz — hamma narsani topasiz!</p>
+  <div class="row" style="gap:14px;margin-top:10px">
+    <span class="chip a-pop" style="--d:1s">3</span><span class="chip o a-pop" style="--d:1.15s">:</span><span class="chip r a-pop" style="--d:1.3s">7</span><span class="chip o a-pop" style="--d:1.45s">→</span><span class="chip y a-pop" style="--d:1.6s">1 bo'lak</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Kasrni nisbatga va nisbatni kasrga o'girish</li>
+    <li class="step">Chizma-model va "1 bo'lak" usuli</li>
+    <li class="step">Yig'indi yoki ayirma ma'lum bo'lgan masalalar</li>
+    <li class="step">"Birining qismi ikkinchisining qismiga teng" masalalari</li>
+    <li class="step">Retsept va aralashmalar</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq: ona va qiz</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.3s">Ona va qizning yoshlari <mark>$8 : 3$</mark> nisbatda.</p>
+      <p class="a-up" style="--d:0.6s">Ona qizidan <mark>30 yosh</mark> katta.</p>
+      <p class="q a-up" style="--d:0.9s">Qiz necha yoshda?</p>
+      <p class="step mut">Ona 8 yoshda, qiz 3 yoshda emas-ku!</p>
+      <p class="step hl">Javobni dars davomida birga topamiz.</p>
+    </div>
+    <svg viewBox="0 0 420 320" class="a-fade" style="--d:0.1s;width:440px;margin:0 auto">
+      <g class="a-pop" style="--d:0.3s"><circle cx="120" cy="80" r="40" fill="var(--blue2)" fill-opacity="0.35" stroke="var(--sky)" stroke-width="4"/><rect x="70" y="130" width="100" height="150" rx="30" fill="var(--blue2)" fill-opacity="0.35" stroke="var(--sky)" stroke-width="4"/></g>
+      <g class="a-pop" style="--d:0.6s"><circle cx="300" cy="150" r="30" fill="var(--red)" fill-opacity="0.35" stroke="var(--red)" stroke-width="4"/><rect x="262" y="188" width="76" height="92" rx="24" fill="var(--red)" fill-opacity="0.35" stroke="var(--red)" stroke-width="4"/></g>
+      <text x="120" y="312" fill="var(--sky)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.9s">8 bo'lak</text>
+      <text x="300" y="312" fill="var(--red)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.1s">3 bo'lak</text>
+      <g class="float"><text x="210" y="60" fill="var(--yel)" font-size="56" font-weight="900" text-anchor="middle">?</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2 class="a-left">Nisbat va kasr — bir xil gap</h2>
+  <div class="card def a-up" style="--d:0.2s"><b>Ta'rif</b>$A : B = m : n$ bo'lsa, $A$ — $m$ ta, $B$ — $n$ ta <b>teng bo'lak</b>.</div>
+  <svg viewBox="0 0 900 190" class="a-fade" style="--d:0.3s;width:900px;margin:14px auto 0">
+    <text x="10" y="50" fill="var(--ink)" font-size="28" font-weight="800">Farrux</text>
+    <rect x="150" y="20" width="70" height="44" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:0.5s"/>
+    <rect x="220" y="20" width="70" height="44" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:0.65s"/>
+    <rect x="290" y="20" width="70" height="44" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:0.8s"/>
+    <text x="10" y="130" fill="var(--ink)" font-size="28" font-weight="800">Ravshan</text>
+    <rect x="150" y="100" width="70" height="44" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1s"/>
+    <rect x="220" y="100" width="70" height="44" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.1s"/>
+    <rect x="290" y="100" width="70" height="44" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.2s"/>
+    <rect x="360" y="100" width="70" height="44" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.3s"/>
+    <rect x="430" y="100" width="70" height="44" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.4s"/>
+    <rect x="500" y="100" width="70" height="44" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.5s"/>
+    <rect x="570" y="100" width="70" height="44" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.6s"/>
+    <text x="680" y="52" fill="var(--sky)" font-size="30" font-weight="900" class="a-pop" style="--d:1.9s">3 : 7</text>
+    <text x="680" y="132" fill="var(--yel)" font-size="30" font-weight="900" class="a-pop" style="--d:2.2s">F = 3/7 · R</text>
+    <line x1="150" y1="172" x2="640" y2="172" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:2.4s"/>
+  </svg>
+  <div class="cols3" style="margin-top:6px">
+    <p class="step">$F = \frac{3}{7} R$</p>
+    <p class="step">$R = \frac{7}{3} F$</p>
+    <p class="step">$F$ — jamining $\frac{3}{10}$ qismi</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2 class="a-left">"Nimaning qismi?" — doim so'rang</h2>
+  <div class="cols">
+    <div>
+      <div class="card rule a-up" style="--d:0.2s"><b>Qoida</b>$A : B = m : n$ ⇒ $A$ jamining $\dfrac{m}{m+n}$ qismi.</div>
+      <p class="step" style="margin-top:16px">$3 : 7$ da jami $3 + 7 = 10$ bo'lak</p>
+      <p class="step">$\frac{3}{7}$ — Ravshanga nisbatan</p>
+      <p class="step ans">$\frac{3}{10}$ — jamiga nisbatan</p>
+    </div>
+    <svg viewBox="0 0 360 360" class="a-zoom" style="--d:0.2s;width:380px;margin:0 auto">
+      <circle cx="180" cy="180" r="150" fill="none" stroke="var(--line)" stroke-width="3"/>
+      <path d="M180 180 L180 30 A150 150 0 0 1 322.66 226.35 Z" fill="var(--blue2)" fill-opacity="0.8" class="a-pop" style="--d:0.6s"/>
+      <path d="M180 180 L322.66 226.35 A150 150 0 1 1 180 30 Z" fill="var(--red)" fill-opacity="0.55" class="a-pop" style="--d:1s"/>
+      <text x="250" y="150" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.4s">3/10</text>
+      <text x="125" y="210" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.6s">7/10</text>
+      <circle cx="180" cy="180" r="10" fill="var(--yel)" class="pulse"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2 class="a-left">"1 bo'lak" usuli — 5 qadam</h2>
+  <ol>
+    <li class="step">Kasrni nisbatga o'giring: $A = \frac{3}{7}B$ ⇒ $A : B = 3 : 7$</li>
+    <li class="step">Chizma-model chizing: 3 bo'lak va 7 bo'lak</li>
+    <li class="step">Ma'lum son nechta bo'lakka mos? ($A$? $B$? jami? farq?)</li>
+    <li class="step">1 bo'lak = ma'lum son : bo'laklar soni</li>
+    <li class="step">Kerakli miqdor = 1 bo'lak · bo'laklar soni. <span class="hl">Tekshiring!</span></li>
+  </ol>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2 class="a-left">1-misol: Farruxning sharlari</h2>
+  <p class="q a-up" style="--d:0.2s">Farruxda 21 ta shar — bu Ravshandagining $\frac{3}{7}$ qismi. Ravshanda nechta? Jami nechta?</p>
+  <div class="cols">
+    <svg viewBox="0 0 560 200" class="a-fade" style="--d:0.3s">
+      <text x="0" y="45" fill="var(--ink)" font-size="22" font-weight="800">F</text>
+      <rect x="40" y="18" width="64" height="40" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2"/><rect x="104" y="18" width="64" height="40" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2"/><rect x="168" y="18" width="64" height="40" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M40 66 Q136 96 232 66" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:0.8s"/>
+      <text x="136" y="112" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">21</text>
+      <text x="0" y="160" fill="var(--ink)" font-size="22" font-weight="800">R</text>
+      <g class="a-left" style="--d:1.5s"><rect x="40" y="132" width="64" height="40" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2"/><rect x="104" y="132" width="64" height="40" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2"/><rect x="168" y="132" width="64" height="40" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2"/><rect x="232" y="132" width="64" height="40" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2"/><rect x="296" y="132" width="64" height="40" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2"/><rect x="360" y="132" width="64" height="40" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2"/><rect x="424" y="132" width="64" height="40" fill="var(--red)" fill-opacity="0.6" stroke="var(--ink)" stroke-width="2"/></g>
+      <text x="72" y="45" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2s">7</text><text x="136" y="45" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">7</text><text x="200" y="45" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">7</text>
+      <text x="530" y="160" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.5s">?</text>
+    </svg>
+    <div>
+      <p class="step">3 bo'lak $= 21$</p>
+      <p class="step">1 bo'lak $= 21 : 3 = 7$</p>
+      <p class="step">Ravshan: $7 \cdot 7 = 49$</p>
+      <p class="step ans">Jami: $10 \cdot 7 = 70$ ta</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2 class="a-left">Nima ma'lum — shunga bo'lamiz</h2>
+  <p class="a-up" style="--d:0.2s">$A : B = m : n$ bo'lsin:</p>
+  <table class="t a-up" style="--d:0.4s;margin:0 auto">
+    <tr><th>Ma'lum</th><th>Necha bo'lak?</th><th>1 bo'lak</th></tr>
+    <tr class="step"><td>$A$</td><td>$m$</td><td>$A : m$</td></tr>
+    <tr class="step"><td>$B$</td><td>$n$</td><td>$B : n$</td></tr>
+    <tr class="step"><td>yig'indi $A + B$</td><td>$m + n$</td><td>$(A+B) : (m+n)$</td></tr>
+    <tr class="step"><td>ayirma $A - B$</td><td>$m - n$</td><td>$(A-B) : (m-n)$</td></tr>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2 class="a-left">Yig'indi ma'lum: konfetlarni bo'lamiz</h2>
+  <p class="q a-up" style="--d:0.2s">Ali va Vali 84 ta konfetni $3 : 4$ nisbatda bo'lishdi.</p>
+  <div class="cols">
+    <svg viewBox="0 0 560 220" class="a-fade" style="--d:0.3s">
+      <g class="a-pop" style="--d:0.4s"><rect x="10" y="30" width="76" height="56" rx="8" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2"/><text x="48" y="67" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">12</text></g>
+      <g class="a-pop" style="--d:0.55s"><rect x="86" y="30" width="76" height="56" rx="8" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2"/><text x="124" y="67" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">12</text></g>
+      <g class="a-pop" style="--d:0.7s"><rect x="162" y="30" width="76" height="56" rx="8" fill="var(--blue2)" stroke="var(--ink)" stroke-width="2"/><text x="200" y="67" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">12</text></g>
+      <g class="a-pop" style="--d:0.85s"><rect x="238" y="30" width="76" height="56" rx="8" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2"/><text x="276" y="67" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">12</text></g>
+      <g class="a-pop" style="--d:1s"><rect x="314" y="30" width="76" height="56" rx="8" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2"/><text x="352" y="67" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">12</text></g>
+      <g class="a-pop" style="--d:1.15s"><rect x="390" y="30" width="76" height="56" rx="8" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2"/><text x="428" y="67" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">12</text></g>
+      <g class="a-pop" style="--d:1.3s"><rect x="466" y="30" width="76" height="56" rx="8" fill="var(--red)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2"/><text x="504" y="67" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle">12</text></g>
+      <line x1="10" y1="110" x2="542" y2="110" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:1.5s"/>
+      <text x="276" y="145" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2s">7 bo'lak = 84</text>
+      <text x="124" y="200" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.4s">Ali</text>
+      <text x="390" y="200" fill="var(--red)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">Vali</text>
+      <circle cx="530" cy="190" r="14" fill="var(--yel)" class="float"/>
+    </svg>
+    <div>
+      <p class="step">Jami: $3 + 4 = 7$ bo'lak</p>
+      <p class="step">1 bo'lak $= 84 : 7 = 12$</p>
+      <p class="step">Ali: $3 \cdot 12 = 36$</p>
+      <p class="step ans">Vali: $4 \cdot 12 = 48$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2 class="a-left">Ayirma ma'lum: Nodir va Murod</h2>
+  <p class="q a-up" style="--d:0.2s">Nodir massasi Murodnikining $\frac{5}{4}$ qismi; Nodir $5{,}5$ kg og'ir.</p>
+  <div class="cols">
+    <svg viewBox="0 0 460 300" class="a-fade" style="--d:0.3s;width:440px;margin:0 auto">
+      <line x1="230" y1="60" x2="230" y2="270" stroke="var(--ink)" stroke-width="6"/>
+      <rect x="170" y="266" width="120" height="14" rx="6" fill="var(--mut)"/>
+      <g>
+        <line x1="60" y1="70" x2="400" y2="50" stroke="var(--yel)" stroke-width="6"/>
+        <line x1="60" y1="70" x2="60" y2="140" stroke="var(--line)" stroke-width="2"/><line x1="400" y1="50" x2="400" y2="120" stroke="var(--line)" stroke-width="2"/>
+        <path d="M0 140 L120 140 L100 165 L20 165 Z" fill="var(--blue2)"/>
+        <path d="M340 120 L460 120 L440 145 L360 145 Z" fill="var(--red)" fill-opacity="0.75"/>
+      </g>
+      <text x="60" y="210" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.8s">Nodir: 5</text>
+      <text x="400" y="190" fill="var(--red)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1s">Murod: 4</text>
+      <g class="float"><text x="230" y="35" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.3s">farq = 1 bo'lak</text></g>
+    </svg>
+    <div>
+      <p class="step">Nisbat: $5 : 4$</p>
+      <p class="step">Farq: $5 - 4 = 1$ bo'lak $= 5{,}5$ kg</p>
+      <p class="step">Murod: $4 \cdot 5{,}5 = 22$ kg</p>
+      <p class="step ans">Murod — 22 kg, Nodir — $27{,}5$ kg</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq javobi: ona va qiz</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.2s">Yoshlar $8 : 3$, farq 30 yosh.</p>
+      <p class="step">Farq: $8 - 3 = 5$ bo'lak $= 30$</p>
+      <p class="step">1 bo'lak $= 30 : 5 = 6$</p>
+      <p class="step ans">Qiz: $3 \cdot 6 = 18$ yosh</p>
+      <p class="step">Ona: $8 \cdot 6 = 48$; $48 - 18 = 30$ ✓</p>
+    </div>
+    <svg viewBox="0 0 500 220" class="a-fade" style="--d:0.2s">
+      <rect x="10" y="30" width="480" height="50" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:0.3s"/>
+      <line x1="70" y1="30" x2="70" y2="80" stroke="var(--sky)" stroke-width="2"/><line x1="130" y1="30" x2="130" y2="80" stroke="var(--sky)" stroke-width="2"/><line x1="190" y1="30" x2="190" y2="80" stroke="var(--sky)" stroke-width="2"/><line x1="250" y1="30" x2="250" y2="80" stroke="var(--sky)" stroke-width="2"/><line x1="310" y1="30" x2="310" y2="80" stroke="var(--sky)" stroke-width="2"/><line x1="370" y1="30" x2="370" y2="80" stroke="var(--sky)" stroke-width="2"/><line x1="430" y1="30" x2="430" y2="80" stroke="var(--sky)" stroke-width="2"/>
+      <rect x="10" y="120" width="180" height="50" fill="var(--red)" fill-opacity="0.6" stroke="var(--red)" stroke-width="3" class="a-left" style="--d:0.9s"/>
+      <line x1="70" y1="120" x2="70" y2="170" stroke="var(--ink)" stroke-width="2"/><line x1="130" y1="120" x2="130" y2="170" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="190" y="30" width="300" height="50" fill="var(--yel)" fill-opacity="0.35" class="a-fade" style="--d:1.4s"/>
+      <text x="340" y="112" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.7s">5 bo'lak = 30</text>
+      <text x="100" y="205" fill="var(--red)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">qiz</text>
+      <text x="40" y="20" fill="var(--sky)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.6s">ona</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2 class="a-left">Yuzalar ham nisbatda</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.2s">A yuzi B yuzining $\frac{2}{9}$ qismi, A $= 36 \text{ cm}^2$. Farq?</p>
+      <p class="step">2 bo'lak $= 36$, 1 bo'lak $= 18$</p>
+      <p class="step ans">Farq: $7 \cdot 18 = 126 \text{ cm}^2$</p>
+      <div class="card fact step"><b>Qiziq</b>Tomonlar $1 : 3$ bo'lsa, kvadratlar yuzlari $1 : 9$!</div>
+    </div>
+    <svg viewBox="0 0 420 320" class="a-fade" style="--d:0.2s;width:420px;margin:0 auto">
+      <rect x="20" y="210" width="80" height="80" fill="var(--yel)" fill-opacity="0.7" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:0.4s"/>
+      <text x="60" y="260" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.5s">A</text>
+      <g fill="var(--blue2)" fill-opacity="0.55" stroke="var(--ink)" stroke-width="2">
+        <rect x="150" y="50" width="80" height="80" class="a-pop" style="--d:0.7s"/><rect x="230" y="50" width="80" height="80" class="a-pop" style="--d:0.8s"/><rect x="310" y="50" width="80" height="80" class="a-pop" style="--d:0.9s"/>
+        <rect x="150" y="130" width="80" height="80" class="a-pop" style="--d:1s"/><rect x="230" y="130" width="80" height="80" class="a-pop" style="--d:1.1s"/><rect x="310" y="130" width="80" height="80" class="a-pop" style="--d:1.2s"/>
+        <rect x="150" y="210" width="80" height="80" class="a-pop" style="--d:1.3s"/><rect x="230" y="210" width="80" height="80" class="a-pop" style="--d:1.4s"/><rect x="310" y="210" width="80" height="80" class="a-pop" style="--d:1.5s"/>
+      </g>
+      <text x="270" y="30" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.7s">B: 9 ta</text>
+      <text x="60" y="190" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="float">1 ta</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2 class="a-left">Birining qismi = ikkinchisining qismi</h2>
+  <div class="card rule a-up" style="--d:0.2s"><b>Qoida</b>$X$ ning $\frac{a}{b}$ qismi $= Y$ ning $\frac{c}{d}$ qismi ⇒ $X : Y = \dfrac{c}{d} : \dfrac{a}{b}$ (kasrlar almashadi!)</div>
+  <div class="cols" style="margin-top:8px">
+    <svg viewBox="0 0 560 170" class="a-fade" style="--d:0.4s">
+      <text x="0" y="42" fill="var(--ink)" font-size="22" font-weight="800">R</text>
+      <rect x="40" y="16" width="56" height="38" fill="var(--grn)" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:0.6s"/><rect x="96" y="16" width="56" height="38" fill="var(--grn)" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:0.7s"/><rect x="152" y="16" width="56" height="38" fill="none" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:0.8s"/>
+      <text x="0" y="122" fill="var(--ink)" font-size="22" font-weight="800">F</text>
+      <rect x="40" y="96" width="56" height="38" fill="var(--grn)" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1s"/><rect x="96" y="96" width="56" height="38" fill="var(--grn)" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.1s"/>
+      <rect x="152" y="96" width="56" height="38" fill="none" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.2s"/><rect x="208" y="96" width="56" height="38" fill="none" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.25s"/><rect x="264" y="96" width="56" height="38" fill="none" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.3s"/><rect x="320" y="96" width="56" height="38" fill="none" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.35s"/><rect x="376" y="96" width="56" height="38" fill="none" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.4s"/><rect x="432" y="96" width="56" height="38" fill="none" stroke="var(--ink)" stroke-width="2" class="a-pop" style="--d:1.45s"/>
+      <line x1="96" y1="58" x2="96" y2="92" stroke="var(--yel)" stroke-width="3" stroke-dasharray="6 5" pathLength="1" class="draw" style="--d:1.7s"/>
+      <text x="300" y="44" fill="var(--yel)" font-size="24" font-weight="900" class="a-pop" style="--d:2s">2 bo'lak = 2 bo'lak</text>
+    </svg>
+    <div>
+      <p class="a-up" style="--d:0.4s">R ning $\frac{2}{3}$ = F ning $\frac{1}{4}$; R $= 27$</p>
+      <p class="step">Suratlarni tenglaymiz: $\frac{1}{4} = \frac{2}{8}$</p>
+      <p class="step">R : F $= 3 : 8$</p>
+      <p class="step ans">1 bo'lak $= 9$, F $= 72$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 class="a-left">Lola va Noilaning stikerlari</h2>
+  <p class="q a-up" style="--d:0.2s">Lolaning $\frac{3}{5}$ qismi = Noilaning <b>ikki baravari</b>. Noilada 28 ta kam.</p>
+  <p class="step">"Ikki baravari" — $\frac{2}{1}$ qismi</p>
+  <p class="step">Lola : Noila $= 2 : \frac{3}{5} = 10 : 3$</p>
+  <p class="step">Farq $10 - 3 = 7$ bo'lak $= 28$ ⇒ 1 bo'lak $= 4$</p>
+  <p class="step ans">Noila: $3 \cdot 4 = 12$ ta</p>
+  <p class="step mut">Tekshiruv: Lola 40; $40 \cdot \frac{3}{5} = 24 = 2 \cdot 12$ ✓</p>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xato</h2>
+  <div class="cols">
+    <div class="card rule a-up" style="--d:0.2s"><b>Xato</b>
+      <p><span class="rd">✗</span> $X$ ning $\frac{2}{3}$ = $Y$ ning $\frac{1}{4}$ ⇒ $X : Y = 2 : 3$</p>
+      <p class="step"><span class="gr">✓</span> $X : Y = \frac{1}{4} : \frac{2}{3} = 3 : 8$</p>
+    </div>
+    <div class="card rule a-up" style="--d:0.5s"><b>Xato</b>
+      <p><span class="rd">✗</span> Nisbat $4 : 9$, farq 35 ⇒ $35 : 13$</p>
+      <p class="step"><span class="gr">✓</span> Farq — $9 - 4 = 5$ bo'lak: $35 : 5 = 7$</p>
+    </div>
+  </div>
+  <p class="step hl" style="text-align:center">Chizma chizing — xato o'zi ko'rinadi!</p>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2 class="a-left">Retsept: nisbat oshxonada</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:0.2s">Qiyom : suv $= 1 : 8$. 45 piyola ichimlik kerak.</p>
+      <p class="step">Jami $1 + 8 = 9$ bo'lak $= 45$</p>
+      <p class="step">1 bo'lak $= 5$ piyola</p>
+      <p class="step ans">Qiyom 5 piyola, suv 40 piyola</p>
+      <div class="card tip step"><b>Eslab qoling</b>Hamma masalliqni <b>bir xil</b> songa ko'paytiramiz.</div>
+    </div>
+    <svg viewBox="0 0 470 300" class="a-fade" style="--d:0.2s;width:470px;margin:0 auto">
+      <g class="a-pop" style="--d:0.4s"><path d="M10 120 L50 120 L46 180 L14 180 Z" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/></g>
+      <g fill="var(--sky)" fill-opacity="0.55" stroke="var(--ink)" stroke-width="2">
+        <path d="M70 120 L110 120 L106 180 L74 180 Z" class="a-pop" style="--d:0.6s"/><path d="M120 120 L160 120 L156 180 L124 180 Z" class="a-pop" style="--d:0.7s"/><path d="M170 120 L210 120 L206 180 L174 180 Z" class="a-pop" style="--d:0.8s"/><path d="M220 120 L260 120 L256 180 L224 180 Z" class="a-pop" style="--d:0.9s"/><path d="M270 120 L310 120 L306 180 L274 180 Z" class="a-pop" style="--d:1s"/><path d="M320 120 L360 120 L356 180 L324 180 Z" class="a-pop" style="--d:1.1s"/><path d="M370 120 L410 120 L406 180 L374 180 Z" class="a-pop" style="--d:1.2s"/><path d="M420 120 L460 120 L456 180 L424 180 Z" class="a-pop" style="--d:1.3s"/>
+      </g>
+      <text x="30" y="100" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.5s">1</text>
+      <text x="265" y="100" fill="var(--sky)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.6s">8</text>
+      <path d="M10 220 L460 220" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:1.8s"/>
+      <text x="235" y="262" fill="var(--grn)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.3s">9 bo'lak = 45 piyola</text>
+      <circle cx="30" cy="40" r="12" fill="var(--yel)" class="float"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <h2 class="a-left">Olim va Karimning markalari</h2>
+  <p class="q a-up" style="--d:0.2s">Olimda 24 ta marka — bu Karimdagining $\frac{3}{8}$ qismi. Karimda nechta? Jami nechta?</p>
+  <p class="step">Olim : Karim $= 3 : 8$; 3 bo'lak $= 24$</p>
+  <p class="step">1 bo'lak $= 8$</p>
+  <p class="step">Karim: $8 \cdot 8 = 64$ ta</p>
+  <p class="step ans">Jami: $11 \cdot 8 = 88$ ta</p>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <h2 class="a-left">Aziz va Bekning yong'oqlari</h2>
+  <p class="q a-up" style="--d:0.2s">Azizning $\frac{2}{3}$ qismi = Bekning uch baravari. Azizda 35 ta ko'p.</p>
+  <p class="step">Aziz : Bek $= 3 : \frac{2}{3} = 9 : 2$</p>
+  <p class="step">Farq $9 - 2 = 7$ bo'lak $= 35$ ⇒ 1 bo'lak $= 5$</p>
+  <p class="step ans">Aziz 45 ta, Bek 10 ta</p>
+  <p class="step mut">Tekshiruv: $45 \cdot \frac{2}{3} = 30 = 3 \cdot 10$ ✓</p>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <h2 class="a-left">Gulnora va Shahloning kitoblari</h2>
+  <p class="q a-up" style="--d:0.2s">Gulnoraning $\frac{3}{4}$ qismi = Shahloning $\frac{3}{5}$ qismi. Jami 72 ta.</p>
+  <p class="step">Suratlar teng: Gulnora 4 bo'lak, Shahlo 5 bo'lak</p>
+  <p class="step">$9$ bo'lak $= 72$ ⇒ 1 bo'lak $= 8$</p>
+  <p class="step ans">Gulnora 32 ta, Shahlo 40 ta</p>
+  <p class="step mut">Tekshiruv: $32 \cdot \frac{3}{4} = 24 = 40 \cdot \frac{3}{5}$ ✓</p>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 4</span>
+  <h2 class="a-left">Ma'ruf va Javlonning puli</h2>
+  <p class="q a-up" style="--d:0.2s">Har birida 15 000 so'm edi. Jami 8 000 so'm sarflashdi. Ma'ruf qoldig'ining $\frac{2}{3}$ = Javlon qoldig'ining $\frac{4}{5}$.</p>
+  <p class="step">Qoldiqlar: $\frac{4}{5} : \frac{2}{3} = 12 : 10 = 6 : 5$</p>
+  <p class="step">$11$ bo'lak $= 22\,000$ ⇒ 1 bo'lak $= 2\,000$</p>
+  <p class="step">Ma'rufda qoldi: $12\,000$ so'm</p>
+  <p class="step ans">Ma'ruf sarfladi: $3\,000$ so'm</p>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <div class="center">
+    <p class="q a-pop" style="--d:0.2s">$A : B = 4 : 7$ va $A = 20$. $B = ?$</p>
+    <p class="step">1 bo'lak $= 20 : 4 = 5$</p>
+    <p class="step ans">$B = 7 \cdot 5 = 35$</p>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <div class="center">
+    <p class="q a-pop" style="--d:0.2s">60 ni $1 : 4$ nisbatda bo'ling.</p>
+    <p class="step">$5$ bo'lak $= 60$ ⇒ 1 bo'lak $= 12$</p>
+    <p class="step ans">12 va 48</p>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <div class="center">
+    <p class="q a-pop" style="--d:0.2s">$X$ ning $\frac{1}{3}$ qismi $= Y$ ning $\frac{1}{5}$ qismi. $X : Y = ?$</p>
+    <p class="step">Kasrlar almashadi: $\frac{1}{5} : \frac{1}{3}$</p>
+    <p class="step ans">$X : Y = 3 : 5$</p>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 4</span>
+  <div class="center">
+    <p class="q a-pop" style="--d:0.2s">Konsentrat : suv $= 1 : 4$. Suv konsentratdan 9 l ko'p. Jami necha litr?</p>
+    <p class="step">Farq $4 - 1 = 3$ bo'lak $= 9$ ⇒ 1 bo'lak $= 3$</p>
+    <p class="step ans">Jami: $5 \cdot 3 = 15$ litr</p>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">$A : B = m : n$ ⇔ $A = \frac{m}{n} B$; $A$ jamining $\frac{m}{m+n}$ qismi</li>
+    <li class="step">Chizma → necha bo'lak → 1 bo'lak → javob</li>
+    <li class="step">Yig'indi: $m + n$ ga, ayirma: $m - n$ ga bo'lamiz</li>
+    <li class="step">$X \cdot \frac{a}{b} = Y \cdot \frac{c}{d}$ ⇒ $X : Y = \frac{c}{d} : \frac{a}{b}$</li>
+    <li class="step">Retseptda hammasi bir xil songa ko'payadi. Tekshiring!</li>
+  </ul>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:0.2s"><b>Vazifa</b>Uyga vazifada <mark>39 ta masala</mark> — saytdagi "Uyga vazifa" bo'limida yoki PDF'da.</div>
+  <div class="card fact a-up" style="--d:0.5s;margin-top:18px"><b>Yo'l</b>Nazariya → sinf ishi → uyga vazifa (<mark>70%</mark> to'g'ri bo'lsa test ochiladi) → test (<mark>90%</mark> dan o'tsangiz keyingi dars ochiladi).</div>
+  <div class="center"><svg viewBox="0 0 600 110"><rect x="20" y="40" width="560" height="44" rx="22" fill="none" stroke="var(--line)" stroke-width="3" class="a-fade" style="--d:0.3s"/><line x1="42" y1="62" x2="412" y2="62" stroke="var(--sky)" stroke-width="26" stroke-linecap="round" pathLength="1" class="draw" style="--d:0.8s"/><line x1="412" y1="62" x2="504" y2="62" stroke="var(--grn)" stroke-width="26" stroke-linecap="round" pathLength="1" class="draw" style="--d:2s"/><text x="412" y="28" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.8s">70%</text><text x="540" y="28" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3s">90%</text></svg></div>
+</section>
+
+<!-- 27 -->
+<section class="slide end">
+  <div class="big a-spin">✓</div>
+  <h2 class="a-up" style="--d:0.4s">Barakalla! Endi siz bo'laklar ustasisiz</h2>
+  <svg viewBox="0 0 620 120" style="width:720px"><g class="a-pop" style="--d:0.6s"><g class="float" style="--d:0s"><rect x="20" y="30" width="130" height="56" rx="14" fill="none" stroke="var(--yel)" stroke-width="4"/><text x="85" y="68" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">m : n</text></g></g><g class="a-pop" style="--d:0.8s"><g class="float" style="--d:0.4s"><rect x="170" y="30" width="130" height="56" rx="14" fill="none" stroke="var(--sky)" stroke-width="4"/><text x="235" y="68" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">m + n</text></g></g><g class="a-pop" style="--d:1s"><g class="float" style="--d:0.8s"><rect x="320" y="30" width="130" height="56" rx="14" fill="none" stroke="var(--grn)" stroke-width="4"/><text x="385" y="68" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">m − n</text></g></g><g class="a-pop" style="--d:1.2s"><g class="float" style="--d:1.2s"><rect x="470" y="30" width="130" height="56" rx="14" fill="none" stroke="var(--red)" stroke-width="4"/><text x="535" y="68" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">1 bo'lak</text></g></g></svg>
+  <p class="mut a-fade" style="--d:1.8s">Keyingi darsda: uch miqdor nisbati</p>
+</section>
+
+</main>
+</body>
+</html>

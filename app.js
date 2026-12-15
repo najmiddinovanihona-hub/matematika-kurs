@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, TOTAL, READY, PASS } from "./data.js?v=6";
+import { STAGES, TOTAL, READY, PASS } from "./data.js?v=7";
 
-const VER = "11";
+const VER = "12";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -90,9 +90,29 @@ function factors(raw) {
   return JSON.stringify(Object.keys(f).sort((a, b) => a - b).map(k => [k, f[k]]));
 }
 const plain = s => cleanAns(s).replace(/\s+/g, "").replace(/'/g, "").replace(/,/g, ".");
+// Nisbat: 3:4 = 6:8 = 1,5:2 (proporsional bo'lsa to'g'ri)
+function ratio(raw) {
+  const p = cleanAns(raw).replace(/\s+/g, "").split(":");
+  if (p.length < 2) return null;
+  const v = p.map(numVal);
+  return v.every(x => x && x[0] > 0) ? v.map(x => x[0] / x[1]) : null;
+}
 function oneMatch(given, exp) {
+  const re = ratio(exp);
+  if (re) { const rg = ratio(given); if (rg && rg.length === re.length && rg.every((x, i) => Math.abs(x * re[0] - re[i] * rg[0]) < 1e-9 * Math.max(1, x * re[0]))) return true; }
   const e = numVal(exp);
-  if (e) return sameNum(numVal(given), e) || plain(given) === plain(exp);
+  if (e) {
+    const g = numVal(given);
+    if (sameNum(g, e) || plain(given) === plain(exp)) return true;
+    // Yaxlitlangan javob (33,3): aniqroq yozilgan 33,33 yoki 100/3 ham to'g'ri
+    const dm = plain(exp).match(/^-?\d+\.(\d+)$/);
+    if (dm && g) {
+      const d = dm[1].length, gd = (plain(given).match(/\.(\d+)$/) || [, ""])[1].length;
+      if ((gd > d || /\//.test(given)) && Math.abs(Math.round(g[0] / g[1] * 10 ** d) - Math.round(e[0] / e[1] * 10 ** d)) === 0) return true;
+    }
+    const rg = ratio(given);   // 3:8 kasr o'rnida yozilsa ham (3/8)
+    return !!rg && rg.length === 2 && Math.abs(rg[0] / rg[1] - e[0] / e[1]) < 1e-9;
+  }
   const fe = factors(exp);
   if (fe) return factors(given) === fe;
   const pe = plain(exp), pg = plain(given);
