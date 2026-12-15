@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, TOTAL, READY, PASS } from "./data.js?v=9";
+import { STAGES, TOTAL, READY, PASS } from "./data.js?v=10";
 
-const VER = "14";
+const VER = "15";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -55,8 +55,8 @@ const normA = s => String(s ?? "").toLowerCase()
   .replace(/\.+$/, "");
 // ----- Javobni aqlli tekshirish: bir xil qiymatning turli yozilishlari to'g'ri hisoblanadi -----
 // 3/4 = 0,75 = 6/8 ; 11/4 = 2 3/4 = 2,75 ; "x = 5" = 5 ; "12 sm" = 12 ; 2^3*5 = 5*2^3 = 2*2*2*5 ; ha = xa ; yo'q = yoq
-const YES = new Set(["ha", "xa", "haa", "ha'", "togri", "to'g'ri", "bor", "yes"]);
-const NO = new Set(["yoq", "yo'q", "yuq", "yo'k", "yok", "emas", "yo'q'", "no", "notogri", "noto'g'ri"]);
+const YES = new Set(["ha", "xa", "haa", "ha'", "bor", "yes"]);
+const NO = new Set(["yoq", "yo'q", "yuq", "yo'k", "yok", "emas", "yo'q'", "no"]);
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 function cleanAns(raw) {
   let s = String(raw ?? "").toLowerCase().trim()
@@ -123,9 +123,10 @@ function oneMatch(given, exp) {
   if (NO.has(pe) || NO.has(cleanAns(exp))) return NO.has(pg) || NO.has(cleanAns(given));
   return pg === pe || pg.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "") === pe.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "");
 }
-let TIMEQ = false;   // savol soat vaqtini so'rasa (nisbat emas)
+let TIMEQ = false, ORDQ = false;   // savol soat vaqtini so'rasa (nisbat emas)
 function checkAns(given, accepted, q = "") {
   TIMEQ = /soat|vaqt/i.test(q) && !/nisbat/i.test(q);
+  ORDQ = /gradus;minut|gradus va minut|tartib/i.test(q);   // javob tartibi muhim bo'lgan savollar
   if (!String(given ?? "").trim()) return false;
   for (const exp of accepted) {
     if (oneMatch(given, exp)) return true;
@@ -134,6 +135,7 @@ function checkAns(given, accepted, q = "") {
       const g = String(given).trim();
       const parts = (g.includes(";") ? g.split(";") : g.split(/[,\s]+/)).map(x => x.trim()).filter(Boolean);
       if (parts.length !== ex.length) continue;
+      if (ORDQ) { if (ex.every((x, i) => oneMatch(parts[i], x))) return true; continue; }   // tartib muhim
       const used = new Set();
       const ok = ex.every(x => { const j = parts.findIndex((p, k) => !used.has(k) && oneMatch(p, x)); if (j < 0) return false; used.add(j); return true; });
       if (ok) return true;
