@@ -9,9 +9,9 @@ import {
   arrayUnion, arrayRemove, serverTimestamp, deleteField, query, orderBy, limit,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { FIREBASE_CONFIG, ADMIN_NAME, EMAIL_DOMAIN } from "./config.js";
-import { STAGES, TOTAL, READY, PASS } from "./data.js?v=12";
+import { STAGES, TOTAL, READY, PASS } from "./data.js?v=13";
 
-const VER = "17";
+const VER = "18";
 const $ = id => document.getElementById(id);
 const views = ["boot", "login", "student", "admin"];
 const show = v => views.forEach(x => ($(x).hidden = x !== v));
@@ -121,7 +121,10 @@ function oneMatch(given, exp) {
   const pe = plain(exp), pg = plain(given);
   if (YES.has(pe) || YES.has(cleanAns(exp))) return YES.has(pg) || YES.has(cleanAns(given));
   if (NO.has(pe) || NO.has(cleanAns(exp))) return NO.has(pg) || NO.has(cleanAns(given));
-  return pg === pe || pg.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "") === pe.replace(/[^a-z0-9:<>=+\-*\/^.]/g, "");
+  // Ko'paytma qavsi bo'lsa — 2(x+3), (x+1)(x-2) — qavslar saqlanadi: 2x+3 xato bo'lib qolishi kerak
+  const rx = /[a-z0-9)]\(|\)[a-z0-9(]|^-\(/.test(pe) ? /[^a-z0-9:<>=+\-*\/^.()]/g : /[^a-z0-9:<>=+\-*\/^.]/g;
+  const nz = t => t.replace(rx, "").replace(/\*(?=\()|(?<=\))\*/g, "");
+  return pg === pe || nz(pg) === nz(pe);
 }
 let TIMEQ = false, ORDQ = false;   // savol soat vaqtini so'rasa (nisbat emas)
 function checkAns(given, accepted, q = "") {

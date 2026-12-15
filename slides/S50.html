@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50-dars — Natural ko'rsatkichli daraja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<style>
+.slide .barY{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.slide.on .barY{animation:barY 1s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+@keyframes barY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.slide .barX{transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(0)}
+.slide.on .barX{animation:barX 1s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+@keyframes barX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.slide .flipper,.slide .stairball{transform-box:view-box}
+.slide.on .flipper{animation:flipper 3s ease-in-out 1.6s infinite}
+@keyframes flipper{0%,35%{transform:translateX(0)}50%,85%{transform:translateX(300px)}100%{transform:translateX(0)}}
+.slide.on .stairball{animation:stairball 4.5s ease-in-out 2.2s infinite}
+@keyframes stairball{0%,20%{transform:translate(0,0)}35%,50%{transform:translate(140px,80px)}65%,85%{transform:translate(280px,160px)}100%{transform:translate(0,0)}}
+@media print{.slide .barY,.slide .barX,.slide .flipper,.slide .stairball{transform:none!important}}
+</style>
+<main class="deck">
+<!-- 1 -->
+<section class="slide title">
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <span class="kicker a-down">9-bosqich · 50-dars</span>
+      <h1 class="a-up" style="--d:.2s">Natural ko'rsatkichli daraja</h1>
+      <p class="mut a-fade" style="--d:.7s">Bir xil ko'paytuvchilarni qisqa yozishni o'rganamiz</p>
+      <div class="row" style="gap:14px;margin-top:10px">
+        <span class="chip a-pop" style="--d:1s">$a^n$</span><span class="chip g a-pop" style="--d:1.2s">asos</span><span class="chip y a-pop" style="--d:1.4s">ko'rsatkich</span>
+      </div>
+    </div>
+    <svg viewBox="0 0 470 330" style="max-height:400px"><rect x="20" y="230" width="50" height="50" rx="4" fill="var(--yel)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.5s"/><rect x="100" y="180" width="50" height="50" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.8s"/><rect x="150" y="180" width="50" height="50" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.9s"/><rect x="100" y="230" width="50" height="50" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1s"/><rect x="150" y="230" width="50" height="50" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.2s"/><rect x="230" y="130" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.4s"/><rect x="280" y="130" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.5s"/><rect x="330" y="130" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.6s"/><rect x="230" y="180" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.7s"/><rect x="280" y="180" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.8s"/><rect x="330" y="180" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.9s"/><rect x="230" y="230" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2s"/><rect x="280" y="230" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.1s"/><rect x="330" y="230" width="50" height="50" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.2s"/><text x="45" y="315" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.4s">1²</text><text x="150" y="315" fill="var(--sky)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">2²</text><text x="305" y="315" fill="var(--blue2)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.8s">3²</text><text x="420" y="70" fill="var(--yel)" font-size="64" font-weight="900" text-anchor="middle" class="a-zoom float" style="--d:3s">aⁿ</text></svg>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Daraja: $a^n$, asos va ko'rsatkich; kvadrat va kub</li>
+    <li class="step">2 ning va 10 ning darajalari</li>
+    <li class="step">Manfiy son va kasrning darajasi — ishora qoidasi</li>
+    <li class="step">Amallar tartibi: daraja — III bosqich</li>
+    <li class="step">Standart shakl $a \cdot 10^n$ va noma'lum ko'rsatkich</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq: qog'oz Oyga yetadimi?</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <p class="a-up" style="--d:.3s">Qog'oz qalinligi $0{,}1$ mm.</p>
+      <p class="a-up" style="--d:.6s">Uni <b class="hl">42 marta</b> ikki buklasak-chi?</p>
+      <p class="step">Har buklash — qatlamlar <b>2 marta</b> ko'p</p>
+      <p class="step">$0{,}1 \cdot 2^{42}$ mm $\approx 440\,000$ km</p>
+      <p class="step ans">Oygacha ≈ 384 400 km — yetadi!</p>
+    </div>
+    <svg viewBox="0 0 560 340" style="max-height:380px"><g class="barY" style="--d:0.3s"><rect x="30" y="273" width="60" height="6" rx="1" fill="var(--ink)"/></g><text x="60" y="261" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.8s">1</text><text x="60" y="312" fill="var(--mut)" font-size="20" font-weight="700" text-anchor="middle" class="a-fade" style="--d:0.3s">0</text><g class="barY" style="--d:0.8s"><rect x="118" y="273" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="118" y="266" width="60" height="6" rx="1" fill="var(--sky)"/></g><text x="148" y="254" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.3s">2</text><text x="148" y="312" fill="var(--mut)" font-size="20" font-weight="700" text-anchor="middle" class="a-fade" style="--d:0.8s">1</text><g class="barY" style="--d:1.2s"><rect x="206" y="273" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="206" y="266" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="206" y="259" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="206" y="252" width="60" height="6" rx="1" fill="var(--sky)"/></g><text x="236" y="240" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.7s">4</text><text x="236" y="312" fill="var(--mut)" font-size="20" font-weight="700" text-anchor="middle" class="a-fade" style="--d:1.2s">2</text><g class="barY" style="--d:1.7s"><rect x="294" y="273" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="294" y="266" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="294" y="259" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="294" y="252" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="294" y="245" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="294" y="238" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="294" y="231" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="294" y="224" width="60" height="6" rx="1" fill="var(--sky)"/></g><text x="324" y="212" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">8</text><text x="324" y="312" fill="var(--mut)" font-size="20" font-weight="700" text-anchor="middle" class="a-fade" style="--d:1.7s">3</text><g class="barY" style="--d:2.1s"><rect x="382" y="273" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="266" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="382" y="259" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="252" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="382" y="245" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="238" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="382" y="231" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="224" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="382" y="217" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="210" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="382" y="203" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="196" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="382" y="189" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="182" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="382" y="175" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="382" y="168" width="60" height="6" rx="1" fill="var(--sky)"/></g><text x="412" y="156" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">16</text><text x="412" y="312" fill="var(--mut)" font-size="20" font-weight="700" text-anchor="middle" class="a-fade" style="--d:2.1s">4</text><g class="barY" style="--d:2.6s"><rect x="470" y="273" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="266" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="259" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="252" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="245" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="238" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="231" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="224" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="217" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="210" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="203" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="196" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="189" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="182" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="175" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="168" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="161" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="154" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="147" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="140" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="133" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="126" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="119" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="112" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="105" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="98" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="91" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="84" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="77" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="70" width="60" height="6" rx="1" fill="var(--sky)"/><rect x="470" y="63" width="60" height="6" rx="1" fill="var(--ink)"/><rect x="470" y="56" width="60" height="6" rx="1" fill="var(--sky)"/></g><text x="500" y="44" fill="var(--yel)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.1s">32</text><text x="500" y="312" fill="var(--mut)" font-size="20" font-weight="700" text-anchor="middle" class="a-fade" style="--d:2.6s">5</text><line x1="20" y1="282" x2="550" y2="282" stroke="var(--line)" stroke-width="3"/><text x="280" y="338" fill="var(--mut)" font-size="18" text-anchor="middle" class="a-fade" style="--d:.2s">buklashlar soni → qatlamlar soni</text></svg>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2 class="a-left">Qo'shish → ko'paytirish → daraja</h2>
+  <svg viewBox="0 0 1000 300" style="max-height:300px"><g class="a-left" style="--d:0.3s"><rect x="30" y="40" width="60" height="60" rx="12" fill="var(--blue2)"/><text x="60" y="72" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">4</text></g><text x="105" y="72" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:0.4s">+</text><g class="a-left" style="--d:1.8s"><rect x="30" y="190" width="60" height="60" rx="12" fill="var(--red)"/><text x="60" y="222" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">2</text></g><text x="105" y="222" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:1.9s">·</text><g class="a-left" style="--d:0.5s"><rect x="120" y="40" width="60" height="60" rx="12" fill="var(--blue2)"/><text x="150" y="72" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">4</text></g><text x="195" y="72" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:0.6s">+</text><g class="a-left" style="--d:2s"><rect x="120" y="190" width="60" height="60" rx="12" fill="var(--red)"/><text x="150" y="222" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">2</text></g><text x="195" y="222" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:2.1s">·</text><g class="a-left" style="--d:0.6s"><rect x="210" y="40" width="60" height="60" rx="12" fill="var(--blue2)"/><text x="240" y="72" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">4</text></g><text x="285" y="72" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:0.7s">+</text><g class="a-left" style="--d:2.1s"><rect x="210" y="190" width="60" height="60" rx="12" fill="var(--red)"/><text x="240" y="222" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">2</text></g><text x="285" y="222" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:2.2s">·</text><g class="a-left" style="--d:0.8s"><rect x="300" y="40" width="60" height="60" rx="12" fill="var(--blue2)"/><text x="330" y="72" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">4</text></g><text x="375" y="72" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:0.9s">+</text><g class="a-left" style="--d:2.3s"><rect x="300" y="190" width="60" height="60" rx="12" fill="var(--red)"/><text x="330" y="222" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">2</text></g><text x="375" y="222" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-fade" style="--d:2.3s">·</text><g class="a-left" style="--d:0.9s"><rect x="390" y="40" width="60" height="60" rx="12" fill="var(--blue2)"/><text x="420" y="72" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">4</text></g><g class="a-left" style="--d:2.4s"><rect x="390" y="190" width="60" height="60" rx="12" fill="var(--red)"/><text x="420" y="222" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="middle">2</text></g><path d="M30,120 Q235,150 440,120" fill="none" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:1s"/><text x="235" y="160" fill="var(--mut)" font-size="22" text-anchor="middle" class="a-fade" style="--d:1.3s">5 ta qo'shiluvchi</text><path d="M30,270 Q235,300 440,270" fill="none" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><text x="235" y="298" fill="var(--mut)" font-size="22" text-anchor="middle" class="a-fade" style="--d:2.9s">5 ta ko'paytuvchi</text><line x1="500" y1="70" x2="640" y2="70" stroke="var(--sky)" stroke-width="5" pathLength="1" class="draw" style="--d:1.2s"/><polygon points="655,70 638,60 638,80" fill="var(--sky)" class="a-pop" style="--d:1.6s"/><line x1="500" y1="220" x2="640" y2="220" stroke="var(--sky)" stroke-width="5" pathLength="1" class="draw" style="--d:2.8s"/><polygon points="655,220 638,210 638,230" fill="var(--sky)" class="a-pop" style="--d:3.2s"/><text x="800" y="85" fill="var(--yel)" font-size="58" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:1.7s">4 · 5</text><text x="800" y="240" fill="var(--yel)" font-size="64" font-weight="900" text-anchor="middle" class="a-zoom pulse" style="--d:3.3s">2⁵</text><text x="930" y="85" fill="var(--mut)" font-size="22" text-anchor="middle" class="a-fade" style="--d:1.9s">ko'paytma</text><text x="930" y="235" fill="var(--mut)" font-size="22" text-anchor="middle" class="a-fade" style="--d:3.5s">daraja</text></svg>
+  <p class="step" style="margin-top:10px">Bir xil qo'shiluvchilar — <b class="bl">ko'paytirish</b>; bir xil ko'paytuvchilar — <b class="hl">darajaga ko'tarish</b></p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2 class="a-left">Ta'rif: $a$ ning $n$-darajasi</h2>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr">
+    <div>
+      <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>$$a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n\ \text{marta}}$$<span>$n$ — natural son: $1, 2, 3, \ldots$</span></div>
+      <p class="step" style="margin-top:14px">$7 \cdot 7 \cdot 7 \cdot 7 = 7^4$ — «yettining to'rtinchi darajasi»</p>
+      <p class="step">Birinchi daraja: $a^1 = a$, &nbsp;$21^1 = 21$</p>
+    </div>
+    <svg viewBox="0 0 460 330" style="max-height:380px"><text x="170" y="220" fill="var(--sky)" font-size="170" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:.3s">a</text><text x="285" y="120" fill="var(--yel)" font-size="90" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.8s">n</text><path d="M150,240 C130,280 100,295 70,300" fill="none" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:1.3s"/><text x="60" y="325" fill="var(--sky)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.9s">asos</text><path d="M320,90 C360,70 380,60 400,40" fill="none" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:1.6s"/><text x="395" y="28" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">ko'rsatkich</text><text x="350" y="250" fill="var(--mut)" font-size="24" text-anchor="middle" class="a-fade" style="--d:2.5s">nechta</text><text x="350" y="280" fill="var(--mut)" font-size="24" text-anchor="middle" class="a-fade" style="--d:2.5s">ko'paytuvchi?</text></svg>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2 class="a-left">Nega $a^2$ — «kvadrat»?</h2>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <svg viewBox="0 0 520 260" style="max-height:340px"><rect x="10" y="170" width="30" height="30" rx="4" fill="var(--yel)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.3s"/><text x="25" y="240" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.5s">1² = 1</text><rect x="80" y="140" width="30" height="30" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.7s"/><rect x="110" y="140" width="30" height="30" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.8s"/><rect x="80" y="170" width="30" height="30" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.9s"/><rect x="110" y="170" width="30" height="30" rx="4" fill="var(--sky)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.9s"/><text x="110" y="240" fill="var(--sky)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.1s">2² = 4</text><rect x="180" y="110" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.4s"/><rect x="210" y="110" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.4s"/><rect x="240" y="110" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.5s"/><rect x="180" y="140" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.6s"/><rect x="210" y="140" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.6s"/><rect x="240" y="140" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.7s"/><rect x="180" y="170" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.8s"/><rect x="210" y="170" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.8s"/><rect x="240" y="170" width="30" height="30" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1.9s"/><text x="225" y="240" fill="var(--blue2)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">3² = 9</text><rect x="310" y="80" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.3s"/><rect x="340" y="80" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.4s"/><rect x="370" y="80" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.5s"/><rect x="400" y="80" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.5s"/><rect x="310" y="110" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.6s"/><rect x="340" y="110" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.7s"/><rect x="370" y="110" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.8s"/><rect x="400" y="110" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.8s"/><rect x="310" y="140" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:2.9s"/><rect x="340" y="140" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:3s"/><rect x="370" y="140" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:3s"/><rect x="400" y="140" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:3.1s"/><rect x="310" y="170" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:3.2s"/><rect x="340" y="170" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:3.2s"/><rect x="370" y="170" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:3.3s"/><rect x="400" y="170" width="30" height="30" rx="4" fill="var(--grn)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:3.4s"/><text x="370" y="240" fill="var(--grn)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.6s">4² = 16</text></svg>
+    <div>
+      <div class="card def a-right" style="--d:.4s"><b>Kvadrat yuzi</b>$S = a \cdot a = a^2$</div>
+      <p class="step" style="margin-top:14px">Tomoni 5 m bo'lgan xona: $5^2 = 25$ m²</p>
+      <p class="step">$a^2$ — «$a$ ning kvadrati»</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2 class="a-left">Nega $a^3$ — «kub»?</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.1fr">
+    <svg viewBox="0 0 360 360" style="max-height:380px"><g class="a-down" style="--d:0.3s"><polygon points="180,90 240.6,125 180,160 119.4,125" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="240.6,195 180,230 180,160 240.6,125" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="119.4,195 180,230 180,160 119.4,125" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:0.6s"><polygon points="240.6,125 301.2,160 240.6,195 180,160" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="301.2,230 240.6,265 240.6,195 301.2,160" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="180,230 240.6,265 240.6,195 180,160" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:1s"><polygon points="119.4,125 180,160 119.4,195 58.8,160" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="180,230 119.4,265 119.4,195 180,160" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="58.8,230 119.4,265 119.4,195 58.8,160" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:1.7s"><polygon points="180,20 240.6,55 180,90 119.4,55" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="240.6,125 180,160 180,90 240.6,55" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="119.4,125 180,160 180,90 119.4,55" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:1.3s"><polygon points="180,160 240.6,195 180,230 119.4,195" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="240.6,265 180,300 180,230 240.6,195" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="119.4,265 180,300 180,230 119.4,195" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:2.1s"><polygon points="240.6,55 301.2,90 240.6,125 180,90" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="301.2,160 240.6,195 240.6,125 301.2,90" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="180,160 240.6,195 240.6,125 180,90" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:2.4s"><polygon points="119.4,55 180,90 119.4,125 58.8,90" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="180,160 119.4,195 119.4,125 180,90" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="58.8,160 119.4,195 119.4,125 58.8,90" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:2.7s"><polygon points="180,90 240.6,125 180,160 119.4,125" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="240.6,195 180,230 180,160 240.6,125" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="119.4,195 180,230 180,160 119.4,125" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><text x="180" y="350" fill="var(--yel)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.3s">2³ = 8 ta kubik</text></svg>
+    <div>
+      <div class="card def a-right" style="--d:.4s"><b>Kub hajmi</b>$V = a \cdot a \cdot a = a^3$</div>
+      <p class="step" style="margin-top:14px">Qirrasi 3: $3^3 = 27$ ta kubik</p>
+      <p class="step">Qirrasi 5 sm: $V = 5^3 = 125$ sm³</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2 class="a-left">Kvadratlar va kublar jadvali</h2>
+  <table class="t a-up" style="--d:.2s">
+    <tr><th>$a$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+    <tr class="step"><th>$a^2$</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td></tr>
+    <tr class="step"><th>$a^3$</th><td>1</td><td>8</td><td>27</td><td>64</td><td>125</td><td>216</td><td>343</td><td>512</td><td>729</td><td>1 000</td></tr>
+  </table>
+  <div class="card tip step" style="margin-top:22px"><b>Qiziq</b>$64 = 8^2 = 4^3 = 2^6$ — bir son, uch xil daraja</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2 class="a-left">2 ning darajalari: bakteriya bo'linadi</h2>
+  <div class="cols" style="grid-template-columns:1.5fr 1fr">
+    <svg viewBox="0 0 640 300" style="max-height:380px"><line x1="270" y1="40" x2="150" y2="115" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:0.6s"/><line x1="270" y1="40" x2="390" y2="115" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:0.6s"/><line x1="150" y1="115" x2="90" y2="190" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:1.6s"/><line x1="150" y1="115" x2="210" y2="190" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:1.6s"/><line x1="390" y1="115" x2="330" y2="190" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:1.6s"/><line x1="390" y1="115" x2="450" y2="190" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:1.6s"/><line x1="90" y1="190" x2="60" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><line x1="90" y1="190" x2="120" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><line x1="210" y1="190" x2="180" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><line x1="210" y1="190" x2="240" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><line x1="330" y1="190" x2="300" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><line x1="330" y1="190" x2="360" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><line x1="450" y1="190" x2="420" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><line x1="450" y1="190" x2="480" y2="265" stroke="var(--mut)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><circle cx="270" cy="40" r="15" fill="var(--red)" class="a-pop" style="--d:0.2s"/><circle cx="150" cy="115" r="15" fill="var(--grn)" class="a-pop" style="--d:1.2s"/><circle cx="390" cy="115" r="15" fill="var(--grn)" class="a-pop" style="--d:1.2s"/><circle cx="90" cy="190" r="15" fill="var(--grn)" class="a-pop" style="--d:2.2s"/><circle cx="210" cy="190" r="15" fill="var(--grn)" class="a-pop" style="--d:2.2s"/><circle cx="330" cy="190" r="15" fill="var(--grn)" class="a-pop" style="--d:2.2s"/><circle cx="450" cy="190" r="15" fill="var(--grn)" class="a-pop" style="--d:2.2s"/><circle cx="60" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><circle cx="120" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><circle cx="180" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><circle cx="240" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><circle cx="300" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><circle cx="360" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><circle cx="420" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><circle cx="480" cy="265" r="15" fill="var(--grn)" class="a-pop" style="--d:3.2s"/><text x="530" y="48" fill="var(--yel)" font-size="26" font-weight="900" class="a-right" style="--d:0.4s">1</text><text x="530" y="123" fill="var(--yel)" font-size="26" font-weight="900" class="a-right" style="--d:1.4s">2 = 2¹</text><text x="530" y="198" fill="var(--yel)" font-size="26" font-weight="900" class="a-right" style="--d:2.4s">4 = 2²</text><text x="530" y="273" fill="var(--yel)" font-size="26" font-weight="900" class="a-right" style="--d:3.4s">8 = 2³</text></svg>
+    <div>
+      <p class="a-up" style="--d:.3s">Har bo'linish — <b class="hl">2 marta</b> ko'p</p>
+      <p class="step">$n$ bo'linish → $2^n$ ta</p>
+      <p class="step">Har 20 minutda, 2 soat:<br>$120 : 20 = 6$ ta bo'linish</p>
+      <p class="step ans">$2^6 = 64$ ta</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2 class="a-left">Ikki baravar o'sish juda tez!</h2>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <svg viewBox="0 0 470 330" style="max-height:380px"><line x1="10" y1="290" x2="460" y2="290" stroke="var(--line)" stroke-width="3"/><rect x="25" y="282.4" width="50" height="7.6" rx="6" fill="var(--blue2)" class="barY" style="--d:0.3s"/><text x="50" y="272.4" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.8s">2</text><text x="50" y="320" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:0.3s">2¹</text><rect x="97" y="274.8" width="50" height="15.2" rx="6" fill="var(--blue2)" class="barY" style="--d:0.6s"/><text x="122" y="264.8" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">4</text><text x="122" y="320" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:0.6s">2²</text><rect x="169" y="259.6" width="50" height="30.4" rx="6" fill="var(--blue2)" class="barY" style="--d:1s"/><text x="194" y="249.6" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.5s">8</text><text x="194" y="320" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1s">2³</text><rect x="241" y="229.2" width="50" height="60.8" rx="6" fill="var(--blue2)" class="barY" style="--d:1.3s"/><text x="266" y="219.2" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.9s">16</text><text x="266" y="320" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1.3s">2⁴</text><rect x="313" y="168.4" width="50" height="121.6" rx="6" fill="var(--blue2)" class="barY" style="--d:1.7s"/><text x="338" y="158.4" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">32</text><text x="338" y="320" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1.7s">2⁵</text><rect x="385" y="46.8" width="50" height="243.2" rx="6" fill="var(--yel)" class="barY" style="--d:2.1s"/><text x="410" y="36.8" fill="var(--ink)" font-size="22" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">64</text><text x="410" y="320" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.1s">2⁶</text></svg>
+    <div>
+      <p class="a-up" style="--d:.3s">$2^7 = 128$, &nbsp;$2^8 = 256$</p>
+      <p class="a-up" style="--d:.5s">$2^9 = 512$, &nbsp;$2^{10} = 1\,024$</p>
+      <div class="card fact step"><b>Hayotda</b>1 kilobayt = $2^{10} = 1\,024$ bayt.<br>64, 128, 256 GB — bular $2^6, 2^7, 2^8$</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2 class="a-left">10 ning darajalari</h2>
+  <svg viewBox="0 0 640 300" style="max-height:330px"><text x="20" y="55" fill="var(--sky)" font-size="38" font-weight="900" class="a-left" style="--d:0.3s">10¹ =</text><text x="180" y="55" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.3s">1</text><text x="210" y="55" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.3s">0</text><text x="520" y="55" fill="var(--mut)" font-size="24" font-weight="700" class="a-fade" style="--d:0.5s">1 ta nol</text><text x="20" y="125" fill="var(--sky)" font-size="38" font-weight="900" class="a-left" style="--d:0.8s">10² =</text><text x="180" y="125" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.8s">1</text><text x="210" y="125" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.8s">0</text><text x="240" y="125" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:0.9s">0</text><text x="520" y="125" fill="var(--mut)" font-size="24" font-weight="700" class="a-fade" style="--d:1.1s">2 ta nol</text><text x="20" y="195" fill="var(--sky)" font-size="38" font-weight="900" class="a-left" style="--d:1.4s">10³ =</text><text x="180" y="195" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.4s">1</text><text x="224" y="195" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.4s">0</text><text x="254" y="195" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.5s">0</text><text x="284" y="195" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.7s">0</text><text x="520" y="195" fill="var(--mut)" font-size="24" font-weight="700" class="a-fade" style="--d:1.8s">3 ta nol</text><text x="20" y="265" fill="var(--sky)" font-size="38" font-weight="900" class="a-left" style="--d:2.1s">10⁶ =</text><text x="180" y="265" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">1</text><text x="224" y="265" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.1s">0</text><text x="254" y="265" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">0</text><text x="284" y="265" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.4s">0</text><text x="328" y="265" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.5s">0</text><text x="358" y="265" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.7s">0</text><text x="388" y="265" fill="var(--yel)" font-size="38" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.8s">0</text><text x="520" y="265" fill="var(--mut)" font-size="24" font-weight="700" class="a-fade" style="--d:3s">6 ta nol</text></svg>
+  <div class="card rule step" style="margin-top:8px"><b>Qoida</b>$10^n$ — 1 va $n$ ta nol: &nbsp;$10^9 = 1\,000\,000\,000$ (milliard)</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2 class="a-left">Xona qo'shiluvchilari</h2>
+  <svg viewBox="0 0 700 300" style="max-height:320px"><text x="125" y="35" fill="var(--red)" font-size="28" font-weight="900" text-anchor="middle" class="a-down" style="--d:0.3s">10³</text><rect x="80" y="50" width="90" height="90" rx="16" fill="none" stroke="var(--red)" stroke-width="4" class="a-pop" style="--d:0.2s"/><text x="125" y="97" fill="var(--ink)" font-size="54" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.4s">2</text><line x1="125" y1="148" x2="125" y2="200" stroke="var(--red)" stroke-width="4" pathLength="1" class="draw" style="--d:1.4s"/><text x="125" y="240" fill="var(--red)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.9s">2·10³</text><text x="200" y="240" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.1s">+</text><text x="275" y="35" fill="var(--yel)" font-size="28" font-weight="900" text-anchor="middle" class="a-down" style="--d:0.5s">10²</text><rect x="230" y="50" width="90" height="90" rx="16" fill="none" stroke="var(--yel)" stroke-width="4" class="a-pop" style="--d:0.4s"/><text x="275" y="97" fill="var(--ink)" font-size="54" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.6s">0</text><line x1="275" y1="148" x2="275" y2="200" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:1.8s"/><text x="275" y="240" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.3s">0·10²</text><text x="350" y="240" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.5s">+</text><text x="425" y="35" fill="var(--grn)" font-size="28" font-weight="900" text-anchor="middle" class="a-down" style="--d:0.7s">10¹</text><rect x="380" y="50" width="90" height="90" rx="16" fill="none" stroke="var(--grn)" stroke-width="4" class="a-pop" style="--d:0.6s"/><text x="425" y="97" fill="var(--ink)" font-size="54" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.8s">2</text><line x1="425" y1="148" x2="425" y2="200" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:2.2s"/><text x="425" y="240" fill="var(--grn)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.7s">2·10¹</text><text x="500" y="240" fill="var(--mut)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.9s">+</text><text x="575" y="35" fill="var(--sky)" font-size="28" font-weight="900" text-anchor="middle" class="a-down" style="--d:0.9s">1</text><rect x="530" y="50" width="90" height="90" rx="16" fill="none" stroke="var(--sky)" stroke-width="4" class="a-pop" style="--d:0.8s"/><text x="575" y="97" fill="var(--ink)" font-size="54" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1s">1</text><line x1="575" y1="148" x2="575" y2="200" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:2.6s"/><text x="575" y="240" fill="var(--sky)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.1s">1</text></svg>
+  <p class="step">$475\,064 = 4 \cdot 10^5 + 7 \cdot 10^4 + 5 \cdot 10^3 + 0 \cdot 10^2 + 6 \cdot 10 + 4$</p>
+  <p class="step">$8 \cdot 10^6 + 3 \cdot 10^2 + 1 \cdot 10 + 4 = $ <span class="hl">8 000 314</span></p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2 class="a-left">Manfiy sonning darajasi</h2>
+  <svg viewBox="0 0 660 210" style="max-height:260px"><text x="60" y="30" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-fade" style="--d:0.2s">(−2)¹</text><rect x="15" y="50" width="90" height="64" rx="14" fill="var(--red)" class="a-pop" style="--d:0.3s"/><text x="60" y="84" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.4s">−2</text><text x="60" y="150" fill="var(--red)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:0.5s">toq</text><path d="M75,48 Q114,5 153,48" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:0.6s"/><text x="168" y="30" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-fade" style="--d:0.7s">(−2)²</text><rect x="123" y="50" width="90" height="64" rx="14" fill="var(--blue2)" class="a-pop" style="--d:0.8s"/><text x="168" y="84" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.9s">4</text><text x="168" y="150" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1s">juft</text><path d="M183,48 Q222,5 261,48" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.1s"/><text x="276" y="30" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-fade" style="--d:1.1s">(−2)³</text><rect x="231" y="50" width="90" height="64" rx="14" fill="var(--red)" class="a-pop" style="--d:1.2s"/><text x="276" y="84" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1.3s">−8</text><text x="276" y="150" fill="var(--red)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1.4s">toq</text><path d="M291,48 Q330,5 369,48" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.5s"/><text x="384" y="30" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-fade" style="--d:1.6s">(−2)⁴</text><rect x="339" y="50" width="90" height="64" rx="14" fill="var(--blue2)" class="a-pop" style="--d:1.7s"/><text x="384" y="84" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1.8s">16</text><text x="384" y="150" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1.9s">juft</text><path d="M399,48 Q438,5 477,48" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2s"/><text x="492" y="30" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-fade" style="--d:2s">(−2)⁵</text><rect x="447" y="50" width="90" height="64" rx="14" fill="var(--red)" class="a-pop" style="--d:2.1s"/><text x="492" y="84" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:2.2s">−32</text><text x="492" y="150" fill="var(--red)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.3s">toq</text><path d="M507,48 Q546,5 585,48" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.4s"/><text x="600" y="30" fill="var(--mut)" font-size="22" font-weight="700" text-anchor="middle" class="a-fade" style="--d:2.5s">(−2)⁶</text><rect x="555" y="50" width="90" height="64" rx="14" fill="var(--blue2)" class="a-pop" style="--d:2.6s"/><text x="600" y="84" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:2.7s">64</text><text x="600" y="150" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.8s">juft</text><text x="330" y="195" fill="var(--yel)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:3.2s">har qadamda × (−2): ishora almashadi</text></svg>
+  <div class="card rule step" style="margin-top:14px"><b>Qoida</b>Manfiy sonning <b class="bl">juft</b> darajasi musbat, <b class="rd">toq</b> darajasi manfiy.</div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 class="a-left">$(-1)^n$ — «almashinadigan chiroq»</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div>
+      <svg viewBox="0 0 520 170" style="max-height:200px"><line x1="40" y1="90" x2="480" y2="90" stroke="var(--mut)" stroke-width="4" pathLength="1" class="draw" style="--d:.2s"/><line x1="110" y1="75" x2="110" y2="105" stroke="var(--red)" stroke-width="4"/><line x1="260" y1="78" x2="260" y2="102" stroke="var(--mut)" stroke-width="3"/><line x1="410" y1="75" x2="410" y2="105" stroke="var(--sky)" stroke-width="4"/><text x="110" y="140" fill="var(--red)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.5s">−1</text><text x="260" y="140" fill="var(--mut)" font-size="24" font-weight="800" text-anchor="middle">0</text><text x="410" y="140" fill="var(--sky)" font-size="28" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.7s">1</text><text x="110" y="35" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-fade" style="--d:.9s">n toq</text><text x="410" y="35" fill="var(--sky)" font-size="24" font-weight="800" text-anchor="middle" class="a-fade" style="--d:.9s">n juft</text><g class="flipper"><circle cx="110" cy="90" r="16" fill="var(--yel)" class="a-pop" style="--d:1s"/></g></svg>
+      <p class="a-up" style="--d:.6s">$(-1)^{20} = 1$, &nbsp;$(-1)^{21} = -1$</p>
+    </div>
+    <div>
+      <p class="q a-up" style="--d:.3s">$(-1)^{19} + (-1)^{20} + (-1)^{21}$</p>
+      <p class="step">$= (-1) + 1 + (-1)$</p>
+      <p class="step ans">$= -1$</p>
+      <p class="step">$(-3)^4 = 81$, &nbsp;$(-2)^5 = -32$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xato</h2>
+  <div class="cols3">
+    <div class="card rule a-up" style="--d:.2s"><b>Qavs</b><p class="rd">✗ $-3^2 = 9$</p><p class="step gr">✓ $-3^2 = -9$<br>✓ $(-3)^2 = 9$</p></div>
+    <div class="card rule a-up" style="--d:.5s"><b>Ko'paytma emas</b><p class="rd">✗ $2^3 = 6$</p><p class="step gr">✓ $2^3 = 2 \cdot 2 \cdot 2 = 8$</p></div>
+    <div class="card rule a-up" style="--d:.8s"><b>O'rniga qo'yish</b><p class="rd">✗ $x = -4$: $x^2 = -16$</p><p class="step gr">✓ $(-4)^2 = 16$</p></div>
+  </div>
+  <p class="step mut" style="margin-top:16px">Qavs bo'lmasa, daraja faqat o'zidan oldingi songa tegishli.</p>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2 class="a-left">Kasrning darajasi</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.1fr">
+    <svg viewBox="0 0 420 330" style="max-height:380px"><rect x="60" y="40" width="80" height="80" fill="var(--blue2)" stroke="var(--mut)" stroke-width="2" class="a-pop" style="--d:1.2s"/><rect x="140" y="40" width="80" height="80" fill="var(--blue2)" stroke="var(--mut)" stroke-width="2" class="a-pop" style="--d:1.5s"/><rect x="220" y="40" width="80" height="80" fill="none" stroke="var(--mut)" stroke-width="2" class="a-fade" style="--d:0.2s"/><rect x="60" y="120" width="80" height="80" fill="var(--blue2)" stroke="var(--mut)" stroke-width="2" class="a-pop" style="--d:1.7s"/><rect x="140" y="120" width="80" height="80" fill="var(--blue2)" stroke="var(--mut)" stroke-width="2" class="a-pop" style="--d:2s"/><rect x="220" y="120" width="80" height="80" fill="none" stroke="var(--mut)" stroke-width="2" class="a-fade" style="--d:0.2s"/><rect x="60" y="200" width="80" height="80" fill="none" stroke="var(--mut)" stroke-width="2" class="a-fade" style="--d:0.2s"/><rect x="140" y="200" width="80" height="80" fill="none" stroke="var(--mut)" stroke-width="2" class="a-fade" style="--d:0.2s"/><rect x="220" y="200" width="80" height="80" fill="none" stroke="var(--mut)" stroke-width="2" class="a-fade" style="--d:0.2s"/><rect x="60" y="40" width="240" height="240" fill="none" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.3s"/><path d="M60,24 L220,24" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:.8s"/><text x="140" y="16" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.9s">2/3</text><path d="M44,40 L44,200" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:.8s"/><text x="24" y="128" fill="var(--yel)" font-size="24" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.9s">2/3</text><text x="180" y="318" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.4s">4 ta katak 9 tadan</text></svg>
+    <div>
+      <div class="card rule a-right" style="--d:.4s"><b>Qoida</b>$$\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$$</div>
+      <p class="step" style="margin-top:12px">$\left(\frac{2}{3}\right)^2 = \frac{4}{9}$</p>
+      <p class="step">$\left(\frac{2}{3}\right)^3 = \frac{2 \cdot 2 \cdot 2}{3 \cdot 3 \cdot 3} = \frac{8}{27}$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2 class="a-left">1 dan kichik son — kichrayadi</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <svg viewBox="0 0 560 250" style="max-height:280px"><text x="10" y="62" fill="var(--sky)" font-size="26" font-weight="900" class="a-left" style="--d:0.2s">(2/3)¹</text><rect x="120" y="30" width="220" height="44" rx="8" fill="var(--blue2)" class="barX" style="--d:0.4s"/><text x="355" y="62" fill="var(--ink)" font-size="24" font-weight="800" class="a-fade" style="--d:1s">= 2/3</text><text x="10" y="137" fill="var(--sky)" font-size="26" font-weight="900" class="a-left" style="--d:0.7s">(2/3)²</text><rect x="120" y="105" width="146.7" height="44" rx="8" fill="var(--grn)" class="barX" style="--d:0.9s"/><text x="281.7" y="137" fill="var(--ink)" font-size="24" font-weight="800" class="a-fade" style="--d:1.5s">= 4/9</text><text x="10" y="212" fill="var(--sky)" font-size="26" font-weight="900" class="a-left" style="--d:1.2s">(2/3)³</text><rect x="120" y="180" width="97.8" height="44" rx="8" fill="var(--yel)" class="barX" style="--d:1.4s"/><text x="232.8" y="212" fill="var(--ink)" font-size="24" font-weight="800" class="a-fade" style="--d:2s">= 8/27</text><rect x="120" y="22" width="330" height="210" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="8 6"/><text x="450" y="245" fill="var(--mut)" font-size="18" text-anchor="end">1</text></svg>
+    <div>
+      <p class="a-up" style="--d:.3s">$(0{,}3)^3 = 0{,}027$</p>
+      <p class="a-up" style="--d:.5s">$(2{,}5)^2 = 6{,}25$</p>
+      <p class="step">$1^n = 1$, &nbsp;$1^{100} = 1$</p>
+      <p class="step">$0^n = 0$, &nbsp;$0^7 = 0$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2 class="a-left">Amallar tartibi: daraja — III bosqich</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr">
+    <svg viewBox="0 0 460 330" style="max-height:380px"><rect x="20" y="70" width="140" height="250" rx="8" fill="var(--red)" class="a-up" style="--d:.2s"/><rect x="160" y="150" width="140" height="170" rx="8" fill="var(--yel)" class="a-up" style="--d:.4s"/><rect x="300" y="230" width="140" height="90" rx="8" fill="var(--grn)" class="a-up" style="--d:.6s"/><text x="90" y="125" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.9s">III</text><text x="90" y="165" fill="var(--ink)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1s">daraja</text><text x="230" y="205" fill="var(--bg)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.1s">II</text><text x="230" y="245" fill="var(--bg)" font-size="24" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.2s">· va :</text><text x="370" y="280" fill="var(--bg)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.3s">I</text><text x="370" y="308" fill="var(--bg)" font-size="22" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.4s">+ va −</text><g class="stairball"><circle cx="90" cy="48" r="20" fill="var(--sky)" class="a-pop" style="--d:1.6s"/></g></svg>
+    <div>
+      <p class="q a-up" style="--d:.3s">$2 \cdot 5^2 + 4 \cdot 3^3$</p>
+      <p class="step">III: $= 2 \cdot 25 + 4 \cdot 27$</p>
+      <p class="step">II: $= 50 + 108$</p>
+      <p class="step ans">I: $= 158$</p>
+      <p class="step">$(2 \cdot 5)^2 = 100$, lekin $2 \cdot 5^2 = 50$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2 class="a-left">Sonning standart shakli</h2>
+  <div class="card def a-up" style="--d:.2s"><b>Ta'rif</b>$a \cdot 10^n$, bunda $1 \le a \lt 10$, $n$ — natural son</div>
+  <svg viewBox="0 0 640 260" style="max-height:300px"><text x="70" y="140" fill="var(--ink)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.1s">1</text><text x="125" y="140" fill="var(--ink)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.2s">5</text><text x="180" y="140" fill="var(--mut)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.2s">0</text><text x="235" y="140" fill="var(--mut)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.3s">0</text><text x="290" y="140" fill="var(--mut)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.3s">0</text><text x="345" y="140" fill="var(--mut)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.4s">0</text><text x="400" y="140" fill="var(--mut)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.5s">0</text><text x="455" y="140" fill="var(--mut)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.5s">0</text><text x="510" y="140" fill="var(--mut)" font-size="52" font-weight="900" text-anchor="middle" class="a-up" style="--d:0.6s">0</text><circle cx="537" cy="142" r="7" fill="var(--red)" class="a-pop" style="--d:.8s"/><path d="M537,95 Q509.5,50 482,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.1s"/><text x="509.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.3s">1</text><path d="M482,95 Q454.5,50 427,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.4s"/><text x="454.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.6s">2</text><path d="M427,95 Q399.5,50 372,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.7s"/><text x="399.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:1.9s">3</text><path d="M372,95 Q344.5,50 317,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2s"/><text x="344.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.2s">4</text><path d="M317,95 Q289.5,50 262,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.3s"/><text x="289.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.5s">5</text><path d="M262,95 Q234.5,50 207,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.6s"/><text x="234.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:2.8s">6</text><path d="M207,95 Q179.5,50 152,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.9s"/><text x="179.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:3.1s">7</text><path d="M152,95 Q124.5,50 97,95" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:3.2s"/><text x="124.5" y="58" fill="var(--yel)" font-size="18" font-weight="800" text-anchor="middle" class="a-pop" style="--d:3.4s">8</text><circle cx="97" cy="142" r="8" fill="var(--yel)" class="a-pop pulse" style="--d:3.6s"/><text x="320" y="225" fill="var(--yel)" font-size="44" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.9s">1,5 · 10⁸</text></svg>
+  <p class="step">Yerdan Quyoshgacha: $150\,000\,000$ km $= 1{,}5 \cdot 10^8$ km</p>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2 class="a-left">Standart shaklga keltiramiz</h2>
+  <div class="cols">
+    <div>
+      <p class="a-up" style="--d:.2s">$52 = 5{,}2 \cdot 10$</p>
+      <p class="step">$625 = 6{,}25 \cdot 10^2$</p>
+      <p class="step">$3\,265\,400 = 3{,}2654 \cdot 10^6$</p>
+      <p class="step">Yer massasi: $5{,}9742 \cdot 10^{24}$ kg</p>
+    </div>
+    <div class="card rule a-right" style="--d:.5s"><b>Standart emas!</b><span class="rd">✗ $32 \cdot 10^5$</span> → <span class="gr">$3{,}2 \cdot 10^6$</span><br><span class="rd">✗ $0{,}8 \cdot 10^3$</span> → <span class="gr">$8 \cdot 10^2$</span></div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2 class="a-left">Noma'lum ko'rsatkich: $2^k = 128$</h2>
+  <svg viewBox="0 0 700 220" style="max-height:260px"><circle cx="45" cy="140" r="34" fill="var(--red)" class="a-pop" style="--d:0.2s"/><text x="45" y="141" fill="var(--ink)" font-size="26" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.2s">128</text><path d="M55,100 Q88,55 122,100" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:0.4s"/><text x="88" y="62" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:0.5s">:2</text><circle cx="132" cy="140" r="34" fill="var(--blue2)" class="a-pop" style="--d:0.6s"/><text x="132" y="141" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.6s">64</text><path d="M142,100 Q175,55 209,100" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:0.8s"/><text x="175" y="62" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:0.9s">:2</text><circle cx="219" cy="140" r="34" fill="var(--blue2)" class="a-pop" style="--d:1s"/><text x="219" y="141" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1s">32</text><path d="M229,100 Q262,55 296,100" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.2s"/><text x="262" y="62" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1.3s">:2</text><circle cx="306" cy="140" r="34" fill="var(--blue2)" class="a-pop" style="--d:1.4s"/><text x="306" y="141" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1.4s">16</text><path d="M316,100 Q349,55 383,100" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:1.6s"/><text x="349" y="62" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1.7s">:2</text><circle cx="393" cy="140" r="34" fill="var(--blue2)" class="a-pop" style="--d:1.8s"/><text x="393" y="141" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1.8s">8</text><path d="M403,100 Q436,55 470,100" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2s"/><text x="436" y="62" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.1s">:2</text><circle cx="480" cy="140" r="34" fill="var(--blue2)" class="a-pop" style="--d:2.2s"/><text x="480" y="141" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:2.2s">4</text><path d="M490,100 Q523,55 557,100" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.4s"/><text x="523" y="62" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.5s">:2</text><circle cx="567" cy="140" r="34" fill="var(--blue2)" class="a-pop" style="--d:2.6s"/><text x="567" y="141" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:2.6s">2</text><path d="M577,100 Q610,55 644,100" fill="none" stroke="var(--yel)" stroke-width="3" pathLength="1" class="draw" style="--d:2.8s"/><text x="610" y="62" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.9s">:2</text><circle cx="654" cy="140" r="34" fill="var(--grn)" class="a-pop" style="--d:3s"/><text x="654" y="141" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:3s">1</text><text x="350" y="212" fill="var(--grn)" font-size="28" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.4s">7 marta bo'lindi → k = 7</text></svg>
+  <div class="row" style="margin-top:12px;gap:40px">
+    <p class="step">$10^n = 1\,000 \Rightarrow n = 3$</p>
+    <p class="step">$(-5)^p = -125 \Rightarrow p = 3$ <span class="mut">(toq)</span></p>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <h2 class="a-left">Tarixdan: shaxmat afsonasi</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.35fr">
+    <svg viewBox="0 0 330 330" style="max-height:380px"><rect x="51" y="13" width="38" height="38" fill="var(--line)"/><rect x="127" y="13" width="38" height="38" fill="var(--line)"/><rect x="203" y="13" width="38" height="38" fill="var(--line)"/><rect x="279" y="13" width="38" height="38" fill="var(--line)"/><rect x="13" y="51" width="38" height="38" fill="var(--line)"/><rect x="89" y="51" width="38" height="38" fill="var(--line)"/><rect x="165" y="51" width="38" height="38" fill="var(--line)"/><rect x="241" y="51" width="38" height="38" fill="var(--line)"/><rect x="51" y="89" width="38" height="38" fill="var(--line)"/><rect x="127" y="89" width="38" height="38" fill="var(--line)"/><rect x="203" y="89" width="38" height="38" fill="var(--line)"/><rect x="279" y="89" width="38" height="38" fill="var(--line)"/><rect x="13" y="127" width="38" height="38" fill="var(--line)"/><rect x="89" y="127" width="38" height="38" fill="var(--line)"/><rect x="165" y="127" width="38" height="38" fill="var(--line)"/><rect x="241" y="127" width="38" height="38" fill="var(--line)"/><rect x="51" y="165" width="38" height="38" fill="var(--line)"/><rect x="127" y="165" width="38" height="38" fill="var(--line)"/><rect x="203" y="165" width="38" height="38" fill="var(--line)"/><rect x="279" y="165" width="38" height="38" fill="var(--line)"/><rect x="13" y="203" width="38" height="38" fill="var(--line)"/><rect x="89" y="203" width="38" height="38" fill="var(--line)"/><rect x="165" y="203" width="38" height="38" fill="var(--line)"/><rect x="241" y="203" width="38" height="38" fill="var(--line)"/><rect x="51" y="241" width="38" height="38" fill="var(--line)"/><rect x="127" y="241" width="38" height="38" fill="var(--line)"/><rect x="203" y="241" width="38" height="38" fill="var(--line)"/><rect x="279" y="241" width="38" height="38" fill="var(--line)"/><rect x="13" y="279" width="38" height="38" fill="var(--line)"/><rect x="89" y="279" width="38" height="38" fill="var(--line)"/><rect x="165" y="279" width="38" height="38" fill="var(--line)"/><rect x="241" y="279" width="38" height="38" fill="var(--line)"/><rect x="13" y="13" width="304" height="304" fill="none" stroke="var(--sky)" stroke-width="3" pathLength="1" class="draw" style="--d:.1s"/><text x="32" y="299" fill="var(--yel)" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.6s">1</text><text x="70" y="299" fill="var(--yel)" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:0.9s">2</text><text x="108" y="299" fill="var(--yel)" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1.2s">4</text><text x="146" y="299" fill="var(--yel)" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1.5s">8</text><text x="184" y="299" fill="var(--yel)" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:1.8s">16</text><text x="222" y="299" fill="var(--yel)" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:2.1s">32</text><text x="260" y="299" fill="var(--yel)" font-size="16" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:2.4s">64</text><text x="298" y="299" fill="var(--yel)" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:2.7s">128</text><rect x="279" y="13" width="38" height="38" fill="var(--red)" class="a-pop pulse" style="--d:3.3s"/><text x="298" y="33" fill="var(--ink)" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="middle" class="a-pop" style="--d:3.4s">2⁶³</text></svg>
+    <div>
+      <p class="a-up" style="--d:.3s">1, 2, 4, 8, … — har katakka 2 marta ko'p don</p>
+      <p class="step">64-katakda: $2^{63}$ ta don</p>
+      <p class="step">Jami: $2^{64} - 1 =$<br><b class="hl">18 446 744 073 709 551 615</b></p>
+      <p class="step mut">$a^n$ yozuvini R. Dekart 1637-yilda keng qo'llagan</p>
+    </div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 1</span>
+  <h2 class="a-left">Qavs va ishora</h2>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:20px">
+    <div class="card a-up" style="--d:.2s"><p class="q">$(-2)^4$</p><p class="step ans">16</p></div>
+    <div class="card a-up" style="--d:.4s"><p class="q">$-2^4$</p><p class="step ans">$-16$</p></div>
+    <div class="card a-up" style="--d:.6s"><p class="q">$(-2)^5$</p><p class="step ans">$-32$</p></div>
+    <div class="card a-up" style="--d:.8s"><p class="q">$-(-2)^5$</p><p class="step ans">32</p></div>
+  </div>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 2</span>
+  <h2 class="a-left">Hisoblang</h2>
+  <div class="cols">
+    <div>
+      <p class="q a-up" style="--d:.2s">$(-1)^{2021} - (-1)^{2022} + (-1)^{2023}$</p>
+      <p class="step">$= -1 - 1 + (-1)$</p>
+      <p class="step ans">$= -3$</p>
+    </div>
+    <div>
+      <p class="q a-up" style="--d:.4s">$-\frac{3}{5} \cdot (-5)^3$</p>
+      <p class="step">$(-5)^3 = -125$</p>
+      <p class="step">$-\frac{3}{5} \cdot (-125) = 3 \cdot 25$</p>
+      <p class="step ans">$= 75$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 3</span>
+  <h2 class="a-left">$x^2$ jadvalini to'ldiramiz</h2>
+  <table class="t a-up" style="--d:.2s">
+    <tr><th>$x$</th><td>$-3$</td><td>$-2$</td><td>$-1$</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><th>$x^2$</th><td><span class="step">9</span></td><td><span class="step">4</span></td><td><span class="step">1</span></td><td><span class="step">0</span></td><td><span class="step">1</span></td><td><span class="step">4</span></td><td><span class="step">9</span></td><td><span class="step">16</span></td><td><span class="step">25</span></td></tr>
+  </table>
+  <p class="step" style="margin-top:22px">$(-3)^2 = 3^2$: kvadrat hech qachon manfiy emas</p>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <span class="kicker a-down">Sinfda birga yechamiz · 4</span>
+  <h2 class="a-left">Noma'lumni toping</h2>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:20px">
+    <div class="card a-up" style="--d:.2s"><p class="q">$10^n = 1\,000$</p><p class="step ans">$n = 3$</p></div>
+    <div class="card a-up" style="--d:.4s"><p class="q">$2^k = 128$</p><p class="step ans">$k = 7$</p></div>
+    <div class="card a-up" style="--d:.6s"><p class="q">$(-5)^p = -125$</p><p class="step ans">$p = 3$</p></div>
+    <div class="card a-up" style="--d:.8s"><p class="q">$30^q = 30$</p><p class="step ans">$q = 1$</p></div>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 1</span>
+  <h2 class="a-left">Tez hisoblang!</h2>
+  <div class="cols3">
+    <div class="card a-up" style="--d:.2s"><p class="q">$7^2$</p><p class="step ans">49</p></div>
+    <div class="card a-up" style="--d:.4s"><p class="q">$(-1)^{15}$</p><p class="step ans">$-1$</p></div>
+    <div class="card a-up" style="--d:.6s"><p class="q">$(0{,}2)^2$</p><p class="step ans">$0{,}04$</p></div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 2</span>
+  <h2 class="a-left">O'ylab ko'ring!</h2>
+  <div class="cols3">
+    <div class="card a-up" style="--d:.2s"><p class="q">$3^x = 81$</p><p class="step ans">$x = 4$</p></div>
+    <div class="card a-up" style="--d:.4s"><p class="q">$-2^2 \cdot 3$</p><p class="step ans">$-12$</p></div>
+    <div class="card a-up" style="--d:.6s"><p class="q">4 500 000<br><span class="mut" style="font-size:24px">standart shaklda</span></p><p class="step ans">$4{,}5 \cdot 10^6$</p></div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <span class="kicker a-down">Tez savol-javob · 3</span>
+  <h2 class="a-left">Hayotiy savollar</h2>
+  <div class="cols">
+    <div class="card a-up" style="--d:.2s"><p class="q">Qutida 4 ta quti, ularning<br>har birida 4 ta, ularning<br>har birida yana 4 ta quti.<br>Eng kichik qutilar nechta?</p><p class="step ans">$4^3 = 64$ ta</p></div>
+    <div class="card a-up" style="--d:.4s"><p class="q">Kvadrat tomoni<br>3 marta uzaytirildi.<br>Yuzi necha marta ortadi?</p><p class="step ans">$3^2 = 9$ marta</p></div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">$a^n$ — $n$ ta $a$ ning ko'paytmasi; $a^1 = a$</li>
+    <li class="step">Juft daraja — musbat; toq daraja — asos ishorasida</li>
+    <li class="step">$(-3)^2 = 9$, lekin $-3^2 = -9$; $\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$</li>
+    <li class="step">Qavs → daraja → ko'paytirish/bo'lish → qo'shish/ayirish</li>
+    <li class="step">Standart shakl: $a \cdot 10^n$, $1 \le a \lt 10$</li>
+  </ul>
+</section>
+
+<!-- 31 -->
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:.2s"><b>40 ta masala</b>Saytdagi «Uyga vazifa» bo'limida yoki PDF'da.<br>Manfiy son darajaga ko'tarilsa — qavsni unutmang!</div>
+  <div class="row" style="gap:14px;margin-top:22px;flex-wrap:wrap">
+    <span class="pill step">Nazariya</span><span class="pill step">→ Sinf ishi</span><span class="pill step">→ Uyga vazifa: 70% → test ochiladi</span><span class="pill step">→ Test: 90% → keyingi dars</span>
+  </div>
+  <p class="step mut" style="margin-top:22px">Keyingi dars: daraja xossalari</p>
+</section>
+
+<!-- 32 -->
+<section class="slide end">
+  <svg viewBox="0 0 520 260" style="max-height:280px"><g class="a-down" style="--d:0.2s"><polygon points="120,62 161.6,86 120,110 78.4,86" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="161.6,134 120,158 120,110 161.6,86" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="78.4,134 120,158 120,110 78.4,86" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:0.4s"><polygon points="161.6,86 203.1,110 161.6,134 120,110" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="203.1,158 161.6,182 161.6,134 203.1,110" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="120,158 161.6,182 161.6,134 120,110" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:0.5s"><polygon points="78.4,86 120,110 78.4,134 36.9,110" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="120,158 78.4,182 78.4,134 120,110" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="36.9,158 78.4,182 78.4,134 36.9,110" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:0.8s"><polygon points="120,14 161.6,38 120,62 78.4,38" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="161.6,86 120,110 120,62 161.6,38" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="78.4,86 120,110 120,62 78.4,38" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:0.6s"><polygon points="120,110 161.6,134 120,158 78.4,134" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="161.6,182 120,206 120,158 161.6,134" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="78.4,182 120,206 120,158 78.4,134" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:1s"><polygon points="161.6,38 203.1,62 161.6,86 120,62" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="203.1,110 161.6,134 161.6,86 203.1,62" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="120,110 161.6,134 161.6,86 120,62" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:1.1s"><polygon points="78.4,38 120,62 78.4,86 36.9,62" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="120,110 78.4,134 78.4,86 120,62" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="36.9,110 78.4,134 78.4,86 36.9,62" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><g class="a-down" style="--d:1.3s"><polygon points="120,62 161.6,86 120,110 78.4,86" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/><polygon points="161.6,134 120,158 120,110 161.6,86" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/><polygon points="78.4,134 120,158 120,110 78.4,86" fill="var(--line)" stroke="var(--bg)" stroke-width="2"/></g><rect x="300" y="110" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.4s"/><rect x="340" y="110" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.5s"/><rect x="380" y="110" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.6s"/><rect x="300" y="150" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.6s"/><rect x="340" y="150" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.7s"/><rect x="380" y="150" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.8s"/><rect x="300" y="190" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:0.9s"/><rect x="340" y="190" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1s"/><rect x="380" y="190" width="40" height="40" rx="4" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2" class="a-pop" style="--d:1s"/><path d="M330,70 L360,100 L430,20" fill="none" stroke="var(--yel)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--d:1.8s"/></svg>
+  <h2 class="a-up" style="--d:.5s">Barakalla!</h2>
+  <p class="mut a-fade" style="--d:.9s">Endi $a^n$ siz uchun tanish. Uyga vazifaga!</p>
+</section>
+
+</main>
+</body>
+</html>

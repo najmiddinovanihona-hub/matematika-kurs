@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>56-dars — Ko'phadlarni bo'lish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="deck.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="deck.js"></script>
+</head>
+<body>
+<style>
+.slide.on .fo{animation:fo .9s ease var(--f,2s) both}
+@keyframes fo{from{opacity:1}to{opacity:.15}}
+.slide .mvL,.slide .mvR,.slide .mvD{transform-box:view-box}
+.slide.on .mvL{animation:mvL 1.1s cubic-bezier(.3,1.2,.5,1) var(--f,1.5s) both}
+.slide.on .mvR{animation:mvR 1.1s cubic-bezier(.3,1.2,.5,1) var(--f,1.5s) both}
+.slide.on .mvD{animation:mvD 1.1s cubic-bezier(.3,1.2,.5,1) var(--f,1.5s) both}
+@keyframes mvL{from{transform:none}to{transform:translateX(-60px)}}
+@keyframes mvR{from{transform:none}to{transform:translateX(60px)}}
+@keyframes mvD{from{transform:none}to{transform:translateY(40px)}}
+.slide .spinme{transform-box:fill-box;transform-origin:center}
+.slide.on .spinme{animation:orbit 8s linear infinite}
+.slide .dot{transform-box:view-box;transform-origin:500px 200px}
+.slide.on .dot{animation:orbit 6s linear 2s infinite}
+@media print{.slide .fo,.slide .mvL,.slide .mvR,.slide .mvD{opacity:1!important;transform:none!important}}
+</style>
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <span class="kicker a-down">9-bosqich · 56-dars</span>
+      <h1 class="a-up" style="--d:.2s">Ko'phadlarni bo'lish</h1>
+      <p class="mut a-fade" style="--d:.7s">Har bir hadga bo'luvchi "yetib boradi" — va burchak usuli</p>
+      <div class="row" style="gap:14px;margin-top:10px">
+        <span class="chip a-pop" style="--d:1s">$6x^2 : 3x$</span><span class="chip g a-pop" style="--d:1.2s">$a^m : a^n$</span><span class="chip r a-pop" style="--d:1.4s">$x + 2$</span>
+      </div>
+    </div>
+    <svg viewBox="0 0 520 330" style="max-height:380px"><rect x="90" y="70" width="250" height="180" rx="6" fill="var(--blue2)" fill-opacity=".55" stroke="var(--sky)" stroke-width="3" class="a-zoom" style="--d:.3s"/><rect x="340" y="70" width="120" height="180" rx="6" fill="var(--red)" fill-opacity=".5" stroke="var(--red)" stroke-width="3" class="a-zoom" style="--d:.6s"/><text x="215" y="172" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1s">6x²</text><text x="400" y="172" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.2s">9x</text><text x="55" y="172" fill="var(--yel)" font-size="34" font-weight="900" text-anchor="middle" class="a-left" style="--d:1.6s">3x</text><text x="215" y="295" fill="var(--yel)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:2.2s">2x</text><text x="400" y="295" fill="var(--yel)" font-size="34" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:2.5s">3</text><text x="275" y="45" fill="var(--sky)" font-size="28" font-weight="800" text-anchor="middle" class="a-down" style="--d:1.8s">(6x² + 9x) : 3x = ?</text></svg>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2 class="a-left">Bugun nimani o'rganamiz</h2>
+  <ul>
+    <li class="step">Birhadni birhadga bo'lishni eslaymiz: $a^m : a^n = a^{m-n}$</li>
+    <li class="step">Ko'phadni birhadga bo'lish qoidasi — <b class="hl">har bir hadni</b> bo'lamiz</li>
+    <li class="step">Manfiy bo'luvchi, tekshirish, bo'linish sharti</li>
+    <li class="step">Yuza modeli, qiymat hisoblash va tenglamalar</li>
+    <li class="step">Ko'phadni ikkihadga <b class="gr">burchak usulida</b> bo'lish va qoldiq</li>
+  </ul>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2 class="a-left">Topishmoq: 4 824 ta konfet, 4 ta bola</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <svg viewBox="0 0 600 340" style="max-height:380px"><g class="a-pop" style="--d:0.3s"><text x="145" y="30" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">4 000</text><rect x="20" y="45" width="250" height="120" rx="12" fill="var(--blue2)" fill-opacity=".55" stroke="var(--sky)" stroke-width="3"/></g><g class="a-pop" style="--d:0.6s"><text x="365" y="30" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">800</text><rect x="290" y="45" width="150" height="120" rx="12" fill="var(--grn)" fill-opacity=".55" stroke="var(--grn)" stroke-width="3"/></g><g class="a-pop" style="--d:0.9s"><text x="495" y="30" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">20</text><rect x="460" y="45" width="70" height="120" rx="12" fill="var(--yel)" fill-opacity=".55" stroke="var(--yel)" stroke-width="3"/></g><g class="a-pop" style="--d:1.2s"><text x="567.5" y="30" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">4</text><rect x="545" y="45" width="45" height="120" rx="12" fill="var(--red)" fill-opacity=".55" stroke="var(--red)" stroke-width="3"/></g><line x1="20" y1="75" x2="270" y2="75" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:1.6s"/><line x1="20" y1="105" x2="270" y2="105" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:1.7s"/><line x1="20" y1="135" x2="270" y2="135" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:1.8s"/><line x1="290" y1="75" x2="440" y2="75" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.0s"/><line x1="290" y1="105" x2="440" y2="105" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.1s"/><line x1="290" y1="135" x2="440" y2="135" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.2s"/><line x1="460" y1="75" x2="530" y2="75" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.3s"/><line x1="460" y1="105" x2="530" y2="105" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.4s"/><line x1="460" y1="135" x2="530" y2="135" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.6s"/><line x1="545" y1="75" x2="590" y2="75" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.7s"/><line x1="545" y1="105" x2="590" y2="105" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.8s"/><line x1="545" y1="135" x2="590" y2="135" stroke="var(--ink)" stroke-width="2" pathLength="1" class="draw" style="--d:2.9s"/><g class="a-up" style="--d:3.2s"><circle cx="110" cy="255" r="26" fill="var(--sky)"/><circle cx="240" cy="255" r="26" fill="var(--grn)"/><circle cx="370" cy="255" r="26" fill="var(--yel)"/><circle cx="500" cy="255" r="26" fill="var(--red)"/><rect x="84" y="285" width="52" height="34" rx="12" fill="var(--sky)"/><rect x="214" y="285" width="52" height="34" rx="12" fill="var(--grn)"/><rect x="344" y="285" width="52" height="34" rx="12" fill="var(--yel)"/><rect x="474" y="285" width="52" height="34" rx="12" fill="var(--red)"/></g><text x="300" y="210" fill="var(--yel)" font-size="26" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:3.6s">har bir bo'lak 4 ga bo'linadi</text></svg>
+    <div>
+      <p class="a-up" style="--d:.4s">Ustun usulisiz, <b>og'zaki</b> bo'la olasizmi?</p>
+      <p class="step">$4\,824 = 4\,000 + 800 + 20 + 4$</p>
+      <p class="step">Har birini 4 ga: $1\,000 + 200 + 5 + 1$</p>
+      <p class="step ans">Har bir bolaga $1\,206$ ta</p>
+      <p class="step mut">Ko'phadlarni ham xuddi shunday bo'lamiz!</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2 class="a-left">Eslaymiz: $a^m : a^n = a^{m-n}$</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.2fr">
+    <div>
+      <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>Asos o'zgarmaydi,<br>ko'rsatkichlar <b class="hl">ayiriladi</b>.<br>$a^n : a^n = 1$ &nbsp;($a \ne 0$)</div>
+      <p class="step" style="margin-top:16px">$x^5 : x^2 = x^{5-2} = x^3$</p>
+      <p class="step rd">$x^6 : x^2 \ne x^3$ ✗ &nbsp; <span class="gr">$x^6 : x^2 = x^4$ ✓</span></p>
+    </div>
+    <svg viewBox="0 0 600 330" style="max-height:380px"><text x="20" y="72" fill="var(--sky)" font-size="30" font-weight="900" class="a-left" style="--d:.2s">x⁵</text><g class="fo" style="--f:2.4s"><rect x="80" y="35" width="70" height="60" rx="10" fill="var(--blue2)" class="a-pop" style="--d:.4s"/><rect x="160" y="35" width="70" height="60" rx="10" fill="var(--blue2)" class="a-pop" style="--d:.55s"/><text x="115" y="75" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:.5s">x</text><text x="195" y="75" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:.6s">x</text></g><rect x="240" y="35" width="70" height="60" rx="10" fill="var(--blue2)" class="a-pop" style="--d:.7s"/><rect x="320" y="35" width="70" height="60" rx="10" fill="var(--blue2)" class="a-pop" style="--d:.85s"/><rect x="400" y="35" width="70" height="60" rx="10" fill="var(--blue2)" class="a-pop" style="--d:1s"/><text x="275" y="75" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:.8s">x</text><text x="355" y="75" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:.9s">x</text><text x="435" y="75" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle" class="a-fade" style="--d:1.1s">x</text><line x1="75" y1="118" x2="475" y2="118" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:1.2s"/><text x="20" y="182" fill="var(--sky)" font-size="30" font-weight="900" class="a-left" style="--d:1.3s">x²</text><g class="fo" style="--f:2.4s"><rect x="80" y="140" width="70" height="60" rx="10" fill="var(--red)" class="a-pop" style="--d:1.5s"/><rect x="160" y="140" width="70" height="60" rx="10" fill="var(--red)" class="a-pop" style="--d:1.65s"/><text x="115" y="180" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">x</text><text x="195" y="180" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">x</text></g><line x1="80" y1="30" x2="150" y2="200" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:2s"/><line x1="160" y1="30" x2="230" y2="200" stroke="var(--yel)" stroke-width="5" pathLength="1" class="draw" style="--d:2.2s"/><text x="300" y="285" fill="var(--yel)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:3.2s">= x · x · x = x³</text></svg>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2 class="a-left">Birhadni birhadga bo'lish</h2>
+  <div class="row" style="gap:16px;margin-bottom:18px">
+    <span class="pill a-pop" style="--d:.2s">1) ishora</span><span class="pill a-pop" style="--d:.4s">2) koeffitsiyentlar</span><span class="pill a-pop" style="--d:.6s">3) darajalar</span>
+  </div>
+  <p class="q a-up" style="--d:.8s">$12x^5 : (-4x^2)$ &nbsp; va &nbsp; $15a^4b^3 : (5a^2b)$</p>
+  <p class="step">Ishoralar har xil → minus; $12 : 4 = 3$; $x^{5-2} = x^3$</p>
+  <p class="step ans">$12x^5 : (-4x^2) = -3x^3$</p>
+  <p class="step">$15 : 5 = 3$, &nbsp;$a^{4-2} = a^2$, &nbsp;$b^{3-1} = b^2$</p>
+  <p class="step ans">$15a^4b^3 : (5a^2b) = 3a^2b^2$</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2 class="a-left">Yig'indini songa bo'lish</h2>
+  <div class="card def a-up" style="--d:.2s"><b>Xossa</b>$(a + b - c) : d = a : d + b : d - c : d$, &nbsp; $d \ne 0$</div>
+  <svg viewBox="0 0 1000 300" style="max-height:290px;margin-top:10px"><text x="40" y="70" fill="var(--ink)" font-size="40" font-weight="900" class="a-left" style="--d:.6s">(4 000 + 800 + 20 + 4)</text><text x="500" y="70" fill="var(--red)" font-size="40" font-weight="900" class="a-pop" style="--d:1s">: 4</text><path d="M110,90 C110,150 110,170 110,210" fill="none" stroke="var(--red)" stroke-width="4" pathLength="1" class="draw" style="--d:1.4s"/><path d="M240,90 C240,150 250,170 260,210" fill="none" stroke="var(--red)" stroke-width="4" pathLength="1" class="draw" style="--d:1.6s"/><path d="M335,90 C340,150 370,170 385,210" fill="none" stroke="var(--red)" stroke-width="4" pathLength="1" class="draw" style="--d:1.8s"/><path d="M410,90 C420,150 470,170 490,210" fill="none" stroke="var(--red)" stroke-width="4" pathLength="1" class="draw" style="--d:2s"/><text x="110" y="260" fill="var(--sky)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.2s">1 000</text><text x="190" y="260" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.3s">+</text><text x="260" y="260" fill="var(--grn)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.4s">200</text><text x="325" y="260" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.5s">+</text><text x="385" y="260" fill="var(--yel)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.6s">5</text><text x="440" y="260" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.7s">+</text><text x="490" y="260" fill="var(--red)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.8s">1</text><rect x="600" y="205" width="300" height="76" rx="16" fill="none" stroke="var(--yel)" stroke-width="4" class="a-zoom pulse" style="--d:3.3s"/><text x="750" y="258" fill="var(--yel)" font-size="44" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.3s">= 1 206</text></svg>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2 class="a-left">Ko'phadni birhadga bo'lish</h2>
+  <div class="card rule a-up" style="--d:.2s"><b>Qoida</b>Ko'phadning <b class="hl">har bir hadini</b> birhadga bo'lamiz va natijalarni qo'shamiz.</div>
+  <svg viewBox="0 0 1000 250" style="max-height:250px;margin-top:12px"><text x="150" y="80" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle" class="a-fade" style="--d:.6s">4ab² − 2ab</text><line x1="40" y1="100" x2="260" y2="100" stroke="var(--ink)" stroke-width="4" pathLength="1" class="draw" style="--d:.8s"/><text x="150" y="150" fill="var(--red)" font-size="38" font-weight="900" text-anchor="middle" class="a-fade" style="--d:1s">2ab</text><line x1="290" y1="100" x2="360" y2="100" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:1.4s"/><polygon points="372,100 356,91 356,109" fill="var(--sky)" class="a-pop" style="--d:1.8s"/><g class="a-left" style="--d:1.9s"><text x="470" y="80" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle">4ab²</text><line x1="405" y1="100" x2="535" y2="100" stroke="var(--ink)" stroke-width="4"/><text x="470" y="150" fill="var(--red)" font-size="38" font-weight="900" text-anchor="middle">2ab</text></g><text x="565" y="112" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-fade" style="--d:2.2s">−</text><g class="a-right" style="--d:2.3s"><text x="660" y="80" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle">2ab</text><line x1="595" y1="100" x2="725" y2="100" stroke="var(--ink)" stroke-width="4"/><text x="660" y="150" fill="var(--red)" font-size="38" font-weight="900" text-anchor="middle">2ab</text></g><text x="470" y="220" fill="var(--yel)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:2.9s">2b</text><text x="565" y="220" fill="var(--yel)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:3.1s">−</text><text x="660" y="220" fill="var(--yel)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:3.3s">1</text><rect x="790" y="60" width="190" height="80" rx="16" fill="none" stroke="var(--grn)" stroke-width="4" class="a-zoom" style="--d:3.8s"/><text x="885" y="112" fill="var(--grn)" font-size="38" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.8s">2b − 1</text></svg>
+  <p class="step mut">Diqqat: $2ab : 2ab = 1$, nol emas!</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2 class="a-left">Manfiy bo'luvchi: har bir ishora o'zgaradi</h2>
+  <svg viewBox="0 0 1000 300" style="max-height:300px"><text x="500" y="50" fill="var(--ink)" font-size="38" font-weight="900" text-anchor="middle" class="a-down" style="--d:.2s">(10x⁴ − 6x³ + 2x²) : (−2x²)</text><g class="a-pop" style="--d:.7s"><rect x="110" y="90" width="200" height="70" rx="14" fill="var(--blue2)" fill-opacity=".6"/><text x="210" y="137" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">+10x⁴</text></g><g class="a-pop" style="--d:.9s"><rect x="400" y="90" width="200" height="70" rx="14" fill="var(--red)" fill-opacity=".55"/><text x="500" y="137" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">−6x³</text></g><g class="a-pop" style="--d:1.1s"><rect x="690" y="90" width="200" height="70" rx="14" fill="var(--blue2)" fill-opacity=".6"/><text x="790" y="137" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">+2x²</text></g><path d="M210,165 L210,205" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:1.6s"/><path d="M500,165 L500,205" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:1.8s"/><path d="M790,165 L790,205" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:2s"/><text x="250" y="192" fill="var(--yel)" font-size="22" font-weight="800" class="a-fade" style="--d:1.7s">: (−2x²)</text><text x="540" y="192" fill="var(--yel)" font-size="22" font-weight="800" class="a-fade" style="--d:1.9s">: (−2x²)</text><text x="830" y="192" fill="var(--yel)" font-size="22" font-weight="800" class="a-fade" style="--d:2.1s">: (−2x²)</text><g class="a-spin" style="--d:2.4s"><rect x="110" y="215" width="200" height="70" rx="14" fill="var(--red)" fill-opacity=".55"/><text x="210" y="262" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">−5x²</text></g><g class="a-spin" style="--d:2.8s"><rect x="400" y="215" width="200" height="70" rx="14" fill="var(--blue2)" fill-opacity=".6"/><text x="500" y="262" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">+3x</text></g><g class="a-spin" style="--d:3.2s"><rect x="690" y="215" width="200" height="70" rx="14" fill="var(--red)" fill-opacity=".55"/><text x="790" y="262" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">−1</text></g></svg>
+  <p class="step ans">$(10x^4 - 6x^3 + 2x^2) : (-2x^2) = -5x^2 + 3x - 1$</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2 class="a-left">Darslikdagi misol: kasr ko'rinishida</h2>
+  <p class="q a-up" style="--d:.2s">$(3{,}6a^2b^2 + 3a^2b + 4a^4b^4) : (-4a^2b)$</p>
+  <p class="step">$$\frac{3{,}6a^2b^2}{-4a^2b} + \frac{3a^2b}{-4a^2b} + \frac{4a^4b^4}{-4a^2b}$$</p>
+  <p class="step">$3{,}6 : (-4) = -0{,}9$; &nbsp; $3 : (-4) = -0{,}75$; &nbsp; $4 : (-4) = -1$</p>
+  <p class="step ans">$= -0{,}9b - 0{,}75 - a^2b^3$</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2 class="a-left">Tekshirish: bo'linma × bo'luvchi</h2>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr">
+    <svg viewBox="0 0 560 380" style="max-height:380px"><g class="a-pop" style="--d:.2s"><rect x="110" y="10" width="340" height="80" rx="18" fill="var(--bg2)" stroke="var(--sky)" stroke-width="3"/><text x="280" y="60" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">8y³ + 4y² − 12y</text></g><g class="a-pop" style="--d:.6s"><rect x="150" y="270" width="260" height="80" rx="18" fill="var(--bg2)" stroke="var(--yel)" stroke-width="3"/><text x="280" y="320" fill="var(--yel)" font-size="30" font-weight="900" text-anchor="middle">2y² + y − 3</text></g><path d="M130,95 C40,150 40,230 140,280" fill="none" stroke="var(--red)" stroke-width="5" pathLength="1" class="draw" style="--d:1s"/><polygon points="150,286 128,284 140,266" fill="var(--red)" class="a-pop" style="--d:2s"/><text x="30" y="195" fill="var(--red)" font-size="30" font-weight="900" class="a-fade" style="--d:1.4s">: 4y</text><path d="M430,270 C520,220 520,150 430,98" fill="none" stroke="var(--grn)" stroke-width="5" pathLength="1" class="draw" style="--d:2.4s"/><polygon points="420,92 442,92 432,112" fill="var(--grn)" class="a-pop" style="--d:3.4s"/><text x="470" y="195" fill="var(--grn)" font-size="30" font-weight="900" class="a-fade" style="--d:2.8s">· 4y</text><text x="280" y="195" fill="var(--grn)" font-size="60" font-weight="900" text-anchor="middle" class="a-zoom pulse" style="--d:3.8s">✓</text></svg>
+    <div>
+      <p class="a-up" style="--d:.3s">$(8y^3 + 4y^2 - 12y) : 4y$</p>
+      <p class="step">$= 2y^2 + y - 3$</p>
+      <p class="step">$4y(2y^2 + y - 3) = 8y^3 + 4y^2 - 12y$ ✓</p>
+      <p class="step">Son qo'yamiz, $y = 2$:<br>$56 : 8 = 7$ va $8 + 2 - 3 = 7$ ✓</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2 class="a-left">Ko'phad birhadga qachon bo'linadi?</h2>
+  <div class="card def a-up" style="--d:.2s"><b>Shart</b>Bo'linuvchining <b class="hl">har bir hadi</b> bo'luvchiga bo'linishi kerak.</div>
+  <svg viewBox="0 0 1000 260" style="max-height:260px;margin-top:12px"><text x="20" y="70" fill="var(--sky)" font-size="30" font-weight="900" class="a-left" style="--d:.5s">: 2x</text><g class="a-pop" style="--d:.8s"><rect x="150" y="30" width="170" height="60" rx="12" fill="var(--bg2)" stroke="var(--line)" stroke-width="2"/><text x="235" y="71" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">6x³</text></g><g class="a-pop" style="--d:1s"><rect x="370" y="30" width="170" height="60" rx="12" fill="var(--bg2)" stroke="var(--line)" stroke-width="2"/><text x="455" y="71" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">−4x²</text></g><g class="a-pop" style="--d:1.2s"><rect x="590" y="30" width="170" height="60" rx="12" fill="var(--bg2)" stroke="var(--line)" stroke-width="2"/><text x="675" y="71" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">+2x</text></g><text x="345" y="72" fill="var(--grn)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:1.6s">✓</text><text x="565" y="72" fill="var(--grn)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:1.8s">✓</text><text x="785" y="72" fill="var(--grn)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:2s">✓</text><text x="880" y="72" fill="var(--grn)" font-size="28" font-weight="900" class="a-fade" style="--d:2.3s">ha</text><text x="20" y="200" fill="var(--sky)" font-size="30" font-weight="900" class="a-left" style="--d:2.6s">: xy</text><g class="a-pop" style="--d:2.9s"><rect x="150" y="160" width="170" height="60" rx="12" fill="var(--bg2)" stroke="var(--line)" stroke-width="2"/><text x="235" y="201" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">x²y</text></g><g class="a-pop" style="--d:3.1s"><rect x="370" y="160" width="170" height="60" rx="12" fill="var(--bg2)" stroke="var(--line)" stroke-width="2"/><text x="455" y="201" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">+xy²</text></g><g class="a-pop wiggle" style="--d:3.3s"><rect x="590" y="160" width="170" height="60" rx="12" fill="var(--bg2)" stroke="var(--red)" stroke-width="3"/><text x="675" y="201" fill="var(--ink)" font-size="30" font-weight="900" text-anchor="middle">−y</text></g><text x="345" y="202" fill="var(--grn)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.7s">✓</text><text x="565" y="202" fill="var(--grn)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:3.9s">✓</text><text x="785" y="202" fill="var(--red)" font-size="34" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:4.1s">✗</text><text x="880" y="202" fill="var(--red)" font-size="28" font-weight="900" class="a-fade" style="--d:4.4s">yo'q</text></svg>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2 class="a-left">Yuza modeli: noma'lum tomon</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <svg viewBox="0 0 560 330" style="max-height:380px"><rect x="80" y="40" width="290" height="200" fill="var(--blue2)" fill-opacity=".55" stroke="var(--sky)" stroke-width="3" class="a-zoom" style="--d:.2s"/><rect x="370" y="40" width="140" height="200" fill="var(--red)" fill-opacity=".5" stroke="var(--red)" stroke-width="3" class="a-zoom" style="--d:.5s"/><text x="225" y="152" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.9s">6x²</text><text x="440" y="152" fill="var(--ink)" font-size="40" font-weight="900" text-anchor="middle" class="a-pop" style="--d:1.1s">9x</text><text x="40" y="152" fill="var(--yel)" font-size="34" font-weight="900" text-anchor="middle" class="a-left" style="--d:1.4s">3x</text><line x1="80" y1="270" x2="370" y2="270" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:1.8s"/><line x1="370" y1="270" x2="510" y2="270" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:2.1s"/><text x="225" y="315" fill="var(--grn)" font-size="36" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:2.5s">2x</text><text x="440" y="315" fill="var(--grn)" font-size="36" font-weight="900" text-anchor="middle" class="a-pop pulse" style="--d:2.8s">3</text></svg>
+    <div>
+      <p class="a-up" style="--d:.3s">Yuza $6x^2 + 9x$, eni $3x$.</p>
+      <p class="step">Bo'y $= (6x^2 + 9x) : 3x = 2x + 3$</p>
+      <p class="step">$x = 5$: &nbsp;bo'yi $2 \cdot 5 + 3 = 13$ sm</p>
+      <p class="step">Tekshirish: $15 \cdot 13 = 195$,<br>$6 \cdot 25 + 9 \cdot 5 = 195$ ✓</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <h2 class="a-left">Keng tarqalgan xatolar</h2>
+  <div class="cols">
+    <div class="card rule a-left" style="--d:.2s"><b>Xato</b>
+      <span class="rd">✗</span> $(6x^2 + 9x) : 3x = 2x + 9x$<br>
+      <span class="rd">✗</span> $(4x^2 - 6x) : (-2x) = -2x - 3$<br>
+      <span class="rd">✗</span> $(2ab + 4ab^2) : 2ab = 2b$<br>
+      <span class="rd">✗</span> $\dfrac{x^2 + 5}{x} = x + 5$
+    </div>
+    <div class="card fact a-right" style="--d:.5s"><b>To'g'ri</b>
+      <span class="step"><span class="gr">✓</span> $2x + 3$ — har bir had<br></span>
+      <span class="step"><span class="gr">✓</span> $-2x + 3$ — har bir ishora<br></span>
+      <span class="step"><span class="gr">✓</span> $1 + 2b$: &nbsp;$2ab : 2ab = 1$<br></span>
+      <span class="step"><span class="gr">✓</span> $x + \frac{5}{x}$ — ko'phad emas</span>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 class="a-left">Avval soddalashtir, keyin hisobla</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <p class="q a-up" style="--d:.2s">$(9a^4 - 6a^3) : 3a^2$, &nbsp;$a = -2$</p>
+      <p class="step">$= 3a^2 - 2a$</p>
+      <p class="step">$3 \cdot 4 - 2 \cdot (-2) = 12 + 4$</p>
+      <p class="step ans">$= 16$</p>
+      <p class="step mut">To'g'ridan-to'g'ri: $192 : 12 = 16$ ✓</p>
+    </div>
+    <svg viewBox="0 0 560 360" style="max-height:370px"><g class="a-pop" style="--d:.3s"><rect x="150" y="20" width="260" height="70" rx="16" fill="var(--bg2)" stroke="var(--sky)" stroke-width="3"/><text x="280" y="66" fill="var(--ink)" font-size="28" font-weight="900" text-anchor="middle">9a⁴ − 6a³</text></g><path d="M280,95 L280,140" stroke="var(--sky)" stroke-width="4" pathLength="1" class="draw" style="--d:.8s"/><g class="a-zoom" style="--d:1.1s"><rect x="130" y="140" width="300" height="90" rx="20" fill="var(--blue2)" fill-opacity=".4" stroke="var(--blue2)" stroke-width="3"/><text x="280" y="196" fill="var(--yel)" font-size="32" font-weight="900" text-anchor="middle">: 3a²</text></g><g class="spinme"><circle cx="110" cy="185" r="26" fill="none" stroke="var(--mut)" stroke-width="6" stroke-dasharray="10 8"/></g><g class="spinme"><circle cx="450" cy="185" r="26" fill="none" stroke="var(--mut)" stroke-width="6" stroke-dasharray="10 8"/></g><path d="M280,235 L280,275" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:1.6s"/><g class="a-pop" style="--d:2s"><rect x="160" y="275" width="240" height="70" rx="16" fill="var(--bg2)" stroke="var(--grn)" stroke-width="3"/><text x="280" y="321" fill="var(--grn)" font-size="30" font-weight="900" text-anchor="middle">3a² − 2a</text></g></svg>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <h2 class="a-left">Tenglama: $(20x^2 - 15x) : 5x = 13$</h2>
+  <svg viewBox="0 0 1000 330" style="max-height:330px"><g class="a-pop" style="--d:.3s"><rect x="20" y="30" width="420" height="80" rx="18" fill="var(--bg2)" stroke="var(--sky)" stroke-width="3"/><text x="230" y="82" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle">(20x² − 15x) : 5x = 13</text></g><path d="M445,70 L540,70" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:.9s"/><polygon points="552,70 538,61 538,79" fill="var(--yel)" class="a-pop" style="--d:1.3s"/><text x="495" y="55" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:1s">bo'lamiz</text><g class="a-pop" style="--d:1.5s"><rect x="560" y="30" width="300" height="80" rx="18" fill="var(--bg2)" stroke="var(--sky)" stroke-width="3"/><text x="710" y="82" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle">4x − 3 = 13</text></g><path d="M710,115 L710,175" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:2s"/><polygon points="710,187 701,173 719,173" fill="var(--yel)" class="a-pop" style="--d:2.4s"/><text x="725" y="155" fill="var(--yel)" font-size="20" font-weight="800" class="a-fade" style="--d:2.1s">+3</text><g class="a-pop" style="--d:2.6s"><rect x="560" y="190" width="300" height="80" rx="18" fill="var(--bg2)" stroke="var(--sky)" stroke-width="3"/><text x="710" y="242" fill="var(--ink)" font-size="32" font-weight="900" text-anchor="middle">4x = 16</text></g><path d="M555,230 L460,230" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:3.1s"/><polygon points="448,230 462,221 462,239" fill="var(--yel)" class="a-pop" style="--d:3.5s"/><text x="505" y="215" fill="var(--yel)" font-size="20" font-weight="800" text-anchor="middle" class="a-fade" style="--d:3.2s">: 4</text><g class="a-zoom pulse" style="--d:3.7s"><rect x="230" y="190" width="210" height="80" rx="18" fill="none" stroke="var(--grn)" stroke-width="4"/><text x="335" y="242" fill="var(--grn)" font-size="36" font-weight="900" text-anchor="middle">x = 4</text></g><text x="230" y="315" fill="var(--red)" font-size="24" font-weight="800" text-anchor="middle" class="a-fade" style="--d:4.2s">x ≠ 0 — nolga bo'lib bo'lmaydi</text></svg>
+  <p class="step mut">Tekshirish: $260 : 20 = 13$ ✓</p>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <h2 class="a-left">Sonlarda burchak usuli: $156 : 12$</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <svg viewBox="0 0 460 340" style="max-height:370px"><text x="40" y="70" fill="var(--ink)" font-size="40" font-weight="900" class="a-fade" style="--d:.2s">156</text><line x1="130" y1="30" x2="130" y2="85" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.4s"/><line x1="130" y1="85" x2="260" y2="85" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.6s"/><text x="150" y="70" fill="var(--sky)" font-size="40" font-weight="900" class="a-fade" style="--d:.8s">12</text><text x="150" y="130" fill="var(--yel)" font-size="40" font-weight="900" class="a-pop" style="--d:1.2s">1</text><text x="40" y="120" fill="var(--blue2)" font-size="40" font-weight="900" class="a-left" style="--d:1.6s">12</text><line x1="35" y1="135" x2="95" y2="135" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:2s"/><text x="62" y="180" fill="var(--ink)" font-size="40" font-weight="900" class="a-pop" style="--d:2.3s">3</text><text x="84" y="180" fill="var(--grn)" font-size="40" font-weight="900" class="a-down" style="--d:2.7s">6</text><text x="173" y="130" fill="var(--yel)" font-size="40" font-weight="900" class="a-pop" style="--d:3.1s">3</text><text x="62" y="230" fill="var(--blue2)" font-size="40" font-weight="900" class="a-left" style="--d:3.5s">36</text><line x1="55" y1="245" x2="115" y2="245" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:3.9s"/><text x="84" y="290" fill="var(--grn)" font-size="40" font-weight="900" class="a-pop" style="--d:4.2s">0</text></svg>
+    <div>
+      <p class="step">15 da 12 — <b class="hl">1</b> marta, $15 - 12 = 3$</p>
+      <p class="step">6 ni tushiramiz: 36</p>
+      <p class="step">36 da 12 — <b class="hl">3</b> marta, qoldiq 0</p>
+      <p class="step ans">$156 : 12 = 13$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <h2 class="a-left">Ko'phadda ham shunday: $(x^2 + 5x + 6) : (x + 2)$</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <svg viewBox="0 0 600 360" style="max-height:380px"><text x="10" y="80" fill="var(--sky)" font-size="34" font-weight="900" class="a-fade" style="--d:.2s">x + 2</text><line x1="115" y1="40" x2="115" y2="95" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.4s"/><line x1="115" y1="40" x2="440" y2="40" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.6s"/><text x="130" y="80" fill="var(--ink)" font-size="34" font-weight="900" class="a-fade" style="--d:.8s">x² + 5x + 6</text><text x="140" y="28" fill="var(--yel)" font-size="34" font-weight="900" class="a-pop" style="--d:1.3s">x</text><text x="105" y="135" fill="var(--red)" font-size="34" font-weight="900" class="a-fade" style="--d:1.8s">−</text><text x="130" y="135" fill="var(--blue2)" font-size="34" font-weight="900" class="a-left" style="--d:1.8s">x² + 2x</text><line x1="130" y1="150" x2="260" y2="150" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:2.4s"/><text x="194" y="195" fill="var(--ink)" font-size="34" font-weight="900" class="a-pop" style="--d:2.8s">3x + 6</text><text x="168" y="28" fill="var(--yel)" font-size="34" font-weight="900" class="a-pop" style="--d:3.3s">+ 3</text><text x="169" y="245" fill="var(--red)" font-size="34" font-weight="900" class="a-fade" style="--d:3.8s">−</text><text x="194" y="245" fill="var(--blue2)" font-size="34" font-weight="900" class="a-left" style="--d:3.8s">3x + 6</text><line x1="194" y1="260" x2="300" y2="260" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:4.3s"/><text x="268" y="305" fill="var(--grn)" font-size="34" font-weight="900" class="a-pop pulse" style="--d:4.7s">0</text><text x="470" y="135" fill="var(--mut)" font-size="22" font-weight="700" class="a-fade" style="--d:2s">x · (x + 2)</text><text x="470" y="245" fill="var(--mut)" font-size="22" font-weight="700" class="a-fade" style="--d:4s">3 · (x + 2)</text></svg>
+    <div>
+      <p class="step">$x^2 : x = x$</p>
+      <p class="step">$x(x + 2) = x^2 + 2x$, ayiramiz: $3x + 6$</p>
+      <p class="step">$3x : x = 3$; &nbsp;$3(x + 2) = 3x + 6$; qoldiq 0</p>
+      <p class="step ans">$x + 3$</p>
+      <p class="step mut">$(x + 2)(x + 3) = x^2 + 5x + 6$ ✓</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide">
+  <h2 class="a-left">Burchak usuli: 4 harakat takrorlanadi</h2>
+  <svg viewBox="0 0 1000 400" style="max-height:400px"><circle cx="500" cy="200" r="150" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="10 10"/><g class="dot"><circle cx="500" cy="50" r="12" fill="var(--yel)"/></g><g class="a-pop" style="--d:.3s"><rect x="390" y="10" width="220" height="80" rx="20" fill="var(--blue2)"/><text x="500" y="62" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">1. bo'l</text></g><g class="a-pop" style="--d:.8s"><rect x="660" y="160" width="270" height="80" rx="20" fill="var(--grn)" fill-opacity=".8"/><text x="795" y="212" fill="var(--bg)" font-size="34" font-weight="900" text-anchor="middle">2. ko'paytir</text></g><g class="a-pop" style="--d:1.3s"><rect x="390" y="310" width="220" height="80" rx="20" fill="var(--red)"/><text x="500" y="362" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">3. ayir</text></g><g class="a-pop" style="--d:1.8s"><rect x="70" y="160" width="270" height="80" rx="20" fill="var(--yel)"/><text x="205" y="212" fill="var(--bg)" font-size="34" font-weight="900" text-anchor="middle">4. tushir</text></g><text x="500" y="190" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.4s">qoldiq darajasi</text><text x="500" y="220" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.4s">bo'luvchidan kichik</text><text x="500" y="250" fill="var(--sky)" font-size="22" font-weight="800" text-anchor="middle" class="a-fade" style="--d:2.4s">bo'lguncha</text></svg>
+  <p class="step mut">Har doim: <b>birinchi had : birinchi had</b> — darajalar kamayib boradigan tartibda.</p>
+</section>
+
+<!-- 19 -->
+<section class="slide">
+  <h2 class="a-left">Tushib qolgan daraja: $(x^3 - 8) : (x - 2)$</h2>
+  <p class="a-up" style="--d:.2s">Bo'sh joylarni <b class="hl">nol</b> bilan to'ldiramiz: $x^3 + 0x^2 + 0x - 8$</p>
+  <p class="step">$x^3 : x = x^2$; &nbsp;ayiramiz $x^3 - 2x^2$ → $2x^2 + 0x - 8$</p>
+  <p class="step">$2x^2 : x = 2x$; &nbsp;ayiramiz $2x^2 - 4x$ → $4x - 8$</p>
+  <p class="step">$4x : x = 4$; &nbsp;ayiramiz $4x - 8$ → $0$</p>
+  <p class="step ans">$(x^3 - 8) : (x - 2) = x^2 + 2x + 4$</p>
+</section>
+
+<!-- 20 -->
+<section class="slide">
+  <h2 class="a-left">Qoldiqli bo'lish: $(x^2 + 4x + 7) : (x + 2)$</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <svg viewBox="0 0 600 360" style="max-height:380px"><text x="10" y="80" fill="var(--sky)" font-size="34" font-weight="900" class="a-fade" style="--d:.2s">x + 2</text><line x1="115" y1="40" x2="115" y2="95" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.4s"/><line x1="115" y1="40" x2="440" y2="40" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:.6s"/><text x="130" y="80" fill="var(--ink)" font-size="34" font-weight="900" class="a-fade" style="--d:.8s">x² + 4x + 7</text><text x="140" y="28" fill="var(--yel)" font-size="34" font-weight="900" class="a-pop" style="--d:1.2s">x + 2</text><text x="105" y="135" fill="var(--red)" font-size="34" font-weight="900" class="a-fade" style="--d:1.6s">−</text><text x="130" y="135" fill="var(--blue2)" font-size="34" font-weight="900" class="a-left" style="--d:1.6s">x² + 2x</text><line x1="130" y1="150" x2="260" y2="150" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:2.1s"/><text x="194" y="195" fill="var(--ink)" font-size="34" font-weight="900" class="a-pop" style="--d:2.5s">2x + 7</text><text x="169" y="245" fill="var(--red)" font-size="34" font-weight="900" class="a-fade" style="--d:3s">−</text><text x="194" y="245" fill="var(--blue2)" font-size="34" font-weight="900" class="a-left" style="--d:3s">2x + 4</text><line x1="194" y1="260" x2="300" y2="260" stroke="var(--ink)" stroke-width="3" pathLength="1" class="draw" style="--d:3.5s"/><g class="a-zoom pulse" style="--d:3.9s"><circle cx="278" cy="295" r="30" fill="none" stroke="var(--red)" stroke-width="4"/><text x="278" y="307" fill="var(--red)" font-size="34" font-weight="900" text-anchor="middle">3</text></g><text x="322" y="305" fill="var(--red)" font-size="26" font-weight="800" class="a-fade" style="--d:4.2s">qoldiq</text></svg>
+    <div>
+      <p class="step">Bo'linma: $x + 2$</p>
+      <p class="step">Qoldiq: $3$ — unda $x$ yo'q, to'xtaymiz</p>
+      <p class="step">$x^2 + 4x + 7 = (x + 2)(x + 2) + 3$</p>
+      <p class="step mut">Sonlarda ham: $47 = 5 \cdot 9 + 2$</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide">
+  <h2 class="a-left">Qiziqarli fakt: qoldiqni bo'lmasdan topish</h2>
+  <div class="card fact a-up" style="--d:.2s"><b>Bezu teoremasi</b>$f(x)$ ni $x - a$ ga bo'lgandagi qoldiq $= f(a)$</div>
+  <svg viewBox="0 0 1000 250" style="max-height:250px;margin-top:12px"><g class="a-left" style="--d:.6s"><rect x="20" y="80" width="200" height="80" rx="18" fill="var(--bg2)" stroke="var(--yel)" stroke-width="3"/><text x="120" y="132" fill="var(--yel)" font-size="34" font-weight="900" text-anchor="middle">x = −2</text></g><path d="M225,120 L320,120" stroke="var(--yel)" stroke-width="4" pathLength="1" class="draw" style="--d:1.1s"/><polygon points="332,120 318,111 318,129" fill="var(--yel)" class="a-pop" style="--d:1.5s"/><g class="a-zoom" style="--d:1.6s"><rect x="340" y="50" width="330" height="140" rx="24" fill="var(--blue2)" fill-opacity=".45" stroke="var(--blue2)" stroke-width="3"/><text x="505" y="115" fill="var(--ink)" font-size="34" font-weight="900" text-anchor="middle">x² + 4x + 7</text><text x="505" y="160" fill="var(--mut)" font-size="24" font-weight="800" text-anchor="middle">4 − 8 + 7</text></g><g class="spinme"><circle cx="680" cy="60" r="22" fill="none" stroke="var(--mut)" stroke-width="6" stroke-dasharray="9 7"/></g><path d="M675,120 L770,120" stroke="var(--grn)" stroke-width="4" pathLength="1" class="draw" style="--d:2.3s"/><polygon points="782,120 768,111 768,129" fill="var(--grn)" class="a-pop" style="--d:2.7s"/><g class="a-pop pulse" style="--d:2.9s"><circle cx="850" cy="120" r="55" fill="none" stroke="var(--grn)" stroke-width="5"/><text x="850" y="135" fill="var(--grn)" font-size="44" font-weight="900" text-anchor="middle">3</text></g><text x="850" y="215" fill="var(--grn)" font-size="24" font-weight="800" text-anchor="middle" class="a-fade" style="--d:3.3s">qoldiq bilan bir xil ✓</text></svg>
+</section>
+
+<!-- 22 -->
+<section class="slide">
+  <h2 class="a-left">Tarixdan: sonlar ham ko'phadlar</h2>
+  <svg viewBox="0 0 1000 220" style="max-height:220px"><text x="40" y="70" fill="var(--ink)" font-size="54" font-weight="900" class="a-left" style="--d:.2s">4 824 =</text><text x="300" y="70" fill="var(--sky)" font-size="44" font-weight="900" class="a-pop" style="--d:.6s">4·10³</text><text x="440" y="70" fill="var(--ink)" font-size="44" font-weight="900" class="a-fade" style="--d:.8s">+</text><text x="480" y="70" fill="var(--grn)" font-size="44" font-weight="900" class="a-pop" style="--d:1s">8·10²</text><text x="620" y="70" fill="var(--ink)" font-size="44" font-weight="900" class="a-fade" style="--d:1.2s">+</text><text x="660" y="70" fill="var(--yel)" font-size="44" font-weight="900" class="a-pop" style="--d:1.4s">2·10</text><text x="770" y="70" fill="var(--ink)" font-size="44" font-weight="900" class="a-fade" style="--d:1.6s">+</text><text x="810" y="70" fill="var(--red)" font-size="44" font-weight="900" class="a-pop" style="--d:1.8s">4</text><path d="M500,95 L500,135" stroke="var(--mut)" stroke-width="4" pathLength="1" class="draw" style="--d:2.2s"/><text x="520" y="125" fill="var(--mut)" font-size="24" font-weight="800" class="a-fade" style="--d:2.3s">10 → x</text><text x="500" y="195" fill="var(--yel)" font-size="48" font-weight="900" text-anchor="middle" class="a-zoom" style="--d:2.7s">4x³ + 8x² + 2x + 4</text></svg>
+  <div class="card fact a-up" style="--d:3.2s"><b>As-Samav'al al-Mag'ribiy, XII asr</b>"Al-Bohir" kitobida ko'phadlarni sonlar kabi jadvalda yozib, ularni ko'paytirish va bo'lishni bayon qilgan.</div>
+</section>
+
+<!-- 23 -->
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz — 1</h2>
+  <p class="q a-up" style="--d:.2s">$(12a^2 - 9ab + 6a) : (-3a)$</p>
+  <p class="step">$12a^2 : (-3a) = -4a$</p>
+  <p class="step">$-9ab : (-3a) = 3b$</p>
+  <p class="step">$6a : (-3a) = -2$</p>
+  <p class="step ans">$-4a + 3b - 2$</p>
+  <p class="step mut">Tekshirish: $-3a(-4a + 3b - 2) = 12a^2 - 9ab + 6a$ ✓</p>
+</section>
+
+<!-- 24 -->
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz — 2</h2>
+  <p class="q a-up" style="--d:.2s">Soddalashtiring:<br>$(7a^3 - 8a^2) : a^2 + (15a^2 - 9a) : (-3a)$</p>
+  <p class="step">Birinchi bo'linma: $7a - 8$</p>
+  <p class="step">Ikkinchi bo'linma: $-5a + 3$</p>
+  <p class="step">$7a - 8 - 5a + 3$</p>
+  <p class="step ans">$= 2a - 5$</p>
+</section>
+
+<!-- 25 -->
+<section class="slide">
+  <h2 class="a-left">Sinfda birga yechamiz — 3</h2>
+  <p class="q a-up" style="--d:.2s">$x^2 + 3x + 5$ ni $x + 1$ ga bo'ling.<br>Bo'linma va qoldiq?</p>
+  <p class="step">$x^2 : x = x$; &nbsp;ayiramiz $x^2 + x$ → $2x + 5$</p>
+  <p class="step">$2x : x = 2$; &nbsp;ayiramiz $2x + 2$ → $3$</p>
+  <p class="step ans">Bo'linma $x + 2$, qoldiq $3$</p>
+  <p class="step mut">Tekshirish: $(x + 1)(x + 2) + 3 = x^2 + 3x + 5$ ✓</p>
+</section>
+
+<!-- 26 -->
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob — 1</h2>
+  <div class="center">
+    <p class="q a-zoom" style="--d:.2s">$(14x^3 - 7x) : 7x = \;?$</p>
+    <p class="step mut">Har bir hadni $7x$ ga...</p>
+    <p class="step ans big" style="font-size:72px">$2x^2 - 1$</p>
+  </div>
+</section>
+
+<!-- 27 -->
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob — 2</h2>
+  <div class="center">
+    <p class="q a-zoom" style="--d:.2s">$(x^2 + 7x + 10) : (x + 5) = \;?$</p>
+    <p class="step mut">$x^2 : x = x$, ayirgandan keyin $2x + 10$...</p>
+    <p class="step ans big" style="font-size:72px">$x + 2$</p>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide">
+  <h2 class="a-left">Tez savol-javob — 3</h2>
+  <div class="center">
+    <p class="q a-zoom" style="--d:.2s">To'g'ri to'rtburchak yuzi $8x^2 + 4x$, eni $4x$.<br>$x = 3$ da bo'yi nechaga teng?</p>
+    <p class="step mut">Bo'yi $= 2x + 1$</p>
+    <p class="step ans big" style="font-size:72px">7</p>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide">
+  <h2 class="a-left">Xulosa</h2>
+  <ul>
+    <li class="step">$a^m : a^n = a^{m-n}$, &nbsp;$a^n : a^n = 1$</li>
+    <li class="step">Ko'phad : birhad — <b class="hl">har bir hadni</b> bo'lamiz, natijalarni qo'shamiz</li>
+    <li class="step">Manfiy bo'luvchi — har bir hadning ishorasi o'zgaradi</li>
+    <li class="step">Tekshirish: bo'linma × bo'luvchi (+ qoldiq) = bo'linuvchi</li>
+    <li class="step">Burchak usuli: bo'l → ko'paytir → ayir → tushir</li>
+  </ul>
+</section>
+
+<!-- 30 -->
+<section class="slide">
+  <h2 class="a-left">Uyga vazifa</h2>
+  <div class="card tip a-up" style="--d:.2s"><b>40 ta masala</b>Saytdagi «Uyga vazifa» bo'limida yoki PDF'da.<br>Har bir javobni ko'paytirish orqali tekshiring!</div>
+  <div class="row" style="gap:14px;margin-top:22px;flex-wrap:wrap">
+    <span class="pill step">Nazariya</span><span class="pill step">→ Sinf ishi</span><span class="pill step">→ Uyga vazifa: 70% → test ochiladi</span><span class="pill step">→ Test: 90% → keyingi dars</span>
+  </div>
+  <p class="step mut" style="margin-top:22px">Keyingi dars: ko'phadni ko'paytuvchilarga ajratish</p>
+</section>
+
+<!-- 31 -->
+<section class="slide end">
+  <svg viewBox="0 0 520 300" style="max-height:300px"><rect x="90" y="90" width="230" height="150" rx="6" fill="var(--blue2)" fill-opacity=".55" stroke="var(--sky)" stroke-width="3" class="a-zoom" style="--d:.1s"/><rect x="320" y="90" width="110" height="150" rx="6" fill="var(--red)" fill-opacity=".5" stroke="var(--red)" stroke-width="3" class="a-zoom" style="--d:.3s"/><text x="205" y="178" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.7s">2x</text><text x="375" y="178" fill="var(--ink)" font-size="36" font-weight="900" text-anchor="middle" class="a-pop" style="--d:.9s">3</text><circle cx="60" cy="50" r="10" fill="var(--yel)" class="a-pop float" style="--d:1.2s"/><circle cx="470" cy="60" r="8" fill="var(--grn)" class="a-pop float" style="--d:1.4s"/><circle cx="480" cy="260" r="9" fill="var(--sky)" class="a-pop float" style="--d:1.6s"/><path d="M205,45 L240,80 L300,15" fill="none" stroke="var(--yel)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" style="--d:1.8s"/></svg>
+  <h2 class="a-up" style="--d:.5s">Barakalla!</h2>
+  <p class="mut a-fade" style="--d:.9s">Har bir hadga bo'luvchi yetib bordi — ko'phad bo'lindi. Endi uyga vazifaga!</p>
+</section>
+
+</main>
+</body>
+</html>
